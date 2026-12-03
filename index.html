@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="zh" href="https://www.fuchentech.com/?lang=zh">
 <link rel="alternate" hreflang="fr" href="https://www.fuchentech.com/?lang=fr">
 <link rel="alternate" hreflang="es" href="https://www.fuchentech.com/?lang=es">
+<link rel="alternate" hreflang="ar" href="https://www.fuchentech.com/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://www.fuchentech.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FuchenTech">
@@ -62,7 +63,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink-txt);
-  font-family:"Inter","Segoe UI","Microsoft YaHei","PingFang SC",Arial,Helvetica,sans-serif;
+  font-family:"Inter","Segoe UI","Tahoma","Noto Sans Arabic","Microsoft YaHei","PingFang SC",Arial,Helvetica,sans-serif;
   font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4{color:var(--ink);margin:0 0 .5em;line-height:1.22;font-weight:800;letter-spacing:-.02em}
 p{margin:0 0 1em}
@@ -577,6 +578,37 @@ footer ul li a:hover{color:var(--orange)}
   .hero-float{gap:14px;padding:14px 16px}
   .hero-float .m b{font-size:22px}
 }
+/* ============================================================
+   阿拉伯语 RTL 镜像（仅在 html[dir=rtl] 时生效）
+   grid/flex 自动镜像，这里只覆盖物理属性
+   ============================================================ */
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .sec-head.left,html[dir="rtl"] .sec-head.lh{text-align:right;margin-left:auto;margin-right:0}
+html[dir="rtl"] .sec-head.lh .kicker{justify-content:flex-end}
+html[dir="rtl"] thead th{text-align:right}
+html[dir="rtl"] .faqitem button{text-align:right}
+html[dir="rtl"] .art-pg.next{text-align:left}
+html[dir="rtl"] #progress{left:auto;right:0}
+html[dir="rtl"] .lang ul{right:auto;left:0}
+html[dir="rtl"] .hero-float{left:auto;right:-26px}
+html[dir="rtl"] .hero-dot.a{right:auto;left:-6px}
+html[dir="rtl"] .hero-dot.b{left:auto;right:30px}
+html[dir="rtl"] .stats .grid>div:not(:last-child):after{right:auto;left:-12px}
+html[dir="rtl"] .timeline{padding-left:0;padding-right:36px}
+html[dir="rtl"] .timeline:before{left:auto;right:11px}
+html[dir="rtl"] .tl .dot{left:auto;right:-36px}
+html[dir="rtl"] .art-lead{padding-left:0;border-left:none;padding-right:20px;border-right:4px solid var(--orange)}
+html[dir="rtl"] .art-list li{padding-left:0;padding-right:32px}
+html[dir="rtl"] .art-list li::before{left:auto;right:0}
+html[dir="rtl"] .art-note{border-left:none;border-right:4px solid var(--gold)}
+html[dir="rtl"] .page-title:after{right:auto;left:60px}
+html[dir="rtl"] .breadcrumb .home-ic{margin-right:0;margin-left:7px}
+html[dir="rtl"] #totop{right:auto;left:26px}
+html[dir="rtl"] .art-body{font-size:16px;line-height:1.9}
+html[dir="rtl"] .hero-copy h1{line-height:1.35}
+@media (max-width:600px){
+  html[dir="rtl"] #totop{right:auto;left:14px}
+}
 </style>
 </head>
 <body>
@@ -585,8 +617,8 @@ footer ul li a:hover{color:var(--orange)}
 <div id="app"></div>
 <button id="totop" title="Back to top">↑</button>
 <script>
-const LANGS=['en','zh','fr','es'];
-const LANGNAME={en:'English',zh:'中文',fr:'Français',es:'Español'};
+const LANGS=['en','zh','fr','es','ar'];
+const LANGNAME={en:'English',zh:'中文',fr:'Français',es:'Español',ar:'العربية'};
 const VIEWS=['home','products','solutions','factory','quality','projects','insights','faq','contact'];
 const state={lang:'en',view:'home',menuOpen:false,scrollTo:null,post:null};
 const $=(s)=>document.querySelector(s);
@@ -595,196 +627,204 @@ const t=()=>I18N[state.lang];
 const PRODUCTS = [
 {
  id:'expandable', img:'assets/products/expandable.jpg',
- name:{en:'Expandable Container House',zh:'双翼拓展房',fr:'Maison conteneur extensible',es:'Casa contenedor expandible'},
- alt:{en:'expandable container house with two wings',zh:'双翼拓展集装箱房',fr:'maison conteneur extensible à deux ailes',es:'casa contenedor expandible de dos alas'},
+ name:{en:'Expandable Container House',zh:'双翼拓展房',fr:'Maison conteneur extensible',es:'Casa contenedor expandible',ar:'منزل حاوي قابل للتوسعة'},
+ alt:{en:'expandable container house with two wings',zh:'双翼拓展集装箱房',fr:'maison conteneur extensible à deux ailes',es:'casa contenedor expandible de dos alas',ar:'منزل حاوي قابل للتوسعة بجناحين'},
  desc:{
   en:'Built on a standard container base, the two side wings extend hydraulically or manually; when folded it matches standard shipping dimensions. Fully fitted with kitchen, bathroom, doors, windows, flooring and wiring, ready to connect and installed in about one day.',
   zh:'标准集装箱底座，两侧翼板液压或手动推出，折叠态符合标准海运尺寸；可带精装、厨卫、门窗、地板与电路，落地接水电即可使用，现场约 1 天完成安装。',
   fr:'Construite sur une base de conteneur standard, les deux ailes se déploient hydrauliquement ou manuellement ; repliée, elle respecte les dimensions maritimes standard. Entièrement équipée (cuisine, salle de bain, menuiseries, plancher et câblage), prête à raccorder et installée en environ un jour.',
-  es:'Construida sobre una base de contenedor estándar, las dos alas se extienden hidráulica o manualmente; plegada coincide con las dimensiones marítimas estándar. Totalmente equipada (cocina, baño, puertas, ventanas, piso y cableado), lista para conectar e instalar en aproximadamente un día.'},
- mcols:{en:['Model','Folded L×W×H (mm)','Area','Bedrooms','Weight'],zh:['型号','运输态 长×宽×高 (mm)','展开面积','卧室','自重'],fr:['Modèle','Plié L×l×H (mm)','Surface','Chambres','Poids'],es:['Modelo','Plegado L×A×Al (mm)','Superficie','Habitaciones','Peso']},
+  es:'Construida sobre una base de contenedor estándar, las dos alas se extienden hidráulica o manualmente; plegada coincide con las dimensiones marítimas estándar. Totalmente equipada (cocina, baño, puertas, ventanas, piso y cableado), lista para conectar e instalar en aproximadamente un día.',
+  ar:'مبني على قاعدة حاوية قياسية، تتمدد جناحاه الجانبيان هيدروليكيًا أو يدويًا؛ وعند طيه يطابق أبعاد الشحن البحري القياسية. مجهز بالكامل بمطبخ وحمام وأبواب ونوافذ وأرضية وتمديدات كهربائية، جاهز للربط ويُركّب خلال يوم واحد تقريبًا.'},
+ mcols:{en:['Model','Folded L×W×H (mm)','Area','Bedrooms','Weight'],zh:['型号','运输态 长×宽×高 (mm)','展开面积','卧室','自重'],fr:['Modèle','Plié L×l×H (mm)','Surface','Chambres','Poids'],es:['Modelo','Plegado L×A×Al (mm)','Superficie','Habitaciones','Peso'],ar:['الطراز','الطي: الطول×العرض×الارتفاع (مم)','المساحة','غرف النوم','الوزن']},
  mrows:[
   ['FCE-2037 (20ft)','5850×2438×2896','≈ 37 ㎡','1','≈ 1,650 kg'],
   ['FCE-3056 (30ft)','9120×2438×2896','≈ 56 ㎡','1–2','≈ 2,150 kg'],
   ['FCE-4074 (40ft)','12192×2438×2896','≈ 74 ㎡','2–3','≈ 2,750 kg']],
  specs:[
-  {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal'},v:{en:'Galvanized Q235/Q355 steel, 2.0–3.0 mm square tubes, standard corner castings',zh:'Q235/Q355 镀锌钢框架，方管壁厚 2.0–3.0 mm，标准集装箱角件',fr:'Acier galvanisé Q235/Q355, tubes carrés 2.0–3.0 mm, pièces de coin standard',es:'Acero galvanizado Q235/Q355, tubos cuadrados 2.0–3.0 mm, piezas de esquina estándar'}},
-  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo'},v:{en:'50/75 mm sandwich panel (EPS/rock wool/glass wool/PU), 0.3–0.5 mm steel skin',zh:'50/75 mm 夹芯板（EPS/岩棉/玻璃棉/PU），彩钢 0.3–0.5 mm',fr:'Panneau sandwich 50/75 mm (EPS/laine de roche/laine de verre/PU), tôle 0.3–0.5 mm',es:'Panel sándwich 50/75 mm (EPS/lana de roca/lana de vidrio/PU), chapa 0.3–0.5 mm'}},
-  {l:{en:'Thermal Insulation',zh:'保温性能',fr:'Isolation thermique',es:'Aislamiento térmico'},v:{en:'Thermal conductivity ≤ 0.041 W/(m·K)',zh:'导热系数 ≤ 0.041 W/(m·K)',fr:'Conductivité thermique ≤ 0.041 W/(m·K)',es:'Conductividad térmica ≤ 0.041 W/(m·K)'}},
-  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas'},v:{en:'UPVC/aluminum frames, 5+9A+5 insulated glass, optional security screen',zh:'塑钢/铝合金门窗，中空玻璃 5+9A+5，可配防盗纱门',fr:'Menuiseries PVC/aluminium, double vitrage 5+9A+5, moustiquaire en option',es:'Marcos UPVC/aluminio, vidrio aislante 5+9A+5, malla de seguridad opcional'}},
-  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso'},v:{en:'18 mm fiber-cement/MgO board + 1.5–2.0 mm PVC flooring',zh:'18 mm 纤维水泥/镁质底板 + 1.5–2.0 mm PVC 地板',fr:'Panneau fibrociment/MgO 18 mm + revêtement PVC 1.5–2.0 mm',es:'Tablero fibrocemento/MgO 18 mm + piso PVC 1.5–2.0 mm'}},
-  {l:{en:'Electrical System',zh:'电气系统',fr:'Système électrique',es:'Sistema eléctrico'},v:{en:'Distribution box, LED lights, sockets, pre-wired; 220V/110V optional',zh:'配电箱、LED 照明、开关插座、预布线，220V/110V 可选',fr:'Tableau électrique, LED, prises, pré-câblé ; 220V/110V en option',es:'Tablero de distribución, LED, enchufes, precableado; 220V/110V opcional'}},
-  {l:{en:'Wind Load',zh:'抗风等级',fr:'Résistance au vent',es:'Carga de viento'},v:{en:'Standard ≤ 120 km/h, reinforced to 150–200 km/h',zh:'标准 ≤ 120 km/h，可加强至 150–200 km/h',fr:'Standard ≤ 120 km/h, renforcé jusqu’à 150–200 km/h',es:'Estándar ≤ 120 km/h, reforzado a 150–200 km/h'}},
-  {l:{en:'Seismic / Fire',zh:'抗震 / 防火',fr:'Parasismique / Feu',es:'Sísmico / Fuego'},v:{en:'Seismic Grade 8; rock-wool core Class A, EPS core Class B1',zh:'抗震 8 度；岩棉芯 A 级，EPS 芯 B1 级',fr:'Parasismique grade 8 ; âme laine de roche classe A, EPS classe B1',es:'Sísmico grado 8; núcleo lana de roca clase A, EPS clase B1'}},
-  {l:{en:'Load Capacity',zh:'荷载',fr:'Capacité de charge',es:'Capacidad de carga'},v:{en:'Roof live load 0.5 kN/㎡; floor load 2.0 kN/㎡',zh:'屋面活荷载 0.5 kN/㎡；楼面荷载 2.0 kN/㎡',fr:'Charge toiture 0.5 kN/㎡ ; charge plancher 2.0 kN/㎡',es:'Carga viva de techo 0.5 kN/㎡; carga de piso 2.0 kN/㎡'}},
-  {l:{en:'Installation & Loading',zh:'安装 / 装箱',fr:'Installation & chargement',es:'Instalación y carga'},v:{en:'4–6 workers, about 1 day; 1 folded unit per 40HQ',zh:'4–6 人约 1 天；折叠态 1 套 / 40HQ',fr:'4–6 ouvriers, environ 1 jour ; 1 unité pliée par 40HQ',es:'4–6 trabajadores, ~1 día; 1 unidad plegada por 40HQ'}}
+  {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal',ar:'الهيكل الرئيسي'},v:{en:'Galvanized Q235/Q355 steel, 2.0–3.0 mm square tubes, standard corner castings',zh:'Q235/Q355 镀锌钢框架，方管壁厚 2.0–3.0 mm，标准集装箱角件',fr:'Acier galvanisé Q235/Q355, tubes carrés 2.0–3.0 mm, pièces de coin standard',es:'Acero galvanizado Q235/Q355, tubos cuadrados 2.0–3.0 mm, piezas de esquina estándar',ar:'فولاذ Q235/Q355 مجلفن، أنابيب مربعة بسماكة 2.0–3.0 مم، قوالب أركان حاوية قياسية'}},
+  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo',ar:'لوح الجدار والسقف'},v:{en:'50/75 mm sandwich panel (EPS/rock wool/glass wool/PU), 0.3–0.5 mm steel skin',zh:'50/75 mm 夹芯板（EPS/岩棉/玻璃棉/PU），彩钢 0.3–0.5 mm',fr:'Panneau sandwich 50/75 mm (EPS/laine de roche/laine de verre/PU), tôle 0.3–0.5 mm',es:'Panel sándwich 50/75 mm (EPS/lana de roca/lana de vidrio/PU), chapa 0.3–0.5 mm',ar:'لوح ساندويتش 50/75 مم (إي بي إس/صوف صخري/صوف زجاجي/بولي يوريثان)، غلاف فولاذي 0.3–0.5 مم'}},
+  {l:{en:'Thermal Insulation',zh:'保温性能',fr:'Isolation thermique',es:'Aislamiento térmico',ar:'العزل الحراري'},v:{en:'Thermal conductivity ≤ 0.041 W/(m·K)',zh:'导热系数 ≤ 0.041 W/(m·K)',fr:'Conductivité thermique ≤ 0.041 W/(m·K)',es:'Conductividad térmica ≤ 0.041 W/(m·K)',ar:'معامل التوصيل الحراري ≤ 0.041 واط/(م·ك)'}},
+  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas',ar:'الأبواب والنوافذ'},v:{en:'UPVC/aluminum frames, 5+9A+5 insulated glass, optional security screen',zh:'塑钢/铝合金门窗，中空玻璃 5+9A+5，可配防盗纱门',fr:'Menuiseries PVC/aluminium, double vitrage 5+9A+5, moustiquaire en option',es:'Marcos UPVC/aluminio, vidrio aislante 5+9A+5, malla de seguridad opcional',ar:'أطر يو بي في سي/ألمنيوم، زجاج عازل 5+9A+5، شبكة أمان اختيارية'}},
+  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso',ar:'الأرضية'},v:{en:'18 mm fiber-cement/MgO board + 1.5–2.0 mm PVC flooring',zh:'18 mm 纤维水泥/镁质底板 + 1.5–2.0 mm PVC 地板',fr:'Panneau fibrociment/MgO 18 mm + revêtement PVC 1.5–2.0 mm',es:'Tablero fibrocemento/MgO 18 mm + piso PVC 1.5–2.0 mm',ar:'لوح ألياف أسمنتية/أكسيد المغنيسيوم 18 مم + أرضية PVC 1.5–2.0 مم'}},
+  {l:{en:'Electrical System',zh:'电气系统',fr:'Système électrique',es:'Sistema eléctrico',ar:'النظام الكهربائي'},v:{en:'Distribution box, LED lights, sockets, pre-wired; 220V/110V optional',zh:'配电箱、LED 照明、开关插座、预布线，220V/110V 可选',fr:'Tableau électrique, LED, prises, pré-câblé ; 220V/110V en option',es:'Tablero de distribución, LED, enchufes, precableado; 220V/110V opcional',ar:'صندوق توزيع، إضاءة LED، مقابس، تمديدات مسبقة؛ 220 فولت/110 فولت اختياري'}},
+  {l:{en:'Wind Load',zh:'抗风等级',fr:'Résistance au vent',es:'Carga de viento',ar:'حمل الرياح'},v:{en:'Standard ≤ 120 km/h, reinforced to 150–200 km/h',zh:'标准 ≤ 120 km/h，可加强至 150–200 km/h',fr:'Standard ≤ 120 km/h, renforcé jusqu’à 150–200 km/h',es:'Estándar ≤ 120 km/h, reforzado a 150–200 km/h',ar:'قياسي ≤ 120 كم/س، معزز حتى 150–200 كم/س'}},
+  {l:{en:'Seismic / Fire',zh:'抗震 / 防火',fr:'Parasismique / Feu',es:'Sísmico / Fuego',ar:'الزلازل/الحريق'},v:{en:'Seismic Grade 8; rock-wool core Class A, EPS core Class B1',zh:'抗震 8 度；岩棉芯 A 级，EPS 芯 B1 级',fr:'Parasismique grade 8 ; âme laine de roche classe A, EPS classe B1',es:'Sísmico grado 8; núcleo lana de roca clase A, EPS clase B1',ar:'مقاومة زلزالية درجة 8؛ قلب الصوف الصخري فئة A، قلب إي بي إس فئة B1'}},
+  {l:{en:'Load Capacity',zh:'荷载',fr:'Capacité de charge',es:'Capacidad de carga',ar:'سعة الحمل'},v:{en:'Roof live load 0.5 kN/㎡; floor load 2.0 kN/㎡',zh:'屋面活荷载 0.5 kN/㎡；楼面荷载 2.0 kN/㎡',fr:'Charge toiture 0.5 kN/㎡ ; charge plancher 2.0 kN/㎡',es:'Carga viva de techo 0.5 kN/㎡; carga de piso 2.0 kN/㎡',ar:'حمل السقف الحي 0.5 كيلو نيوتن/م²؛ حمل الأرضية 2.0 كيلو نيوتن/م²'}},
+  {l:{en:'Installation & Loading',zh:'安装 / 装箱',fr:'Installation & chargement',es:'Instalación y carga',ar:'التركيب والتحميل'},v:{en:'4–6 workers, about 1 day; 1 folded unit per 40HQ',zh:'4–6 人约 1 天；折叠态 1 套 / 40HQ',fr:'4–6 ouvriers, environ 1 jour ; 1 unité pliée par 40HQ',es:'4–6 trabajadores, ~1 día; 1 unidad plegada por 40HQ',ar:'4–6 عمال، يوم واحد تقريبًا؛ وحدة مطوية واحدة لكل حاوية 40HQ'}}
  ],
- tags:{en:['Air Conditioner','Water Heater','Furniture','Solar Kit','Smart Home','Awning'],zh:['空调','热水器','家具','光伏','智能家居','外遮阳'],fr:['Climatisation','Chauffe-eau','Mobilier','Kit solaire','Maison connectée','Auvent'],es:['Aire acondicionado','Calentador','Muebles','Kit solar','Domótica','Toldo']},
- apps:{en:'Affordable housing, backyard granny flat, holiday home, workforce housing, emergency shelter.',zh:'可负担住宅、后院 granny flat、度假屋、劳动力住房、应急住房。',fr:'Logement abordable, granny flat, maison de vacances, logement de travailleurs, abri d’urgence.',es:'Vivienda asequible, granny flat, casa de vacaciones, vivienda para trabajadores, refugio de emergencia.'}
+ tags:{en:['Air Conditioner','Water Heater','Furniture','Solar Kit','Smart Home','Awning'],zh:['空调','热水器','家具','光伏','智能家居','外遮阳'],fr:['Climatisation','Chauffe-eau','Mobilier','Kit solaire','Maison connectée','Auvent'],es:['Aire acondicionado','Calentador','Muebles','Kit solar','Domótica','Toldo'],ar:['مكيف هواء','سخان مياه','أثاث','طقم شمسي','منزل ذكي','مظلة']},
+ apps:{en:'Affordable housing, backyard granny flat, holiday home, workforce housing, emergency shelter.',zh:'可负担住宅、后院 granny flat、度假屋、劳动力住房、应急住房。',fr:'Logement abordable, granny flat, maison de vacances, logement de travailleurs, abri d’urgence.',es:'Vivienda asequible, granny flat, casa de vacaciones, vivienda para trabajadores, refugio de emergencia.',ar:'الإسكان الميسور، وحدة سكنية في الفناء الخلفي، منزل العطلات، إسكان القوى العاملة، مأوى الطوارئ.'}
 },
 {
  id:'folding', img:'assets/products/folding.jpg',
- name:{en:'Folding Container House',zh:'折叠箱房',fr:'Maison conteneur pliable',es:'Casa contenedor plegable'},
- alt:{en:'folding container house on construction site',zh:'工地折叠集装箱房',fr:'maison conteneur pliable sur chantier',es:'casa contenedor plegable en obra'},
+ name:{en:'Folding Container House',zh:'折叠箱房',fr:'Maison conteneur pliable',es:'Casa contenedor plegable',ar:'منزل حاوي قابل للطي'},
+ alt:{en:'folding container house on construction site',zh:'工地折叠集装箱房',fr:'maison conteneur pliable sur chantier',es:'casa contenedor plegable en obra',ar:'منزل حاوي قابل للطي في موقع إنشاءات'},
  desc:{
   en:'The roof and side panels fold flat, allowing many units in one truck. With standard corner castings, units can be stacked and joined in rows. It offers the lowest shipping cost, fast deployment and repeated reuse, ideal for emergency and bulk camps.',
   zh:'顶板与侧板可折叠，一车可装载多套，带标准角件，可多层堆叠、多套连拼；运输成本最低、展开快速、可重复周转，特别适合应急与批量营地。',
   fr:'Le toit et les parois se replient à plat, permettant de charger de nombreuses unités dans un camion. Avec des pièces de coin standard, les unités s’empilent et s’associent en rangées. Coût de transport minimal, déploiement rapide et réutilisable, idéal pour les camps d’urgence et en grande série.',
-  es:'El techo y los paneles laterales se pliegan, permitiendo cargar muchas unidades en un camión. Con piezas de esquina estándar, las unidades se apilan y unen en filas. Ofrece el menor costo de envío, despliegue rápido y reutilización, ideal para emergencias y campamentos masivos.'},
- mcols:{en:['Model','Folded L×W×H (mm)','Expanded L×W×H (mm)','Weight','Stack'],zh:['型号','折叠态 (mm)','展开态 (mm)','自重','堆叠'],fr:['Modèle','Plié (mm)','Déployé (mm)','Poids','Empilage'],es:['Modelo','Plegado (mm)','Expandido (mm)','Peso','Apilado']},
+  es:'El techo y los paneles laterales se pliegan, permitiendo cargar muchas unidades en un camión. Con piezas de esquina estándar, las unidades se apilan y unen en filas. Ofrece el menor costo de envío, despliegue rápido y reutilización, ideal para emergencias y campamentos masivos.',
+  ar:'يُطوى السقف والألواح الجانبية بشكل مسطح، مما يسمح بتحميل وحدات كثيرة في شاحنة واحدة. وبفضل قوالب الأركان القياسية، يمكن تكديس الوحدات وربطها في صفوف. يوفر أقل تكلفة شحن ونشرًا سريعًا وإعادة استخدام متكررة، وهو مثالي لمعسكرات الطوارئ والمعسكرات الكبيرة.'},
+ mcols:{en:['Model','Folded L×W×H (mm)','Expanded L×W×H (mm)','Weight','Stack'],zh:['型号','折叠态 (mm)','展开态 (mm)','自重','堆叠'],fr:['Modèle','Plié (mm)','Déployé (mm)','Poids','Empilage'],es:['Modelo','Plegado (mm)','Expandido (mm)','Peso','Apilado'],ar:['الطراز','الطي (مم)','التمدد (مم)','الوزن','التكديس']},
  mrows:[
   ['FCF-20 (20ft)','5800×2200×350','5800×2400×2800','≈ 950 kg','4'],
   ['FCF-20H (reinforced)','5800×2200×380','5800×2400×2800','≈ 1,080 kg','4']],
  specs:[
-  {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie'},v:{en:'≈ 13.9 ㎡',zh:'≈ 13.9 ㎡',fr:'≈ 13.9 ㎡',es:'≈ 13.9 ㎡'}},
-  {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal'},v:{en:'Galvanized steel frame, hinged folding mechanism, standard corner castings',zh:'镀锌钢框架，铰链折叠机构，标准角件',fr:'Cadre en acier galvanisé, mécanisme de pliage à charnières, pièces de coin',es:'Marco de acero galvanizado, mecanismo de plegado con bisagras, piezas de esquina'}},
-  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo'},v:{en:'50/75 mm sandwich panel (EPS/rock wool/glass wool), 0.3–0.45 mm steel skin',zh:'50/75 mm 夹芯板（EPS/岩棉/玻璃棉），彩钢 0.3–0.45 mm',fr:'Panneau sandwich 50/75 mm (EPS/laine de roche/laine de verre), tôle 0.3–0.45 mm',es:'Panel sándwich 50/75 mm (EPS/lana de roca/lana de vidrio), chapa 0.3–0.45 mm'}},
-  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas'},v:{en:'Steel/UPVC door, aluminum sliding window, optional security bars',zh:'钢质/塑钢门，铝合金推拉窗，可加防盗栏',fr:'Porte acier/PVC, fenêtre coulissante aluminium, barreaux en option',es:'Puerta acero/UPVC, ventana corredera aluminio, rejas opcionales'}},
-  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso'},v:{en:'15 mm MgO board + PVC flooring',zh:'15 mm 镁质底板 + PVC 地板',fr:'Panneau MgO 15 mm + revêtement PVC',es:'Tablero MgO 15 mm + piso PVC'}},
-  {l:{en:'Electrical System',zh:'电气系统',fr:'Système électrique',es:'Sistema eléctrico'},v:{en:'Pre-installed distribution box, LED, sockets, quick-connect wiring',zh:'预装配电箱、LED、开关插座、快接线路',fr:'Tableau pré-installé, LED, prises, câblage à connexion rapide',es:'Tablero preinstalado, LED, enchufes, cableado de conexión rápida'}},
-  {l:{en:'Wind / Seismic',zh:'抗风 / 抗震',fr:'Vent / parasismique',es:'Viento / sísmico'},v:{en:'Wind ≤ 120 km/h; seismic Grade 8',zh:'抗风 ≤ 120 km/h；抗震 8 度',fr:'Vent ≤ 120 km/h ; parasismique grade 8',es:'Viento ≤ 120 km/h; sísmico grado 8'}},
-  {l:{en:'Fire Rating',zh:'防火等级',fr:'Classement au feu',es:'Resistencia al fuego'},v:{en:'Rock wool Class A / EPS Class B1',zh:'岩棉 A 级 / EPS B1 级',fr:'Laine de roche classe A / EPS classe B1',es:'Lana de roca clase A / EPS clase B1'}},
-  {l:{en:'Setup Time',zh:'展开时间',fr:'Temps de déploiement',es:'Tiempo de montaje'},v:{en:'4 workers, about 10 minutes per unit',zh:'4 人约 10 分钟 / 套',fr:'4 ouvriers, environ 10 minutes par unité',es:'4 trabajadores, ~10 minutos por unidad'}},
-  {l:{en:'Container Loading',zh:'装箱量',fr:'Chargement conteneur',es:'Carga en contenedor'},v:{en:'12–16 folded units per 40HQ (key advantage)',zh:'折叠态每 40HQ 装 12–16 套（核心优势）',fr:'12–16 unités pliées par 40HQ (atout clé)',es:'12–16 unidades plegadas por 40HQ (ventaja clave)'}}
+  {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie',ar:'مساحة الأرضية'},v:{en:'≈ 13.9 ㎡',zh:'≈ 13.9 ㎡',fr:'≈ 13.9 ㎡',es:'≈ 13.9 ㎡',ar:'≈ 13.9 م²'}},
+  {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal',ar:'الهيكل الرئيسي'},v:{en:'Galvanized steel frame, hinged folding mechanism, standard corner castings',zh:'镀锌钢框架，铰链折叠机构，标准角件',fr:'Cadre en acier galvanisé, mécanisme de pliage à charnières, pièces de coin',es:'Marco de acero galvanizado, mecanismo de plegado con bisagras, piezas de esquina',ar:'هيكل فولاذي مجلفن، آلية طي بمفصلات، قوالب أركان قياسية'}},
+  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo',ar:'لوح الجدار والسقف'},v:{en:'50/75 mm sandwich panel (EPS/rock wool/glass wool), 0.3–0.45 mm steel skin',zh:'50/75 mm 夹芯板（EPS/岩棉/玻璃棉），彩钢 0.3–0.45 mm',fr:'Panneau sandwich 50/75 mm (EPS/laine de roche/laine de verre), tôle 0.3–0.45 mm',es:'Panel sándwich 50/75 mm (EPS/lana de roca/lana de vidrio), chapa 0.3–0.45 mm',ar:'لوح ساندويتش 50/75 مم (إي بي إس/صوف صخري/صوف زجاجي)، غلاف فولاذي 0.3–0.45 مم'}},
+  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas',ar:'الأبواب والنوافذ'},v:{en:'Steel/UPVC door, aluminum sliding window, optional security bars',zh:'钢质/塑钢门，铝合金推拉窗，可加防盗栏',fr:'Porte acier/PVC, fenêtre coulissante aluminium, barreaux en option',es:'Puerta acero/UPVC, ventana corredera aluminio, rejas opcionales',ar:'باب فولاذي/يو بي في سي، نافذة ألمنيوم منزلقة، قضبان أمان اختيارية'}},
+  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso',ar:'الأرضية'},v:{en:'15 mm MgO board + PVC flooring',zh:'15 mm 镁质底板 + PVC 地板',fr:'Panneau MgO 15 mm + revêtement PVC',es:'Tablero MgO 15 mm + piso PVC',ar:'لوح أكسيد المغنيسيوم 15 مم + أرضية PVC'}},
+  {l:{en:'Electrical System',zh:'电气系统',fr:'Système électrique',es:'Sistema eléctrico',ar:'النظام الكهربائي'},v:{en:'Pre-installed distribution box, LED, sockets, quick-connect wiring',zh:'预装配电箱、LED、开关插座、快接线路',fr:'Tableau pré-installé, LED, prises, câblage à connexion rapide',es:'Tablero preinstalado, LED, enchufes, cableado de conexión rápida',ar:'صندوق توزيع مُركّب مسبقًا، إضاءة LED، مقابس، تمديدات سريعة الربط'}},
+  {l:{en:'Wind / Seismic',zh:'抗风 / 抗震',fr:'Vent / parasismique',es:'Viento / sísmico',ar:'الرياح/الزلازل'},v:{en:'Wind ≤ 120 km/h; seismic Grade 8',zh:'抗风 ≤ 120 km/h；抗震 8 度',fr:'Vent ≤ 120 km/h ; parasismique grade 8',es:'Viento ≤ 120 km/h; sísmico grado 8',ar:'رياح ≤ 120 كم/س؛ مقاومة زلزالية درجة 8'}},
+  {l:{en:'Fire Rating',zh:'防火等级',fr:'Classement au feu',es:'Resistencia al fuego',ar:'تصنيف الحريق'},v:{en:'Rock wool Class A / EPS Class B1',zh:'岩棉 A 级 / EPS B1 级',fr:'Laine de roche classe A / EPS classe B1',es:'Lana de roca clase A / EPS clase B1',ar:'صوف صخري فئة A / إي بي إس فئة B1'}},
+  {l:{en:'Setup Time',zh:'展开时间',fr:'Temps de déploiement',es:'Tiempo de montaje',ar:'زمن النشر'},v:{en:'4 workers, about 10 minutes per unit',zh:'4 人约 10 分钟 / 套',fr:'4 ouvriers, environ 10 minutes par unité',es:'4 trabajadores, ~10 minutos por unidad',ar:'4 عمال، حوالي 10 دقائق لكل وحدة'}},
+  {l:{en:'Container Loading',zh:'装箱量',fr:'Chargement conteneur',es:'Carga en contenedor',ar:'التحميل في الحاوية'},v:{en:'12–16 folded units per 40HQ (key advantage)',zh:'折叠态每 40HQ 装 12–16 套（核心优势）',fr:'12–16 unités pliées par 40HQ (atout clé)',es:'12–16 unidades plegadas por 40HQ (ventaja clave)',ar:'12–16 وحدة مطوية لكل حاوية 40HQ (ميزة رئيسية)'}}
  ],
- tags:{en:['Stackable','Reusable','Fast Setup','Bulk Camp'],zh:['可堆叠','可周转','快速展开','批量营地'],fr:['Empilable','Réutilisable','Montage rapide','Camp en série'],es:['Apilable','Reutilizable','Montaje rápido','Campamento masivo']},
- apps:{en:'Construction camps, mining & oil/gas camps, disaster relief, temporary offices, dormitories.',zh:'工地营地、矿山油气营地、应急救灾、临时办公、宿舍。',fr:'Camps de construction, camps miniers/pétroliers, secours, bureaux temporaires, dortoirs.',es:'Campamentos de obra, minería y petróleo, ayuda humanitaria, oficinas temporales, dormitorios.'}
+ tags:{en:['Stackable','Reusable','Fast Setup','Bulk Camp'],zh:['可堆叠','可周转','快速展开','批量营地'],fr:['Empilable','Réutilisable','Montage rapide','Camp en série'],es:['Apilable','Reutilizable','Montaje rápido','Campamento masivo'],ar:['قابل للتكديس','قابل لإعادة الاستخدام','نشر سريع','معسكر كبير']},
+ apps:{en:'Construction camps, mining & oil/gas camps, disaster relief, temporary offices, dormitories.',zh:'工地营地、矿山油气营地、应急救灾、临时办公、宿舍。',fr:'Camps de construction, camps miniers/pétroliers, secours, bureaux temporaires, dortoirs.',es:'Campamentos de obra, minería y petróleo, ayuda humanitaria, oficinas temporales, dormitorios.',ar:'معسكرات الإنشاءات، معسكرات التعدين والنفط والغاز، الإغاثة في حالات الكوارث، المكاتب المؤقتة، المهاجع.'}
 },
 {
  id:'flatpack', img:'assets/products/flatpack.jpg',
- name:{en:'Flat-Pack Container House',zh:'打包箱房',fr:'Maison conteneur flat-pack',es:'Casa contenedor flat-pack'},
- alt:{en:'flat pack container houses stacked on site',zh:'工地打包集装箱房',fr:'maisons conteneur flat-pack sur chantier',es:'casas contenedor flat-pack en obra'},
+ name:{en:'Flat-Pack Container House',zh:'打包箱房',fr:'Maison conteneur flat-pack',es:'Casa contenedor flat-pack',ar:'منزل حاوي مسطح التعبئة'},
+ alt:{en:'flat pack container houses stacked on site',zh:'工地打包集装箱房',fr:'maisons conteneur flat-pack sur chantier',es:'casas contenedor flat-pack en obra',ar:'منازل حاوية مسطحة التعبئة مكدسة في الموقع'},
  desc:{
   en:'The frame, wall, roof and floor are packed separately and bolted together on site. With high structural strength and durability, units can be stacked for long-term, multi-story camps, project headquarters and public buildings.',
   zh:'框架、墙板、顶板、底板分体打包，现场以螺栓组装；结构强度高、耐久性好，可多层堆叠，适合长期与多层营地、项目部及公共建筑。',
   fr:'Le cadre, les parois, le toit et le plancher sont emballés séparément et boulonnés sur site. Grande résistance structurelle et durabilité, les unités s’empilent pour des camps durables à étages, des sièges de projet et des bâtiments publics.',
-  es:'El marco, paredes, techo y piso se embalan por separado y se atornillan en obra. Con alta resistencia estructural y durabilidad, las unidades se apilan para campamentos duraderos de varios pisos, sedes de proyecto y edificios públicos.'},
- mcols:{en:['Model','External L×W×H (mm)','Internal L×W×H (mm)','Weight'],zh:['型号','外尺寸 (mm)','内尺寸 (mm)','自重'],fr:['Modèle','Dimensions ext. (mm)','Dimensions int. (mm)','Poids'],es:['Modelo','Dimensiones ext. (mm)','Dimensiones int. (mm)','Peso']},
+  es:'El marco, paredes, techo y piso se embalan por separado y se atornillan en obra. Con alta resistencia estructural y durabilidad, las unidades se apilan para campamentos duraderos de varios pisos, sedes de proyecto y edificios públicos.',
+  ar:'تُعبّأ الإطارات والجدران والسقف والأرضية بشكل منفصل وتُربط بالبراغي في الموقع. بفضل قوته الهيكلية العالية ومتانته، يمكن تكديس الوحدات لمعسكرات طويلة الأمد متعددة الطوابق ومقار المشاريع والمباني العامة.'},
+ mcols:{en:['Model','External L×W×H (mm)','Internal L×W×H (mm)','Weight'],zh:['型号','外尺寸 (mm)','内尺寸 (mm)','自重'],fr:['Modèle','Dimensions ext. (mm)','Dimensions int. (mm)','Poids'],es:['Modelo','Dimensiones ext. (mm)','Dimensiones int. (mm)','Peso'],ar:['الطراز','الأبعاد الخارجية (مم)','الأبعاد الداخلية (مم)','الوزن']},
  mrows:[
   ['FCFP-3060 (standard)','6055×2435×2896','5850×2250×2600','≈ 1,350 kg'],
   ['FCFP-4080 (extended)','8000×2435×2896','7800×2250×2600','≈ 1,700 kg']],
  specs:[
-  {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie'},v:{en:'Standard ≈ 14.6 ㎡',zh:'标准 ≈ 14.6 ㎡',fr:'Standard ≈ 14.6 ㎡',es:'Estándar ≈ 14.6 ㎡'}},
-  {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco'},v:{en:'Galvanized top/bottom beams & columns, 2.5–4.0 mm, corner castings',zh:'镀锌钢顶梁、底梁、立柱，壁厚 2.5–4.0 mm，标准角件',fr:'Poutres et poteaux galvanisés, 2.5–4.0 mm, pièces de coin',es:'Vigas y columnas galvanizadas, 2.5–4.0 mm, piezas de esquina'}},
-  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo'},v:{en:'50/75/100 mm sandwich panel, rock wool/glass wool/EPS/PU',zh:'50/75/100 mm 夹芯板，岩棉/玻璃棉/EPS/PU',fr:'Panneau sandwich 50/75/100 mm, laine de roche/laine de verre/EPS/PU',es:'Panel sándwich 50/75/100 mm, lana de roca/vidrio/EPS/PU'}},
-  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas'},v:{en:'Steel door, UPVC/aluminum windows, insulated glass',zh:'钢质门，塑钢/铝合金窗，中空玻璃',fr:'Porte acier, fenêtres PVC/aluminium, double vitrage',es:'Puerta acero, ventanas UPVC/aluminio, vidrio aislante'}},
-  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso'},v:{en:'18 mm fiber-cement board + 2 mm PVC',zh:'18 mm 纤维水泥板 + 2 mm PVC',fr:'Panneau fibrociment 18 mm + PVC 2 mm',es:'Tablero fibrocemento 18 mm + PVC 2 mm'}},
-  {l:{en:'Electrical & Plumbing',zh:'电气 / 给排水',fr:'Électricité & plomberie',es:'Eléctrico y fontanería'},v:{en:'Pre-wired, distribution box, LED; optional plumbing lines',zh:'预布线、配电箱、LED；可选给排水管路',fr:'Pré-câblé, tableau, LED ; plomberie en option',es:'Precableado, tablero, LED; fontanería opcional'}},
-  {l:{en:'Stack & Load',zh:'堆叠 / 荷载',fr:'Empilage & charge',es:'Apilado y carga'},v:{en:'3-story stack; floor load 2.5 kN/㎡',zh:'3 层堆叠；楼面荷载 2.5 kN/㎡',fr:'Empilage 3 niveaux ; charge plancher 2.5 kN/㎡',es:'3 pisos apilados; carga de piso 2.5 kN/㎡'}},
-  {l:{en:'Wind / Seismic / Fire',zh:'抗风 / 抗震 / 防火',fr:'Vent / parasismique / feu',es:'Viento / sísmico / fuego'},v:{en:'Wind ≤ 150 km/h; Grade 8; rock wool Class A',zh:'抗风 ≤ 150 km/h；抗震 8 度；岩棉 A 级',fr:'Vent ≤ 150 km/h ; grade 8 ; laine de roche classe A',es:'Viento ≤ 150 km/h; grado 8; lana de roca clase A'}},
-  {l:{en:'Service Life',zh:'使用寿命',fr:'Durée de vie',es:'Vida útil'},v:{en:'20+ years',zh:'20 年以上',fr:'20 ans et plus',es:'Más de 20 años'}},
-  {l:{en:'Assembly & Loading',zh:'组装 / 装箱',fr:'Montage & chargement',es:'Montaje y carga'},v:{en:'4 workers, 2–3 h/unit; 6 flat-packs per 40HQ',zh:'4 人约 2–3 小时/套；散件每 40HQ 装 6 套',fr:'4 ouvriers, 2–3 h/unité ; 6 flat-packs par 40HQ',es:'4 trabajadores, 2–3 h/unidad; 6 flat-packs por 40HQ'}}
+  {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie',ar:'مساحة الأرضية'},v:{en:'Standard ≈ 14.6 ㎡',zh:'标准 ≈ 14.6 ㎡',fr:'Standard ≈ 14.6 ㎡',es:'Estándar ≈ 14.6 ㎡',ar:'قياسي ≈ 14.6 م²'}},
+  {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco',ar:'الإطار'},v:{en:'Galvanized top/bottom beams & columns, 2.5–4.0 mm, corner castings',zh:'镀锌钢顶梁、底梁、立柱，壁厚 2.5–4.0 mm，标准角件',fr:'Poutres et poteaux galvanisés, 2.5–4.0 mm, pièces de coin',es:'Vigas y columnas galvanizadas, 2.5–4.0 mm, piezas de esquina',ar:'عوارض وأعمدة علوية/سفلية مجلفنة، 2.5–4.0 مم، قوالب أركان'}},
+  {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo',ar:'لوح الجدار والسقف'},v:{en:'50/75/100 mm sandwich panel, rock wool/glass wool/EPS/PU',zh:'50/75/100 mm 夹芯板，岩棉/玻璃棉/EPS/PU',fr:'Panneau sandwich 50/75/100 mm, laine de roche/laine de verre/EPS/PU',es:'Panel sándwich 50/75/100 mm, lana de roca/vidrio/EPS/PU',ar:'لوح ساندويتش 50/75/100 مم، صوف صخري/صوف زجاجي/إي بي إس/بولي يوريثان'}},
+  {l:{en:'Doors & Windows',zh:'门窗',fr:'Menuiseries',es:'Puertas y ventanas',ar:'الأبواب والنوافذ'},v:{en:'Steel door, UPVC/aluminum windows, insulated glass',zh:'钢质门，塑钢/铝合金窗，中空玻璃',fr:'Porte acier, fenêtres PVC/aluminium, double vitrage',es:'Puerta acero, ventanas UPVC/aluminio, vidrio aislante',ar:'باب فولاذي، نوافذ يو بي في سي/ألمنيوم، زجاج عازل'}},
+  {l:{en:'Flooring',zh:'地板',fr:'Plancher',es:'Piso',ar:'الأرضية'},v:{en:'18 mm fiber-cement board + 2 mm PVC',zh:'18 mm 纤维水泥板 + 2 mm PVC',fr:'Panneau fibrociment 18 mm + PVC 2 mm',es:'Tablero fibrocemento 18 mm + PVC 2 mm',ar:'لوح ألياف أسمنتية 18 مم + PVC 2 مم'}},
+  {l:{en:'Electrical & Plumbing',zh:'电气 / 给排水',fr:'Électricité & plomberie',es:'Eléctrico y fontanería',ar:'الكهرباء والسباكة'},v:{en:'Pre-wired, distribution box, LED; optional plumbing lines',zh:'预布线、配电箱、LED；可选给排水管路',fr:'Pré-câblé, tableau, LED ; plomberie en option',es:'Precableado, tablero, LED; fontanería opcional',ar:'تمديدات مسبقة، صندوق توزيع، إضاءة LED؛ خطوط سباكة اختيارية'}},
+  {l:{en:'Stack & Load',zh:'堆叠 / 荷载',fr:'Empilage & charge',es:'Apilado y carga',ar:'التكديس والحمل'},v:{en:'3-story stack; floor load 2.5 kN/㎡',zh:'3 层堆叠；楼面荷载 2.5 kN/㎡',fr:'Empilage 3 niveaux ; charge plancher 2.5 kN/㎡',es:'3 pisos apilados; carga de piso 2.5 kN/㎡',ar:'تكديس 3 طوابق؛ حمل الأرضية 2.5 كيلو نيوتن/م²'}},
+  {l:{en:'Wind / Seismic / Fire',zh:'抗风 / 抗震 / 防火',fr:'Vent / parasismique / feu',es:'Viento / sísmico / fuego',ar:'الرياح/الزلازل/الحريق'},v:{en:'Wind ≤ 150 km/h; Grade 8; rock wool Class A',zh:'抗风 ≤ 150 km/h；抗震 8 度；岩棉 A 级',fr:'Vent ≤ 150 km/h ; grade 8 ; laine de roche classe A',es:'Viento ≤ 150 km/h; grado 8; lana de roca clase A',ar:'رياح ≤ 150 كم/س؛ درجة 8؛ صوف صخري فئة A'}},
+  {l:{en:'Service Life',zh:'使用寿命',fr:'Durée de vie',es:'Vida útil',ar:'عمر الخدمة'},v:{en:'20+ years',zh:'20 年以上',fr:'20 ans et plus',es:'Más de 20 años',ar:'أكثر من 20 عامًا'}},
+  {l:{en:'Assembly & Loading',zh:'组装 / 装箱',fr:'Montage & chargement',es:'Montaje y carga',ar:'التجميع والتحميل'},v:{en:'4 workers, 2–3 h/unit; 6 flat-packs per 40HQ',zh:'4 人约 2–3 小时/套；散件每 40HQ 装 6 套',fr:'4 ouvriers, 2–3 h/unité ; 6 flat-packs par 40HQ',es:'4 trabajadores, 2–3 h/unidad; 6 flat-packs por 40HQ',ar:'4 عمال، 2–3 ساعات/وحدة؛ 6 وحدات مسطحة لكل حاوية 40HQ'}}
  ],
- tags:{en:['Multi-story','High Strength','Long-term Camp','Public Building'],zh:['多层','高强度','长期营地','公共建筑'],fr:['Multi-étages','Haute résistance','Camp durable','Bâtiment public'],es:['Multinivel','Alta resistencia','Campamento duradero','Edificio público']},
- apps:{en:'Project offices, hospitals, schools, military camps, long-term camps, dormitories.',zh:'项目部、医院、学校、军营、长期营地、办公宿舍。',fr:'Bureaux de projet, hôpitaux, écoles, camps militaires, camps durables, dortoirs.',es:'Oficinas de proyecto, hospitales, escuelas, campamentos militares, campamentos duraderos, dormitorios.'}
+ tags:{en:['Multi-story','High Strength','Long-term Camp','Public Building'],zh:['多层','高强度','长期营地','公共建筑'],fr:['Multi-étages','Haute résistance','Camp durable','Bâtiment public'],es:['Multinivel','Alta resistencia','Campamento duradero','Edificio público'],ar:['متعدد الطوابق','عالي القوة','معسكر طويل الأمد','مبنى عام']},
+ apps:{en:'Project offices, hospitals, schools, military camps, long-term camps, dormitories.',zh:'项目部、医院、学校、军营、长期营地、办公宿舍。',fr:'Bureaux de projet, hôpitaux, écoles, camps militaires, camps durables, dortoirs.',es:'Oficinas de proyecto, hospitales, escuelas, campamentos militares, campamentos duraderos, dormitorios.',ar:'مكاتب المشاريع، المستشفيات، المدارس، المعسكرات العسكرية، المعسكرات طويلة الأمد، المهاجع.'}
 },
 {
  id:'detachable', img:'assets/products/detachable.jpg',
- name:{en:'Detachable Container House',zh:'快拼箱房',fr:'Maison conteneur démontable',es:'Casa contenedor desmontable'},
- alt:{en:'detachable quick assembly container house with dark door',zh:'快拼可拆装箱房',fr:'maison conteneur démontable à porte sombre',es:'casa contenedor desmontable de puerta oscura'},
+ name:{en:'Detachable Container House',zh:'快拼箱房',fr:'Maison conteneur démontable',es:'Casa contenedor desmontable',ar:'منزل حاوي قابل للفك'},
+ alt:{en:'detachable quick assembly container house with dark door',zh:'快拼可拆装箱房',fr:'maison conteneur démontable à porte sombre',es:'casa contenedor desmontable de puerta oscura',ar:'منزل حاوي قابل للفك سريع التجميع بباب داكن'},
  desc:{
   en:'Supplied as complete knock-down parts for quick on-site assembly, and can be dismantled for reuse. Low cost, fast assembly and high volume make it a practical choice for price-sensitive markets.',
   zh:'全散件供应、现场快速拼装，可拆装重复使用；成本低、组装快、便于走量，是价格敏感市场的实用选择。',
   fr:'Fournie en pièces détachées pour un montage rapide sur site, et démontable pour réutilisation. Faible coût, montage rapide et grand volume : un choix pratique pour les marchés sensibles aux prix.',
-  es:'Suministrada en piezas desmontables para un montaje rápido en obra, y desarmable para reutilización. Bajo costo, montaje rápido y alto volumen la hacen una opción práctica para mercados sensibles al precio.'},
- mcols:{en:['Model','External (mm)','Area','Weight','Loading'],zh:['型号','外尺寸 (mm)','面积','自重','装箱'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Chargement'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Carga']},
+  es:'Suministrada en piezas desmontables para un montaje rápido en obra, y desarmable para reutilización. Bajo costo, montaje rápido y alto volumen la hacen una opción práctica para mercados sensibles al precio.',
+  ar:'يُورَّد كقطع مفككة بالكامل للتجميع السريع في الموقع، ويمكن فكّه لإعادة الاستخدام. تكلفة منخفضة وتجميع سريع وكميات كبيرة تجعله خيارًا عمليًا للأسواق الحساسة للسعر.'},
+ mcols:{en:['Model','External (mm)','Area','Weight','Loading'],zh:['型号','外尺寸 (mm)','面积','自重','装箱'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Chargement'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Carga'],ar:['الطراز','الأبعاد الخارجية (مم)','المساحة','الوزن','التحميل']},
  mrows:[
   ['FCD-20','6055×2435×2896','≈ 14.6 ㎡','≈ 1,100 kg','6–8 /40HQ'],
   ['FCD-30','9000×2435×2896','≈ 21.8 ㎡','≈ 1,550 kg','4 /40HQ']],
  specs:[
-  {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco'},v:{en:'Galvanized columns & beams, bolted, standard corner castings',zh:'镀锌钢立柱、顶底梁，螺栓连接，标准角件',fr:'Poteaux et poutres galvanisés, boulonnés, pièces de coin',es:'Columnas y vigas galvanizadas, atornilladas, piezas de esquina'}},
-  {l:{en:'Panels',zh:'墙板 / 顶板',fr:'Panneaux',es:'Paneles'},v:{en:'50/75 mm sandwich panel, EPS/rock wool/glass wool',zh:'50/75 mm 夹芯板，EPS/岩棉/玻璃棉',fr:'Panneau sandwich 50/75 mm, EPS/laine de roche/laine de verre',es:'Panel sándwich 50/75 mm, EPS/lana de roca/lana de vidrio'}},
-  {l:{en:'Openings & Floor',zh:'门窗 / 地板',fr:'Menuiseries & plancher',es:'Aberturas y piso'},v:{en:'Steel door, aluminum windows; 15 mm MgO + PVC',zh:'钢质门、铝合金窗；15 mm 镁质板 + PVC',fr:'Porte acier, fenêtres aluminium ; MgO 15 mm + PVC',es:'Puerta acero, ventanas aluminio; MgO 15 mm + PVC'}},
-  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento'},v:{en:'Wind ≤ 120 km/h; Grade 8; rock wool Class A fire',zh:'抗风 ≤ 120 km/h；抗震 8 度；岩棉 A 级防火',fr:'Vent ≤ 120 km/h ; grade 8 ; laine de roche classe A',es:'Viento ≤ 120 km/h; grado 8; lana de roca clase A'}},
-  {l:{en:'Assembly & Life',zh:'组装 / 寿命',fr:'Montage & durée de vie',es:'Montaje y vida útil'},v:{en:'4 workers, ~2 h/unit; 15+ years',zh:'4 人约 2 小时/套；15 年以上',fr:'4 ouvriers, ~2 h/unité ; 15 ans et plus',es:'4 trabajadores, ~2 h/unidad; más de 15 años'}}
+  {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco',ar:'الإطار'},v:{en:'Galvanized columns & beams, bolted, standard corner castings',zh:'镀锌钢立柱、顶底梁，螺栓连接，标准角件',fr:'Poteaux et poutres galvanisés, boulonnés, pièces de coin',es:'Columnas y vigas galvanizadas, atornilladas, piezas de esquina',ar:'أعمدة وعوارض مجلفنة، موصولة بالبراغي، قوالب أركان قياسية'}},
+  {l:{en:'Panels',zh:'墙板 / 顶板',fr:'Panneaux',es:'Paneles',ar:'الألواح'},v:{en:'50/75 mm sandwich panel, EPS/rock wool/glass wool',zh:'50/75 mm 夹芯板，EPS/岩棉/玻璃棉',fr:'Panneau sandwich 50/75 mm, EPS/laine de roche/laine de verre',es:'Panel sándwich 50/75 mm, EPS/lana de roca/lana de vidrio',ar:'لوح ساندويتش 50/75 مم، إي بي إس/صوف صخري/صوف زجاجي'}},
+  {l:{en:'Openings & Floor',zh:'门窗 / 地板',fr:'Menuiseries & plancher',es:'Aberturas y piso',ar:'الفتحات والأرضية'},v:{en:'Steel door, aluminum windows; 15 mm MgO + PVC',zh:'钢质门、铝合金窗；15 mm 镁质板 + PVC',fr:'Porte acier, fenêtres aluminium ; MgO 15 mm + PVC',es:'Puerta acero, ventanas aluminio; MgO 15 mm + PVC',ar:'باب فولاذي، نوافذ ألمنيوم؛ أكسيد المغنيسيوم 15 مم + PVC'}},
+  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento',ar:'الأداء'},v:{en:'Wind ≤ 120 km/h; Grade 8; rock wool Class A fire',zh:'抗风 ≤ 120 km/h；抗震 8 度；岩棉 A 级防火',fr:'Vent ≤ 120 km/h ; grade 8 ; laine de roche classe A',es:'Viento ≤ 120 km/h; grado 8; lana de roca clase A',ar:'رياح ≤ 120 كم/س؛ درجة 8؛ صوف صخري فئة A مقاوم للحريق'}},
+  {l:{en:'Assembly & Life',zh:'组装 / 寿命',fr:'Montage & durée de vie',es:'Montaje y vida útil',ar:'التجميع والعمر'},v:{en:'4 workers, ~2 h/unit; 15+ years',zh:'4 人约 2 小时/套；15 年以上',fr:'4 ouvriers, ~2 h/unité ; 15 ans et plus',es:'4 trabajadores, ~2 h/unidad; más de 15 años',ar:'4 عمال، حوالي ساعتين/وحدة؛ أكثر من 15 عامًا'}}
  ],
- tags:{en:['Low Cost','Knock-down','Reusable','High Volume'],zh:['低成本','散件','可复用','走量'],fr:['Faible coût','Démontable','Réutilisable','Grand volume'],es:['Bajo costo','Desmontable','Reutilizable','Alto volumen']},
- apps:{en:'Site dormitories, temporary offices, guard houses, storage.',zh:'工地宿舍、临时办公、岗亭、仓储。',fr:'Dortoirs de chantier, bureaux temporaires, guérites, stockage.',es:'Dormitorios de obra, oficinas temporales, casetas, almacenamiento.'}
+ tags:{en:['Low Cost','Knock-down','Reusable','High Volume'],zh:['低成本','散件','可复用','走量'],fr:['Faible coût','Démontable','Réutilisable','Grand volume'],es:['Bajo costo','Desmontable','Reutilizable','Alto volumen'],ar:['منخفض التكلفة','مفكك','قابل لإعادة الاستخدام','كميات كبيرة']},
+ apps:{en:'Site dormitories, temporary offices, guard houses, storage.',zh:'工地宿舍、临时办公、岗亭、仓储。',fr:'Dortoirs de chantier, bureaux temporaires, guérites, stockage.',es:'Dormitorios de obra, oficinas temporales, casetas, almacenamiento.',ar:'مهاجع المواقع، المكاتب المؤقتة، أكشاك الحراسة، التخزين.'}
 },
 {
  id:'applecabin', img:'assets/products/applecabin.jpg',
- name:{en:'Apple Cabin / Pod House',zh:'苹果舱 / 苹果仓',fr:'Cabine Apple / Pod',es:'Cabina Apple / Pod'},
- alt:{en:'white apple cabin pod with curved glass in forest',zh:'森林中的白色苹果舱',fr:'cabine Apple blanche à verre galbé en forêt',es:'cabina Apple blanca con vidrio curvo en el bosque'},
+ name:{en:'Apple Cabin / Pod House',zh:'苹果舱 / 苹果仓',fr:'Cabine Apple / Pod',es:'Cabina Apple / Pod',ar:'كابينة آبل / منزل بود'},
+ alt:{en:'white apple cabin pod with curved glass in forest',zh:'森林中的白色苹果舱',fr:'cabine Apple blanche à verre galbé en forêt',es:'cabina Apple blanca con vidrio curvo en el bosque',ar:'كابينة آبل بيضاء بزجاج منحنٍ في الغابة'},
  desc:{
   en:'A curved or square pod with floor-to-ceiling glass and a modern look, installed by crane and ready to use. With strong commercial and hospitality appeal and high customization, it suits B&B, glamping, offices and retail.',
   zh:'圆弧或方形舱体造型，配落地玻璃幕墙，外观现代、吊装即用；商业与文旅属性强、定制化程度高，可用于民宿、营地、办公与商铺。',
   fr:'Un pod galbé ou carré avec verre du sol au plafond et un design moderne, installé à la grue et prêt à l’emploi. Fort attrait commercial et hôtelier, haute personnalisation : idéal pour chambres d’hôtes, glamping, bureaux et commerce.',
-  es:'Un pod curvo o cuadrado con vidrio de piso a techo y aspecto moderno, instalado con grúa y listo para usar. Con gran atractivo comercial y hotelero y alta personalización, sirve para B&B, glamping, oficinas y retail.'},
- mcols:{en:['Model','External L×W×H (mm)','Area','Weight','Shipping'],zh:['型号','外尺寸 (mm)','面积','自重','运输'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Transport'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Transporte']},
+  es:'Un pod curvo o cuadrado con vidrio de piso a techo y aspecto moderno, instalado con grúa y listo para usar. Con gran atractivo comercial y hotelero y alta personalización, sirve para B&B, glamping, oficinas y retail.',
+  ar:'كابينة بود منحنية أو مربعة بزجاج ممتد من الأرض إلى السقف ومظهر عصري، تُركّب برافعة وتصبح جاهزة للاستخدام. بجاذبية تجارية وسياحية قوية ودرجة تخصيص عالية، تناسب المبيت والإفطار والتخييم الفاخر والمكاتب ومحلات البيع.'},
+ mcols:{en:['Model','External L×W×H (mm)','Area','Weight','Shipping'],zh:['型号','外尺寸 (mm)','面积','自重','运输'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Transport'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Transporte'],ar:['الطراز','الأبعاد الخارجية (مم)','المساحة','الوزن','الشحن']},
  mrows:[
   ['FCA-600','6000×3000×3200','≈ 18 ㎡','≈ 2,500 kg','Flat-rack'],
   ['FCA-800','8000×3200×3300','≈ 25.6 ㎡','≈ 3,300 kg','Flat-rack']],
  specs:[
-  {l:{en:'Outer Shell',zh:'外壳',fr:'Enveloppe',es:'Envolvente'},v:{en:'Galvanized steel/aluminum frame, curved metal shell, fluorocarbon coating',zh:'镀锌钢/铝合金骨架，弧形金属外壳，氟碳喷涂',fr:'Cadre acier/aluminium, enveloppe métallique galbée, revêtement fluorocarboné',es:'Marco acero/aluminio, envolvente metálica curva, recubrimiento fluorocarbonado'}},
-  {l:{en:'Insulation',zh:'保温',fr:'Isolation',es:'Aislamiento'},v:{en:'50–100 mm rock wool/PU, λ ≤ 0.035 W/(m·K)',zh:'50–100 mm 岩棉/PU，导热系数 ≤ 0.035 W/(m·K)',fr:'Laine de roche/PU 50–100 mm, λ ≤ 0.035 W/(m·K)',es:'Lana de roca/PU 50–100 mm, λ ≤ 0.035 W/(m·K)'}},
-  {l:{en:'Glazing',zh:'玻璃',fr:'Vitrage',es:'Acristalamiento'},v:{en:'Tempered insulated floor-to-ceiling glass, 5+12A+5, Low-E option',zh:'中空钢化落地玻璃，5+12A+5，可配 Low-E',fr:'Verre trempé isolant du sol au plafond, 5+12A+5, Low-E en option',es:'Vidrio templado aislante de piso a techo, 5+12A+5, Low-E opcional'}},
-  {l:{en:'Interior Fit-out',zh:'室内精装',fr:'Aménagement intérieur',es:'Equipamiento interior'},v:{en:'Integrated ceiling, walls, flooring, LED, AC, bathroom, full wiring',zh:'集成吊顶、墙板、地板、LED、空调、独立卫浴、电路全配',fr:'Plafond, parois, plancher, LED, climatisation, salle de bain, câblage complet',es:'Techo, paredes, piso, LED, aire acondicionado, baño, cableado completo'}},
-  {l:{en:'Door',zh:'门窗',fr:'Porte',es:'Puerta'},v:{en:'Tempered glass door, optional smart lock',zh:'钢化玻璃门，智能门锁可选',fr:'Porte en verre trempé, serrure connectée en option',es:'Puerta de vidrio templado, cerradura inteligente opcional'}},
-  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento'},v:{en:'Wind ≤ 150 km/h; Grade 8; fire Class A',zh:'抗风 ≤ 150 km/h；抗震 8 度；防火 A 级',fr:'Vent ≤ 150 km/h ; grade 8 ; feu classe A',es:'Viento ≤ 150 km/h; grado 8; fuego clase A'}},
-  {l:{en:'Install & Life',zh:'安装 / 寿命',fr:'Installation & durée de vie',es:'Instalación y vida útil'},v:{en:'Lifted in place, ready same day; 15–20 years',zh:'整体吊装、当天可用；15–20 年',fr:'Mise en place à la grue, prêt le jour même ; 15–20 ans',es:'Instalado con grúa, listo el mismo día; 15–20 años'}}
+  {l:{en:'Outer Shell',zh:'外壳',fr:'Enveloppe',es:'Envolvente',ar:'الغلاف الخارجي'},v:{en:'Galvanized steel/aluminum frame, curved metal shell, fluorocarbon coating',zh:'镀锌钢/铝合金骨架，弧形金属外壳，氟碳喷涂',fr:'Cadre acier/aluminium, enveloppe métallique galbée, revêtement fluorocarboné',es:'Marco acero/aluminio, envolvente metálica curva, recubrimiento fluorocarbonado',ar:'هيكل فولاذي/ألمنيوم مجلفن، غلاف معدني منحنٍ، طلاء فلووروكربوني'}},
+  {l:{en:'Insulation',zh:'保温',fr:'Isolation',es:'Aislamiento',ar:'العزل'},v:{en:'50–100 mm rock wool/PU, λ ≤ 0.035 W/(m·K)',zh:'50–100 mm 岩棉/PU，导热系数 ≤ 0.035 W/(m·K)',fr:'Laine de roche/PU 50–100 mm, λ ≤ 0.035 W/(m·K)',es:'Lana de roca/PU 50–100 mm, λ ≤ 0.035 W/(m·K)',ar:'صوف صخري/بولي يوريثان 50–100 مم، معامل التوصيل ≤ 0.035 واط/(م·ك)'}},
+  {l:{en:'Glazing',zh:'玻璃',fr:'Vitrage',es:'Acristalamiento',ar:'التزجيج'},v:{en:'Tempered insulated floor-to-ceiling glass, 5+12A+5, Low-E option',zh:'中空钢化落地玻璃，5+12A+5，可配 Low-E',fr:'Verre trempé isolant du sol au plafond, 5+12A+5, Low-E en option',es:'Vidrio templado aislante de piso a techo, 5+12A+5, Low-E opcional',ar:'زجاج ممتد مقسّى عازل، 5+12A+5، خيار Low-E'}},
+  {l:{en:'Interior Fit-out',zh:'室内精装',fr:'Aménagement intérieur',es:'Equipamiento interior',ar:'التشطيب الداخلي'},v:{en:'Integrated ceiling, walls, flooring, LED, AC, bathroom, full wiring',zh:'集成吊顶、墙板、地板、LED、空调、独立卫浴、电路全配',fr:'Plafond, parois, plancher, LED, climatisation, salle de bain, câblage complet',es:'Techo, paredes, piso, LED, aire acondicionado, baño, cableado completo',ar:'سقف وجدران وأرضية متكاملة، إضاءة LED، مكيف، حمام، تمديدات كاملة'}},
+  {l:{en:'Door',zh:'门窗',fr:'Porte',es:'Puerta',ar:'الباب'},v:{en:'Tempered glass door, optional smart lock',zh:'钢化玻璃门，智能门锁可选',fr:'Porte en verre trempé, serrure connectée en option',es:'Puerta de vidrio templado, cerradura inteligente opcional',ar:'باب زجاج مقسّى، قفل ذكي اختياري'}},
+  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento',ar:'الأداء'},v:{en:'Wind ≤ 150 km/h; Grade 8; fire Class A',zh:'抗风 ≤ 150 km/h；抗震 8 度；防火 A 级',fr:'Vent ≤ 150 km/h ; grade 8 ; feu classe A',es:'Viento ≤ 150 km/h; grado 8; fuego clase A',ar:'رياح ≤ 150 كم/س؛ درجة 8؛ حريق فئة A'}},
+  {l:{en:'Install & Life',zh:'安装 / 寿命',fr:'Installation & durée de vie',es:'Instalación y vida útil',ar:'التركيب والعمر'},v:{en:'Lifted in place, ready same day; 15–20 years',zh:'整体吊装、当天可用；15–20 年',fr:'Mise en place à la grue, prêt le jour même ; 15–20 ans',es:'Instalado con grúa, listo el mismo día; 15–20 años',ar:'يُرفع برافعة ويصبح جاهزًا في اليوم نفسه؛ 15–20 عامًا'}}
  ],
- tags:{en:['Modern Design','Crane Install','Hospitality','Customizable'],zh:['现代设计','吊装即用','文旅','可定制'],fr:['Design moderne','Grue','Hôtellerie','Personnalisable'],es:['Diseño moderno','Con grúa','Hotelería','Personalizable']},
- apps:{en:'B&B, glamping, mobile office, cafe/retail, showroom, backyard studio.',zh:'文旅民宿、营地、移动办公、咖啡/商铺、展厅、后院工作室。',fr:'Chambres d’hôtes, glamping, bureau mobile, café/commerce, showroom, studio.',es:'B&B, glamping, oficina móvil, café/retail, showroom, estudio de jardín.'}
+ tags:{en:['Modern Design','Crane Install','Hospitality','Customizable'],zh:['现代设计','吊装即用','文旅','可定制'],fr:['Design moderne','Grue','Hôtellerie','Personnalisable'],es:['Diseño moderno','Con grúa','Hotelería','Personalizable'],ar:['تصميم عصري','تركيب برافعة','سياحة','قابل للتخصيص']},
+ apps:{en:'B&B, glamping, mobile office, cafe/retail, showroom, backyard studio.',zh:'文旅民宿、营地、移动办公、咖啡/商铺、展厅、后院工作室。',fr:'Chambres d’hôtes, glamping, bureau mobile, café/commerce, showroom, studio.',es:'B&B, glamping, oficina móvil, café/retail, showroom, estudio de jardín.',ar:'المبيت والإفطار، التخييم الفاخر، مكتب متنقل، مقهى/محل بيع، صالة عرض، استوديو في الفناء.'}
 },
 {
  id:'capsule', img:'assets/products/capsule.jpg',
- name:{en:'Space Capsule House',zh:'太空舱 / 胶囊房',fr:'Maison capsule spatiale',es:'Casa cápsula espacial'},
- alt:{en:'silver space capsule house with panoramic glass by fjord',zh:'峡湾景区的银色太空舱',fr:'maison capsule spatiale argentée à vitrage panoramique au fjord',es:'casa cápsula espacial plateada con vidrio panorámico junto al fiordo'},
+ name:{en:'Space Capsule House',zh:'太空舱 / 胶囊房',fr:'Maison capsule spatiale',es:'Casa cápsula espacial',ar:'منزل كبسولة فضائية'},
+ alt:{en:'silver space capsule house with panoramic glass by fjord',zh:'峡湾景区的银色太空舱',fr:'maison capsule spatiale argentée à vitrage panoramique au fjord',es:'casa cápsula espacial plateada con vidrio panorámico junto al fiordo',ar:'منزل كبسولة فضائية فضي بزجاج بانورامي بجانب المضيق البحري'},
  desc:{
   en:'An all-in-one smart capsule with the strongest futuristic design, highest integration and premium value. It includes smart controls, air conditioning, water heater, private bathroom, panoramic glass and blackout curtains, ideal for high-end resorts and scenic sites.',
   zh:'一体化全配智能舱，科技感最强、集成度最高、溢价能力强；配备智能控制、空调、热水器、独立卫浴、全景玻璃与遮光窗帘，适合高端度假村与景区。',
   fr:'Une capsule intelligente tout-en-un au design futuriste, à l’intégration maximale et à la valeur premium. Commandes connectées, climatisation, chauffe-eau, salle de bain privée, verre panoramique et rideaux occultants : idéale pour les resorts haut de gamme et sites touristiques.',
-  es:'Una cápsula inteligente todo en uno con diseño futurista, máxima integración y valor premium. Incluye controles inteligentes, aire acondicionado, calentador, baño privado, vidrio panorámico y cortinas blackout, ideal para resorts de lujo y sitios escénicos.'},
- mcols:{en:['Model','External L×W×H (mm)','Area','Weight','Level'],zh:['型号','外尺寸 (mm)','面积','自重','配置'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Niveau'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Nivel']},
+  es:'Una cápsula inteligente todo en uno con diseño futurista, máxima integración y valor premium. Incluye controles inteligentes, aire acondicionado, calentador, baño privado, vidrio panorámico y cortinas blackout, ideal para resorts de lujo y sitios escénicos.',
+  ar:'كبسولة ذكية متكاملة بتصميم مستقبلي وأعلى درجة من الدمج وقيمة ممتازة. تشمل تحكمًا ذكيًا وتكييفًا وسخان مياه وحمامًا خاصًا وزجاجًا بانوراميًا وستائر تعتيم، وهي مثالية للمنتجعات الراقية والمواقع السياحية.'},
+ mcols:{en:['Model','External L×W×H (mm)','Area','Weight','Level'],zh:['型号','外尺寸 (mm)','面积','自重','配置'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Niveau'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Nivel'],ar:['الطراز','الأبعاد الخارجية (مم)','المساحة','الوزن','المستوى']},
  mrows:[
   ['FCS-S1','6500×3200×3200','≈ 20 ㎡','≈ 4,200 kg','Standard'],
   ['FCS-S2','8500×3200×3200','≈ 27 ㎡','≈ 5,600 kg','With bedroom']],
  specs:[
-  {l:{en:'Outer Shell',zh:'外壳',fr:'Enveloppe',es:'Envolvente'},v:{en:'Aviation aluminum + galvanized steel frame, fluorocarbon finish, anti-corrosion',zh:'航空级铝合金 + 镀锌钢骨架，氟碳/烤漆，防腐防锈',fr:'Aluminium aéronautique + cadre acier galvanisé, finition fluorocarboné anti-corrosion',es:'Aluminio aeronáutico + marco acero galvanizado, acabado fluorocarbonado anticorrosión'}},
-  {l:{en:'Insulation',zh:'保温',fr:'Isolation',es:'Aislamiento'},v:{en:'Multi-layer PU + rock wool, for extreme cold and heat',zh:'多层复合保温（PU + 岩棉），适配严寒与高温',fr:'Multicouche PU + laine de roche, pour froid et chaleur extrêmes',es:'Multicapa PU + lana de roca, para frío y calor extremos'}},
-  {l:{en:'Smart System',zh:'智能系统',fr:'Système connecté',es:'Sistema inteligente'},v:{en:'Smart lock, central panel, electric curtains, scene lighting, app/voice control',zh:'智能门锁、中央控制面板、电动遮光窗帘、情景灯光、语音/APP 控制',fr:'Serrure connectée, panneau central, rideaux électriques, éclairage d’ambiance, commande app/voix',es:'Cerradura inteligente, panel central, cortinas eléctricas, iluminación de escena, control por app/voz'}},
-  {l:{en:'Glazing',zh:'玻璃',fr:'Vitrage',es:'Acristalamiento'},v:{en:'Panoramic tempered insulated Low-E glass, opening skylight',zh:'全景中空钢化 Low-E 玻璃，可开启观景天窗',fr:'Verre panoramique trempé isolant Low-E, lucarne ouvrante',es:'Vidrio panorámico templado aislante Low-E, tragaluz practicable'}},
-  {l:{en:'Mechanical & Electrical',zh:'机电',fr:'Mécanique & électricité',es:'Mecánica y electricidad'},v:{en:'Inverter AC, tankless water heater, fresh-air system, distribution box',zh:'变频空调、即热式热水器、新风系统、配电箱',fr:'Climatisation inverter, chauffe-eau instantané, ventilation, tableau électrique',es:'Aire inverter, calentador instantáneo, sistema de ventilación, tablero'}},
-  {l:{en:'Bathroom',zh:'卫浴',fr:'Salle de bain',es:'Baño'},v:{en:'Integrated shower, toilet, basin, waterproof base, exhaust fan',zh:'整体淋浴房、马桶、洗手盆、防水底盘、排风扇',fr:'Douche intégrée, WC, lavabo, base étanche, ventilateur',es:'Ducha integrada, inodoro, lavabo, base impermeable, extractor'}},
-  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento'},v:{en:'Wind ≤ 180 km/h; Grade 8; Class A; roof load 0.5 kN/㎡',zh:'抗风 ≤ 180 km/h；抗震 8 度；防火 A 级；屋面荷载 0.5 kN/㎡',fr:'Vent ≤ 180 km/h ; grade 8 ; classe A ; charge toiture 0.5 kN/㎡',es:'Viento ≤ 180 km/h; grado 8; clase A; carga de techo 0.5 kN/㎡'}},
-  {l:{en:'Shipping & Install',zh:'运输 / 安装',fr:'Transport & installation',es:'Transporte e instalación'},v:{en:'Flat-rack shipping, crane installation, connect utilities & use',zh:'平板柜运输，吊机整体安装，接水电即用',fr:'Transport flat-rack, installation à la grue, raccordement et usage',es:'Transporte flat-rack, instalación con grúa, conectar servicios y usar'}},
-  {l:{en:'Service Life',zh:'使用寿命',fr:'Durée de vie',es:'Vida útil'},v:{en:'20+ years',zh:'20 年以上',fr:'20 ans et plus',es:'Más de 20 años'}}
+  {l:{en:'Outer Shell',zh:'外壳',fr:'Enveloppe',es:'Envolvente',ar:'الغلاف الخارجي'},v:{en:'Aviation aluminum + galvanized steel frame, fluorocarbon finish, anti-corrosion',zh:'航空级铝合金 + 镀锌钢骨架，氟碳/烤漆，防腐防锈',fr:'Aluminium aéronautique + cadre acier galvanisé, finition fluorocarboné anti-corrosion',es:'Aluminio aeronáutico + marco acero galvanizado, acabado fluorocarbonado anticorrosión',ar:'ألمنيوم طائرات + هيكل فولاذي مجلفن، طلاء فلووروكربوني، مضاد للتآكل'}},
+  {l:{en:'Insulation',zh:'保温',fr:'Isolation',es:'Aislamiento',ar:'العزل'},v:{en:'Multi-layer PU + rock wool, for extreme cold and heat',zh:'多层复合保温（PU + 岩棉），适配严寒与高温',fr:'Multicouche PU + laine de roche, pour froid et chaleur extrêmes',es:'Multicapa PU + lana de roca, para frío y calor extremos',ar:'بولي يوريثان متعدد الطبقات + صوف صخري، للبرد والحرارة الشديدين'}},
+  {l:{en:'Smart System',zh:'智能系统',fr:'Système connecté',es:'Sistema inteligente',ar:'النظام الذكي'},v:{en:'Smart lock, central panel, electric curtains, scene lighting, app/voice control',zh:'智能门锁、中央控制面板、电动遮光窗帘、情景灯光、语音/APP 控制',fr:'Serrure connectée, panneau central, rideaux électriques, éclairage d’ambiance, commande app/voix',es:'Cerradura inteligente, panel central, cortinas eléctricas, iluminación de escena, control por app/voz',ar:'قفل ذكي، لوحة مركزية، ستائر كهربائية، إضاءة مشاهد، تحكم بالتطبيق/الصوت'}},
+  {l:{en:'Glazing',zh:'玻璃',fr:'Vitrage',es:'Acristalamiento',ar:'التزجيج'},v:{en:'Panoramic tempered insulated Low-E glass, opening skylight',zh:'全景中空钢化 Low-E 玻璃，可开启观景天窗',fr:'Verre panoramique trempé isolant Low-E, lucarne ouvrante',es:'Vidrio panorámico templado aislante Low-E, tragaluz practicable',ar:'زجاج Low-E بانورامي مقسّى عازل، كوة سقفية قابلة للفتح'}},
+  {l:{en:'Mechanical & Electrical',zh:'机电',fr:'Mécanique & électricité',es:'Mecánica y electricidad',ar:'الميكانيكا والكهرباء'},v:{en:'Inverter AC, tankless water heater, fresh-air system, distribution box',zh:'变频空调、即热式热水器、新风系统、配电箱',fr:'Climatisation inverter, chauffe-eau instantané, ventilation, tableau électrique',es:'Aire inverter, calentador instantáneo, sistema de ventilación, tablero',ar:'مكيف عاكس، سخان فوري، نظام تهوية، صندوق توزيع'}},
+  {l:{en:'Bathroom',zh:'卫浴',fr:'Salle de bain',es:'Baño',ar:'الحمام'},v:{en:'Integrated shower, toilet, basin, waterproof base, exhaust fan',zh:'整体淋浴房、马桶、洗手盆、防水底盘、排风扇',fr:'Douche intégrée, WC, lavabo, base étanche, ventilateur',es:'Ducha integrada, inodoro, lavabo, base impermeable, extractor',ar:'دش متكامل، مرحاض، حوض غسيل، قاعدة مقاومة للماء، مروحة شفط'}},
+  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento',ar:'الأداء'},v:{en:'Wind ≤ 180 km/h; Grade 8; Class A; roof load 0.5 kN/㎡',zh:'抗风 ≤ 180 km/h；抗震 8 度；防火 A 级；屋面荷载 0.5 kN/㎡',fr:'Vent ≤ 180 km/h ; grade 8 ; classe A ; charge toiture 0.5 kN/㎡',es:'Viento ≤ 180 km/h; grado 8; clase A; carga de techo 0.5 kN/㎡',ar:'رياح ≤ 180 كم/س؛ درجة 8؛ فئة A؛ حمل السقف 0.5 كيلو نيوتن/م²'}},
+  {l:{en:'Shipping & Install',zh:'运输 / 安装',fr:'Transport & installation',es:'Transporte e instalación',ar:'الشحن والتركيب'},v:{en:'Flat-rack shipping, crane installation, connect utilities & use',zh:'平板柜运输，吊机整体安装，接水电即用',fr:'Transport flat-rack, installation à la grue, raccordement et usage',es:'Transporte flat-rack, instalación con grúa, conectar servicios y usar',ar:'شحن على flat-rack، تركيب برافعة، ربط المرافق والاستخدام'}},
+  {l:{en:'Service Life',zh:'使用寿命',fr:'Durée de vie',es:'Vida útil',ar:'عمر الخدمة'},v:{en:'20+ years',zh:'20 年以上',fr:'20 ans et plus',es:'Más de 20 años',ar:'أكثر من 20 عامًا'}}
  ],
- tags:{en:['Smart Home','Futuristic','High-end Resort','Panoramic'],zh:['智能家居','科幻','高端度假','全景'],fr:['Maison connectée','Futuriste','Resort premium','Panoramique'],es:['Domótica','Futurista','Resort de lujo','Panorámico']},
- apps:{en:'Luxury resorts, scenic B&B, glamping, outdoor adventure, emergency housing.',zh:'高端度假村、景区民宿、glamping、户外探险、应急安置。',fr:'Resorts premium, chambres d’hôtes, glamping, aventure en plein air, logement d’urgence.',es:'Resorts de lujo, B&B escénicos, glamping, aventura al aire libre, vivienda de emergencia.'}
+ tags:{en:['Smart Home','Futuristic','High-end Resort','Panoramic'],zh:['智能家居','科幻','高端度假','全景'],fr:['Maison connectée','Futuriste','Resort premium','Panoramique'],es:['Domótica','Futurista','Resort de lujo','Panorámico'],ar:['منزل ذكي','مستقبلي','منتجع راقٍ','بانورامي']},
+ apps:{en:'Luxury resorts, scenic B&B, glamping, outdoor adventure, emergency housing.',zh:'高端度假村、景区民宿、glamping、户外探险、应急安置。',fr:'Resorts premium, chambres d’hôtes, glamping, aventure en plein air, logement d’urgence.',es:'Resorts de lujo, B&B escénicos, glamping, aventura al aire libre, vivienda de emergencia.',ar:'المنتجعات الفاخرة، المبيت والإفطار السياحي، التخييم الفاخر، المغامرات الخارجية، الإسكان الطارئ.'}
 },
 {
  id:'khouse', img:'assets/products/khouse.jpg',
- name:{en:'Prefab K-House',zh:'活动板房 / K式房',fr:'Maison préfabriquée K',es:'Casa prefabricada K'},
- alt:{en:'blue and white prefab K house single and double story',zh:'蓝白活动板房单双层',fr:'maison préfabriquée K bleue et blanche à un/deux étages',es:'casa prefabricada K azul y blanca de uno/dos pisos'},
+ name:{en:'Prefab K-House',zh:'活动板房 / K式房',fr:'Maison préfabriquée K',es:'Casa prefabricada K',ar:'منزل K الجاهز'},
+ alt:{en:'blue and white prefab K house single and double story',zh:'蓝白活动板房单双层',fr:'maison préfabriquée K bleue et blanche à un/deux étages',es:'casa prefabricada K azul y blanca de uno/dos pisos',ar:'منزل K جاهز أزرق وأبيض بطابق واحد وطابقين'},
  desc:{
   en:'Built on the K modular system in single or double stories, with mature technology and the lowest cost, plus an optional rock-wool fire rating. It suits temporary site buildings, simple offices and storage, and housing in price-sensitive regions.',
   zh:'按 K 模数定制，单层或双层，技术成熟、成本最低，岩棉防火可选；适用于工地临建、简易办公仓储及价格敏感地区住房。',
   fr:'Construite sur le système modulaire K en un ou deux étages, technologie mature et coût minimal, avec option feu laine de roche. Elle convient aux bâtiments temporaires de chantier, bureaux et stockage simples, et au logement dans les régions sensibles aux prix.',
-  es:'Construida sobre el sistema modular K en uno o dos pisos, con tecnología madura y el menor costo, además de opción ignífuga de lana de roca. Sirve para edificios temporarios de obra, oficinas y depósitos simples, y vivienda en regiones sensibles al precio.'},
- mcols:{en:['Item','Specification'],zh:['项目','规格'],fr:['Élément','Spécification'],es:['Elemento','Especificación']},
+  es:'Construida sobre el sistema modular K en uno o dos pisos, con tecnología madura y el menor costo, además de opción ignífuga de lana de roca. Sirve para edificios temporarios de obra, oficinas y depósitos simples, y vivienda en regiones sensibles al precio.',
+  ar:'مبني على نظام K الوحدوي بطابق واحد أو طابقين، بتقنية ناضجة وأقل تكلفة، مع خيار تصنيف حريق بالصوف الصخري. يناسب مباني المواقع المؤقتة والمكاتب والمستودعات البسيطة والإسكان في المناطق الحساسة للسعر.'},
+ mcols:{en:['Item','Specification'],zh:['项目','规格'],fr:['Élément','Spécification'],es:['Elemento','Especificación'],ar:['البند','المواصفة']},
  mrows:[
   ['Module','1K = 1820 mm, 2K/3K widths, single/double story'],
   ['Frame','Galvanized light-steel keel, bolted'],
   ['Panels','50/75 mm sandwich panel, EPS/rock wool/glass wool, 0.3–0.45 mm steel'],
   ['Openings & Floor','Steel door, aluminum windows; MgO + PVC flooring']],
  specs:[
-  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento'},v:{en:'Wind ≤ 100 km/h; Grade 7; rock wool Class A fire',zh:'抗风 ≤ 100 km/h；抗震 7 度；岩棉 A 级防火',fr:'Vent ≤ 100 km/h ; grade 7 ; laine de roche classe A',es:'Viento ≤ 100 km/h; grado 7; lana de roca clase A'}},
-  {l:{en:'Loading & Life',zh:'装箱 / 寿命',fr:'Chargement & durée de vie',es:'Carga y vida útil'},v:{en:'~80–100 ㎡ per 40HQ; 10–15 years',zh:'散件每 40HQ 约 80–100 ㎡；10–15 年',fr:'~80–100 ㎡ par 40HQ ; 10–15 ans',es:'~80–100 ㎡ por 40HQ; 10–15 años'}}
+  {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento',ar:'الأداء'},v:{en:'Wind ≤ 100 km/h; Grade 7; rock wool Class A fire',zh:'抗风 ≤ 100 km/h；抗震 7 度；岩棉 A 级防火',fr:'Vent ≤ 100 km/h ; grade 7 ; laine de roche classe A',es:'Viento ≤ 100 km/h; grado 7; lana de roca clase A',ar:'رياح ≤ 100 كم/س؛ درجة 7؛ صوف صخري فئة A مقاوم للحريق'}},
+  {l:{en:'Loading & Life',zh:'装箱 / 寿命',fr:'Chargement & durée de vie',es:'Carga y vida útil',ar:'التحميل والعمر'},v:{en:'~80–100 ㎡ per 40HQ; 10–15 years',zh:'散件每 40HQ 约 80–100 ㎡；10–15 年',fr:'~80–100 ㎡ par 40HQ ; 10–15 ans',es:'~80–100 ㎡ por 40HQ; 10–15 años',ar:'~80–100 م² لكل حاوية 40HQ؛ 10–15 عامًا'}}
  ],
- tags:{en:['Lowest Cost','Mature Tech','Fire Option','Temporary Site'],zh:['成本最低','技术成熟','防火可选','工地临建'],fr:['Coût minimal','Technologie mature','Option feu','Chantier'],es:['Menor costo','Tecnología madura','Opción ignífuga','Obra temporaria']},
- apps:{en:'Temporary site buildings, simple offices/storage, housing in developing regions.',zh:'工地临建、简易办公仓储、欠发达地区住房。',fr:'Bâtiments temporaires de chantier, bureaux/stockage simples, logement dans les régions en développement.',es:'Edificios temporarios de obra, oficinas/depósitos simples, vivienda en regiones en desarrollo.'}
+ tags:{en:['Lowest Cost','Mature Tech','Fire Option','Temporary Site'],zh:['成本最低','技术成熟','防火可选','工地临建'],fr:['Coût minimal','Technologie mature','Option feu','Chantier'],es:['Menor costo','Tecnología madura','Opción ignífuga','Obra temporaria'],ar:['أقل تكلفة','تقنية ناضجة','خيار حريق','موقع مؤقت']},
+ apps:{en:'Temporary site buildings, simple offices/storage, housing in developing regions.',zh:'工地临建、简易办公仓储、欠发达地区住房。',fr:'Bâtiments temporaires de chantier, bureaux/stockage simples, logement dans les régions en développement.',es:'Edificios temporarios de obra, oficinas/depósitos simples, vivienda en regiones en desarrollo.',ar:'مباني المواقع المؤقتة، المكاتب/المستودعات البسيطة، الإسكان في المناطق النامية.'}
 },
 {
  id:'accessories', img:'assets/products/accessories.jpg',
- name:{en:'Accessories & Supporting Products',zh:'配套产品',fr:'Produits complémentaires',es:'Productos complementarios'},
- alt:{en:'portable toilet and guard house sentry box',zh:'移动卫生间与岗亭',fr:'toilette portable et guérite',es:'inodoro portátil y caseta de vigilancia'},
+ name:{en:'Accessories & Supporting Products',zh:'配套产品',fr:'Produits complémentaires',es:'Productos complementarios',ar:'الملحقات والمنتجات الداعمة'},
+ alt:{en:'portable toilet and guard house sentry box',zh:'移动卫生间与岗亭',fr:'toilette portable et guérite',es:'inodoro portátil y caseta de vigilancia',ar:'مرحاض متنقل وكشك حراسة'},
  desc:{
   en:'Beyond the houses, we supply everything needed for a complete camp, deliverable in the same order for true one-stop procurement.',
   zh:'除主体房屋外，提供完整营地所需的配套产品，可与房屋同一订单交付，实现一站式采购。',
   fr:'Au-delà des maisons, nous fournissons tout le nécessaire pour un camp complet, livrable dans la même commande pour un véritable achat unique.',
-  es:'Además de las casas, suministramos todo lo necesario para un campamento completo, entregable en el mismo pedido para una verdadera compra integral.'},
- mcols:{en:['Product','Specification'],zh:['产品','规格/配置'],fr:['Produit','Spécification'],es:['Producto','Especificación']},
+  es:'Además de las casas, suministramos todo lo necesario para un campamento completo, entregable en el mismo pedido para una verdadera compra integral.',
+  ar:'إلى جانب المنازل، نوفر كل ما يلزم لمعسكر كامل، ويمكن تسليمه في الطلب نفسه لتحقيق شراء شامل من مصدر واحد.'},
+ mcols:{en:['Product','Specification'],zh:['产品','规格/配置'],fr:['Produit','Spécification'],es:['Producto','Especificación'],ar:['المنتج','المواصفة']},
  mrows:[
   ['Portable Toilet','1100×1100×2300 mm, FRP/steel, toilet, basin, tank, ventilation'],
   ['Energy Storage Container','20ft unit, batteries, inverter, power distribution, fire & climate control'],
@@ -792,11 +832,11 @@ const PRODUCTS = [
   ['Guard House / Sentry Box','Custom size, door/window, desk, AC provision'],
   ['Solar & Smart Home Kit','Panels, mounting, storage, controller, smart modules']],
  specs:[
-  {l:{en:'One-stop Procurement',zh:'一站式采购',fr:'Achat unique',es:'Compra integral'},v:{en:'All supporting items delivered with the houses in one order',zh:'全部配套与房屋同一订单交付',fr:'Tous les accessoires livrés avec les maisons en une commande',es:'Todos los accesorios entregados con las casas en un pedido'}},
-  {l:{en:'Customization',zh:'定制',fr:'Personnalisation',es:'Personalización'},v:{en:'Sizes and configurations tailored to project requirements',zh:'尺寸与配置按项目需求定制',fr:'Dimensions et configurations adaptées au projet',es:'Tamaños y configuraciones adaptados al proyecto'}}
+  {l:{en:'One-stop Procurement',zh:'一站式采购',fr:'Achat unique',es:'Compra integral',ar:'شراء شامل من مصدر واحد'},v:{en:'All supporting items delivered with the houses in one order',zh:'全部配套与房屋同一订单交付',fr:'Tous les accessoires livrés avec les maisons en une commande',es:'Todos los accesorios entregados con las casas en un pedido',ar:'تُسلّم جميع العناصر الداعمة مع المنازل في طلب واحد'}},
+  {l:{en:'Customization',zh:'定制',fr:'Personnalisation',es:'Personalización',ar:'التخصيص'},v:{en:'Sizes and configurations tailored to project requirements',zh:'尺寸与配置按项目需求定制',fr:'Dimensions et configurations adaptées au projet',es:'Tamaños y configuraciones adaptados al proyecto',ar:'تُصمَّم الأحجام والتشكيلات وفق متطلبات المشروع'}}
  ],
- tags:{en:['Portable Toilet','Energy Storage','Guard House','Solar Kit'],zh:['移动卫生间','储能舱','岗亭','光伏套件'],fr:['Toilette portable','Stockage énergie','Guérite','Kit solaire'],es:['Inodoro portátil','Almacenamiento energía','Caseta','Kit solar']},
- apps:{en:'Complete camps, workforce facilities, energy and security support.',zh:'完整营地、生活配套、能源与安防配套。',fr:'Camps complets, équipements du personnel, soutien énergie et sécurité.',es:'Campamentos completos, instalaciones para personal, energía y seguridad.'}
+ tags:{en:['Portable Toilet','Energy Storage','Guard House','Solar Kit'],zh:['移动卫生间','储能舱','岗亭','光伏套件'],fr:['Toilette portable','Stockage énergie','Guérite','Kit solaire'],es:['Inodoro portátil','Almacenamiento energía','Caseta','Kit solar'],ar:['مرحاض متنقل','تخزين طاقة','كشك حراسة','طقم شمسي']},
+ apps:{en:'Complete camps, workforce facilities, energy and security support.',zh:'完整营地、生活配套、能源与安防配套。',fr:'Camps complets, équipements du personnel, soutien énergie et sécurité.',es:'Campamentos completos, instalaciones para personal, energía y seguridad.',ar:'معسكرات كاملة، مرافق للقوى العاملة، دعم الطاقة والأمن.'}
 }
 ]
 const I18N = {
@@ -2015,7 +2055,312 @@ es:{
   links:'Enlaces rápidos',prods:'Productos',contact:'Contacto',
   bottom:'© 2026 FuchenTech. Todos los derechos reservados. Especificaciones sujetas al presupuesto final.'
  }
+ },
+ar:{
+ nav:{home:'الرئيسية',products:'المنتجات',solutions:'الحلول',factory:'المصنع',quality:'الجودة',projects:'المشاريع',insights:'رؤى',faq:'الأسئلة الشائعة',contact:'اتصل بنا'},
+ common:{quote:'احصل على عرض سعر',more:'اعرف المزيد',viewAll:'عرض كل المنتجات',send:'إرسال استفسار',lang:'اللغة',home:'الرئيسية',read:'اقرأ المقال'},
+ home:{
+  kicker:'شركة مصنعة لمنازل جاهزة ووحدوية حاصلة على شهادة CE وISO',
+  h1:'منازل جاهزة بمستوى هندسي، تُصنع في مصنعنا وتُسلّم إلى جميع أنحاء العالم',
+  p:'تقوم FuchenTech بتصميم وتصنيع منازل حاوية قابلة للتوسعة والطي ومسطحة التعبئة وقابلة للفك، وكابينات آبل وكبسولات فضائية ذكية، بتخصيص كامل وشهادات من جهات خارجية، مدعومة بخدمات تصدير متكاملة.',
+  cta1:'احصل على سعر المصنع',cta2:'استكشف المنتجات',
+  stats:[{n:'8',l:'خطوط إنتاج'},{n:'30',l:'أيام إنتاج'},{n:'1',l:'يوم تركيب بالموقع'},{n:'10',l:'شهادات ومعايير'}],
+  introTitle:'شركة مصنعة تفكر كشريك هندسي',
+  introP:'يقع مقر FuchenTech في حزام صناعة الإسكان المتكامل في خبي، وهي شركة مباني جاهزة ووحدوية تبيع مباشرة من المصنع، وتضم هندسة إنشائية داخلية وإنتاجًا موحدًا للفولاذ والألواح وفريق تصدير متكامل. نجمع بين كفاءة تكلفة التصنيع في المصنع والوثائق والشهادات وانضباط المشاريع التي يتطلبها المشترون الدوليون، لتصل مشاريعك السكنية مطابقة للمواصفات وفي الموعد المحدد وجاهزة للتركيب.',
+  prodTitle:'مجموعة منتجاتنا',prodSub:'ثمانية خطوط إنتاج هندسية لمشاريع الإسكان والضيافة والإنشاءات والتعدين والطوارئ والتخييم الفاخر.',
+  whyTitle:'لماذا يختار المشترون حول العالم FuchenTech',whySub:'شريك واحد مسؤول من أول حساب حتى التسليم.',
+  why:[
+   {ic:'💰',h:'وفورات البيع المباشر من المصنع',p:'بلا وسطاء. تشتري بسعر المصنع وتحتفظ بهامش الربح.'},
+   {ic:'🛡️',h:'معتمد ومطابق',p:'CE وISO 9001/14001/45001 وموثق من جهات خارجية، مع ملفات فنية كاملة.'},
+   {ic:'📐',h:'هندسة داخلية',p:'تصميم إنشائي وكهربائي وتخطيطي مخصص وفق أكوادك ومناخك.'},
+   {ic:'⚙️',h:'تصنيع دقيق',p:'قطع بالليزر وتشغيل CNC وإنتاج موحد قابل للتكرار.'},
+   {ic:'🚢',h:'تصدير شامل من مصدر واحد',p:'الجمارك وتحميل الحاويات الأمثل والشحن البحري العالمي أو الباب إلى الباب.'},
+   {ic:'🤝',h:'دعم فني',p:'إرشاد التركيب والرسومات وخدمات ما بعد البيع المستجيبة على المدى الطويل.'}],
+  solTitle:'حلول حسب التطبيق',solSub:'أنظمة جاهزة مصممة خصيصًا لكل صناعة.',
+  certTitle:'معتمد وفق المعايير الدولية',certSub:'شهادات مستقلة وأنظمة جودة مُدققة.',
+  testiTitle:'ماذا يقول شركاؤنا',
+  logTitle:'تسليم عالمي مُحسّن لتكلفة الوصول',
+  ctaTitle:'هل لديك مشروع أو مناقصة؟',ctaP:'شارك بلدك والطراز والكمية، وسيرد مهندسونا بعرض سعر مصنع مفصل.',ctaBtn:'تحدث إلى فريق المبيعات'
+ },
+ products:{title:'المنتجات',sub:'منازل حاوية جاهزة ووحدوية مصنعة في المصنع بمواصفات هندسية كاملة.',note:'تعكس المواصفات الممارسات الهندسية السائدة للاسترشاد؛ وتسود المعاملات الفعلية في عرض السعر النهائي والرسومات المؤكدة.'},
+ solutions:{
+  title:'حلول حسب التطبيق',sub:'أنظمة إسكان جاهزة هندسية لكل صناعة وبيئة.',
+  items:[
+   {img:'assets/residential.jpg',h:'الإسكان السكني والوحدات الملحقة (ADU)',p:'منازل ميسورة ووحدات سكنية ملحقة في الفناء الخلفي.'},
+   {img:'assets/glamping-forest.jpg',h:'التخييم الفاخر والضيافة',p:'كبائن منتجعات ومبيت وإفطار وتخييم فاخر بجاذبية عالية للنزلاء.'},
+   {img:'assets/workers-qc.jpg',h:'مخيمات القوى العاملة والإنشاءات',p:'مهاجع ومكاتب ومطاعم موقع سريعة الانتشار.'},
+   {img:'assets/precision.jpg',h:'التعدين وحقول النفط والطاقة',p:'مخيمات متينة ومنازل حقول النفط وحاويات تخزين الطاقة.'},
+   {img:'assets/glamping-snow.jpg',h:'الطوارئ والإغاثة من الكوارث',p:'مأوى سريع وإسكان مؤقت للمناخات القاسية.'},
+   {img:'assets/global.jpg',h:'التجارة والمكاتب ومحلات البيع',p:'مكاتب متنقلة وأكشاك حراسة وصالات عرض ووحدات بيع.'},
+   {img:'assets/city-construction.jpg',h:'التعليم والمباني العامة',p:'فصول وحدوية وعيادات ومرافق عامة متعددة الطوابق.'},
+   {img:'assets/fire-resistance.jpg',h:'مرافق مقاومة للحريق وآمنة',p:'وحدات صوف صخري مقاومة للحريق للتطبيقات عالية السلامة.'}]
+ },
+ factory:{
+  title:'المصنع',sub:'هندسة داخلية ومعدات دقيقة وإنتاج مُدقّق.',
+  capTitle:'القدرة التصنيعية',
+  capP:'تقع منشآتنا في حزام صناعة الإسكان المتكامل في خبي، وتشمل تصنيع الهياكل الفولاذية وإنتاج ألواح الساندويتش والمعالجة بالليزر وCNC والتجميع المسبق واختبار الوحدات المنتهية. وتحافظ سلسلة التوريد المحلية الناضجة على استقرار مهل التسليم واتساق الجودة.',
+  band:[{img:'assets/prefab-production.jpg',c:'إنتاج المكونات مسبقة الصنع'},{img:'assets/steel-structure.jpg',c:'تصنيع الهياكل الفولاذية'},{img:'assets/industrial-park.jpg',c:'مرافق الحديقة الصناعية'}],
+  parkTitle:'مرافق المصنع وحجمه',
+  parkBand:[{img:'assets/factory-aerial.jpg',c:'منظر جوي للحديقة الصناعية'},{img:'assets/plant-aerial.jpg',c:'مصنع تصنيع متكامل كبير المسافة'}],
+  equipTitle:'معدات دقيقة',
+  equipBand:[{img:'assets/laser-cutting.jpg',c:'قطع ليزر وبلازما CNC'},{img:'assets/cnc-machining.jpg',c:'تشغيل وحفر CNC'},{img:'assets/warehouse-interior.jpg',c:'المستودع وإدارة المخزون'}],
+  procTitle:'من التصميم حتى التسليم',
+  proc:[
+   {h:'التصميم والهندسة',p:'رسومات تخطيطية وإنشائية وكهربائية مخصصة وفق المعايير المحلية.'},
+   {h:'تصنيع الهيكل الفولاذي',p:'قطع ولحام وجلفنة الهياكل وقوالب الأركان.'},
+   {h:'إنتاج الألواح',p:'ألواح جدران وأسقف ساندويتش بقلب عازل مختار.'},
+   {h:'التجميع المسبق ومراقبة الجودة',p:'تجميع تجريبي وفحوص جودة قبل التغليف.'},
+   {h:'التغليف والتحميل',p:'تغليف الهياكل والألواح مع حماية الأركان.'},
+   {h:'الشحن والتركيب في الموقع',p:'شحن بحري عالمي مع إرشاد التركيب.'}],
+  qcTitle:'مراقبة الجودة',qcP:'تجتاز كل وحدة فحص المواد الواردة وفحوص أثناء العملية والتحقق النهائي من التجميع المسبق، مدعومة بوثائق فنية كاملة.',
+  logTitle:'الخدمات اللوجستية والتسليم العالمي',logP:'من مصنعنا إلى الموانئ الرئيسية، ندير تغليف التصدير والتخليص الجمركي والشحن البحري العالمي. تدخل الوحدات القابلة للطي والتوسعة في الحاويات القياسية لخفض تكلفة الوصول، بينما تُشحن الكبائن والكبسولات على معدات flat-rack أو open-top.',
+  logBand:[{img:'assets/port-yard.jpg',c:'ساحة تخزين الحاويات في الميناء'},{img:'assets/port-aerial.jpg',c:'منظر جوي لمحطة الحاويات'},{img:'assets/cargo-ship.jpg',c:'سفينة شحن عابرة للمحيطات'},{img:'assets/container-yard.jpg',c:'ساحة حاويات مرتبطة بمدن العالم'}]
+ },
+ quality:{
+  title:'الجودة والشهادات',sub:'شهادات مستقلة وأنظمة مُدققة وجودة يمكن تتبعها.',
+  certTitle:'الشهادات والمعايير',
+  certs:[
+   {s:'CE',h:'علامة CE',p:'مطابقة الاتحاد الأوروبي للمتطلبات الإنشائية والسلامة'},
+   {s:'ISO',h:'ISO 9001',p:'نظام إدارة جودة معتمد'},
+   {s:'14001',h:'ISO 14001',p:'نظام إدارة بيئية'},
+   {s:'45001',h:'ISO 45001',p:'إدارة الصحة والسلامة المهنية'},
+   {s:'SGS',h:'موثق من SGS',p:'تحقق طرف ثالث من المصنع والمنتج'},
+   {s:'BV',h:'Bureau Veritas',p:'فحص وشهادات مستقلة'},
+   {s:'ASTM',h:'مطابق لـ ASTM',p:'معايير المواد والإنشاءات الأمريكية'},
+   {s:'EN',h:'EN 1090',p:'المعيار الأوروبي لتنفيذ الهياكل الفولاذية'},
+   {s:'AS/NZS',h:'AS/NZS',p:'معايير البناء في أستراليا ونيوزيلندا'},
+   {s:'UL',h:'مطابق لـ UL',p:'الامتثال الأمريكي للسلامة والكهرباء'}],
+  qcTitle:'عملية مراقبة الجودة',
+  qcSteps:[
+   {h:'فحص المواد الواردة',p:'التحقق من درجة الفولاذ وسمك الألواح والعزل عند الوصول.'},
+   {h:'التحكم أثناء العملية',p:'فحوص الأبعاد في مراحل القطع واللحام والتجميع.'},
+   {h:'التجميع التجريبي',p:'تُجمّع كل وحدة مسبقًا وتُجهّز قبل التغليف.'},
+   {h:'اختبار الوحدة المنتهية',p:'فحوص الحمل والكهرباء والإحكام على الوحدات المكتملة.'},
+   {h:'تدقيق طرف ثالث',p:'فحص وشهادة SGS/BV متاحة عند الطلب.'}],
+  testTitle:'اختبار الأداء',
+  tests:[
+   {h:'الحمل الإنشائي',p:'التحقق من الأحمال الحية للسقف والأرضية'},
+   {h:'مقاومة الحريق',p:'تصنيفات قلب الصوف الصخري فئة A وEPS فئة B1'},
+   {h:'حمل الرياح',p:'حتى 180 كم/س في الطرازات المعززة'},
+   {h:'العزل المائي',p:'إحكام الوصلات واختبار تسرب الغلاف'},
+   {h:'الأداء الحراري',p:'توصيلية منخفضة حتى 0.035 واط/(م·ك)'},
+   {h:'السلامة الكهربائية',p:'مطابقة التمديدات والتأريض والمكونات'}]
+ },
+ projects:{
+  title:'مشاريع عالمية',sub:'حلول وحدوية تمثيلية عبر المناطق المستهدفة.',
+  note:'حلول إقليمية توضيحية؛ تُؤكَّد تفاصيل المشروع مع الرسومات والطلبات النهائية.',
+  items:[
+   {img:'assets/products/expandable.jpg',r:'أمريكا الشمالية',h:'منزل قابل للتوسعة (ADU)',p:'وحدة قابلة للتوسعة مقاس 20 قدمًا كوحدة سكنية ملحقة في الفناء.'},
+   {img:'assets/products/applecabin.jpg',r:'أوروبا',h:'كابينة استوديو في الفناء',p:'كابينة آبل معزولة تُستخدم كمكتب حديقة.'},
+   {img:'assets/products/flatpack.jpg',r:'الشرق الأوسط',h:'مخيم قوى عاملة',p:'وحدات إقامة مسطحة التعبئة متعددة الطوابق على نطاق واسع.'},
+   {img:'assets/products/capsule.jpg',r:'جنوب شرق آسيا',h:'منتجع تخييم فاخر',p:'كبسولات فضائية ذكية لمنتجع عطلات.'},
+   {img:'assets/products/folding.jpg',r:'أفريقيا',h:'مهجع موقع',p:'وحدات حاوية قابلة للطي لإقامة مخيم سريعة.'},
+   {img:'assets/products/detachable.jpg',r:'أمريكا اللاتينية',h:'إسكان ساحلي',p:'وحدات قابلة للفك مصممة للرياح والرطوبة.'},
+   {img:'assets/products/khouse.jpg',r:'وسط آسيا',h:'مقر مشروع',p:'مكاتب ومهاجع بنظام K للمواقع النائية.'},
+   {img:'assets/products/accessories.jpg',r:'أوقيانوسيا',h:'مرافق مخيم متكاملة',p:'مراحيض متنقلة وأكشاك حراسة وأطقم شمسية.'}]
+ },
+ insights:{
+  title:'رؤى وأدلة شراء',sub:'معرفة عملية من أرض المصنع للمستوردين والمطورين.',
+  back:'العودة إلى الرؤى',min:'دقائق قراءة',by:'فريق هندسة FuchenTech',noteT:'نقطة رئيسية',
+  prev:'السابق',next:'التالي',
+  ctaH:'هل تخطط لاستيراد أو مشروع؟',
+  ctaP:'أرسل لنا الكميات وميناء الوجهة والمناخ المحلي. سيرد فريق الهندسة بعرض سعر مصنع وخطة تحميل ووثائق المطابقة.',
+  ctaBtn:'اطلب عرض سعر المصنع',
+  posts:[
+   {img:'assets/container-yard.jpg',tag:'دليل شراء',rd:7,
+    h:'كيف تختار منزل حاوية بدرجة تصدير',
+    p:'فحوص الفولاذ والألواح واللحام والوثائق التي تفصل الوحدات المعتمدة عن الواردات منخفضة الجودة.',
+    lead:'تُعرَّف الوحدة بدرجة التصدير بما هو مدمج فيها، لا بتشطيبها. يقدم هذا الدليل للمشترين قائمة تحقق قابلة للتكرار للفولاذ والألواح والحماية من التآكل والوثائق.',
+    sections:[
+     {h:'فولاذ الهيكل والمقطع الإنشائي',
+      p:'يحمل الهيكل كل الأحمال الرأسية وأحمال الرياح والرفع. حدد درجة الفولاذ ومقطع الأنبوب وسمك الجدار كتابة بدل قبول وصف عام مثل "فولاذ قياسي".',
+      points:[
+       'درجة إنشائية Q235B أو Q355B (تعادل S235/S355 وفق المعايير الأوروبية)، مرفقة بشهادات اختبار المطحنة.',
+       'تستخدم مقاطع الأنابيب الشائعة جدار 2.0–2.5 مم لأعضاء الجدران والأسقف القياسية، و3.0–4.0 مم لأعمدة الأركان ونقاط الرفع.',
+       'اطلب رسومات المقاطع وتأكد استخدام السماكة نفسها في الإنتاج وفي الوحدة المشحونة.']},
+     {h:'ألواح الساندويتش ومادة القلب',
+      p:'تحدد الألواح العزل وسلوك الحريق والراحة الصوتية. يمكن للوحين مُعلَّمين 50 مم استخدام قلب وأغلفة فولاذية مختلفة تمامًا.',
+      points:[
+       'تشمل خيارات القلب الصوف الصخري (رد فعل حريق حتى A1) وEPS (اقتصادي) والصوف الزجاجي وPU/PIR (أداء حراري أعلى).',
+       'الأغلفة الفولاذية عادة فولاذ ملون 0.3–0.5 مم؛ تحقق كثافة الصوف الصخري (حوالي 100–120 كجم/م³) وكثافة EPS (حوالي 12–18 كجم/م³).',
+       'طابق سماكة اللوح (50/75/100 مم) مع المناخ المحلي وفئة الحريق المطلوبة.']},
+     {h:'اللحام والجلفنة والحماية من التآكل',
+      points:[
+       'يجب أن تكون اللحامات مستمرة عند الوصلات الحاملة، مع إزالة الخبث وغياب الشقوق أو المسامية الظاهرة.',
+       'تحضير السطح إلى Sa 2.5 قبل الطلاء التمهيدي والنهائي، أو هياكل مجلفنة للأسواق الرطبة والساحلية.',
+       'تُحدَّد طبقة الزنك عادة من Z80 إلى Z275 (جم/م²) حسب بيئة التآكل.']},
+     {h:'الوثائق وفحوص ما قبل الشحن',
+      p:'الأوراق جزء من المنتج. تدعم التخليص الجمركي ومطالبات التأمين وأي نزاع ضمان لاحق.',
+      points:[
+       'شهادات المطحنة وبيانات الألواح والفولاذ وتقارير اختبار طرف ثالث.',
+       'فحص ما قبل الشحن قبل التحميل، مع صور لسماكة الهيكل واللحامات ولوحة الاسم.',
+       'قائمة تعبئة وفاتورة متسقة مع نطاق شهادة الطراز المطلوب.'],
+      note:'غالبًا ما تغفل الوحدة الأرخص سعرًا السماكة والكثافة والوثائق التي لا تظهر إلا بعد التسليم. قارن وفق مواصفة متفق عليها، لا وفق صورة.'}]
+   },
+   {img:'assets/cargo-ship.jpg',tag:'التكلفة',rd:6,
+    h:'قابل للتوسعة مقابل مسطح التعبئة: مقارنة إجمالية لتكلفة الوصول',
+    p:'قارن سعر الوحدة وتحميل الحاويات والعمالة في الموقع وزمن التركيب للوصول إلى التكلفة الحقيقية لكل متر مربع.',
+    lead:'سعر الوحدة ليس إلا بندًا واحدًا في الحساب. تشمل المقارنة الحقيقية كفاءة الشحن والعمالة الميدانية ومعدات الرفع والوقت قبل أن تصبح الوحدة قابلة للاستخدام.',
+    sections:[
+     {h:'بناء نموذج تكلفة الوصول',
+      p:'لكل خيار، اجمع عناصر التكلفة نفسها لتكون المقارنة متكافئة.',
+      points:[
+       'سعر المصنع مضافًا إليه النقل الداخلي ورسوم التصدير والميناء.',
+       'الشحن البحري، الذي يحدده عدد الأمتار المربعة القابلة للاستخدام داخل حاوية واحدة.',
+       'الرسوم الجمركية ومناولة الوجهة واستئجار الرافعة أو الرافعة الشوكية والعمالة الميدانية.']},
+     {h:'كفاءة التحميل',
+      points:[
+       'تُطوى الوحدة القابلة للتوسعة إلى أبعاد الشحن القياسية وتُحمَّل عادة كوحدة كاملة مجهزة واحدة لكل 40HQ، لتتمدد إلى حوالي 37–40 م² من المساحة المنتهية.',
+       'تُورَّد وحدات التعبئة المسطحة مفككة؛ ويمكن لحاوية 40HQ عادة حمل عدة وحدات (غالبًا 6–8 وحدات حسب المواصفة)، مما يمنح تكلفة شحن أقل لكل متر مربع.',
+       'تعتمد الأعداد الدقيقة على الأبعاد والتزجيج والتغليف؛ أكدها وفق خطة تحميل المورد.']},
+     {h:'العمالة الميدانية وزمن التركيب',
+      points:[
+       'قابل للتوسعة: فتح هيدروليكي أو يدوي وربط المرافق، عادة خلال يوم واحد بطاقم صغير ومعدات رفع.',
+       'مسطح التعبئة: تجميع ألواح وهيكل يتطلب ساعات عمل أكثر، عادة 4–6 عمال يجمعون كل وحدة خلال جزء من يوم أو يوم كامل.',
+       'حيث تكون العمالة المحلية باهظة أو نادرة، تسد الوحدة القابلة للتوسعة المجهزة جزءًا كبيرًا من فجوة السعر.']},
+     {h:'كيف تختار',
+      table:{cap:'عوامل قرار إرشادية',
+       head:['العامل','قابل للتوسعة','مسطح التعبئة'],
+       rows:[
+        ['الشحن لكل م²','أعلى','أقل'],
+        ['العمالة الميدانية المطلوبة','منخفضة','أعلى'],
+        ['سرعة التسليم','الأسرع','أبطأ'],
+        ['الأنسب','دفعات صغيرة، استخدام عاجل، أسواق عالية تكلفة العمالة','مشاريع كبيرة، أسواق منخفضة تكلفة العمالة، طلبات متكررة']]},
+      note:'شغّل النموذجين بعرض الشحن الفعلي والأجر اليومي المحلي. يتغير الترتيب مع ميناء الوجهة وسوق العمالة، لا مع المنتج وحده.'}]
+   },
+   {img:'assets/laser-cutting.jpg',tag:'المطابقة',rd:6,
+    h:'شهادات CE وISO: ما الذي يجب أن يتحقق منه المستوردون',
+    p:'افهم علامة CE وISO 9001/14001/45001 وكيف تتحقق من الملفات الفنية للمورد.',
+    lead:'شعار الشهادة ليس دليلًا. يجب على المستوردين التحقق من الجهة التي أصدرت الشهادة والمعيار والنطاق الذي تغطيه، وما إذا كانت الملفات الفنية موجودة فعلًا.',
+    sections:[
+     {h:'ما الذي تعنيه العلامات الرئيسية',
+      points:[
+       'علامة CE بموجب لائحة منتجات البناء (EU 305/2011) مدعومة بإعلان أداء؛ وقد تشير الأعمال الفولاذية الإنشائية إلى EN 1090.',
+       'تغطي ISO 9001 إدارة الجودة، وISO 14001 الإدارة البيئية، وISO 45001 الصحة والسلامة المهنية؛ وهي شهادات أنظمة لا اعتمادات منتجات.',
+       'SGS وBureau Veritas جهتا فحص وتحقق؛ تصف تقاريرهما العينات المختبرة وتدقيقات المصنع.']},
+     {h:'تحقق من الشهادة، لا تكتفِ بمعاينتها',
+      points:[
+       'تحقق من رقم الشهادة في سجل الجهة المصدرة أو الجهة المُخطِرة.',
+       'أكد تطابق اسم الحامل والمعيار والنطاق وتواريخ الصلاحية مع المورد والمنتج.',
+       'احذر من الوثائق ذاتية الإصدار المقدمة كشهادة طرف ثالث.']},
+     {h:'الملفات الفنية المطلوب طلبها',
+      points:[
+       'إعلان الأداء والوثائق الفنية المرتبطة بـCE.',
+       'تقارير اختبار الأحمال الإنشائية ورد فعل الحريق، والسلامة الكهربائية عند الاقتضاء.',
+       'شهادات المواد ودليل جودة المصنع أو ملخص التدقيق.'],
+      note:'نطاق الشهادة مهم. الشهادة السارية لطراز أو مصنع مختلف لا تغطي الوحدة التي تستوردها.'}]
+   },
+   {img:'assets/port-aerial.jpg',tag:'الشحن',rd:6,
+    h:'دليل تحميل الحاويات للمنازل الوحدوية',
+    p:'كيف يؤثر الشحن القابل للطي ومسطح التعبئة وflat-rack وopen-top على السعة والشحن والتأمين.',
+    lead:'تغير طريقة الشحن مباشرة السعة والشحن والتأمين. طابق شكل المنتج مع الحاوية المناسبة وأكد خطة التحميل قبل الحجز.',
+    sections:[
+     {h:'سعات الحاويات القياسية',
+      points:[
+       'تقدم 20GP حوالي 28–33 م³، و40GP حوالي 67 م³، و40HQ حوالي 76 م³؛ و40HQ هي الحاوية الرئيسية للإسكان القابل للطي ومسطح التعبئة.',
+       'تتعامل حاويات flat-rack وopen-top مع الكبائن والكبسولات كبيرة الحجم التي تتجاوز الأبعاد القياسية.']},
+     {h:'التحميل النموذجي حسب نوع المنتج',
+      table:{cap:'تحميل إرشادي (تحقق وفق الخطة النهائية)',
+       head:['شكل المنتج','الحاوية','التحميل النموذجي'],
+       rows:[
+        ['منزل حاوي قابل للطي','40HQ','عدة وحدات مطوية'],
+        ['مسطح التعبئة (مفكك)','40HQ','وحدات متعددة، حجم كبير'],
+        ['قابل للتوسعة (مجهز بالكامل)','40HQ','وحدة كاملة واحدة'],
+        ['كابينة آبل/كبسولة','flat-rack/open-top','لكل وحدة، كبير الحجم']]}},
+     {h:'التغليف والحماية',
+      points:[
+       'غشاء مقاوم للرطوبة وحماية الحواف والأركان وربط داخلي لمنع الحركة أثناء النقل.',
+       'أي تغليف خشب صلب يجب أن يستوفي ISPM 15 (مُدخَّن أو معالج حراريًا ومختوم).',
+       'الزجاج والتشطيبات الهشة تحتاج إلى صناديق منفصلة أو حماية معززة.']},
+     {h:'الشروط والتأمين والوثائق',
+      points:[
+       'حدد شروط Incoterms (FOB أو CIF أو DDP) ومن يحجز الشحن والتأمين.',
+       'ضع في الاعتبار تغطية شاملة المخاطر أثناء النقل البحري، خاصة للوحدات المزججة والمجهزة.',
+       'حافظ على اتساق سند الشحن وقائمة التعبئة والفاتورة للتخليص.'],
+      note:'تختلف أرقام التحميل مع المواصفة والتغليف. اعمل دائمًا وفق خطة تحميل مكتوبة خاصة بالطراز، لا تقدير عام.'}]
+   },
+   {img:'assets/glamping-snow.jpg',tag:'تقني',rd:8,
+    h:'العزل والأداء المناخي: دليل المشتري',
+    p:'كيف ترتبط قلوب الألواح والتوصيل الحراري وقيم R بالمناخات الباردة والحارة والرطبة والساحلية.',
+    lead:'تتقرر الراحة واستخدام الطاقة بغلاف المبنى. فهم مواد القلب وقيم R يمكّن المشترين من تحديد اللوح المناسب لكل مناخ بدل المبالغة أو التقصير.',
+    sections:[
+     {h:'مواد القلب والتوصيل الحراري',
+      p:'التوصيل الحراري (لامدا، بواط/(م·ك)) يقيس تدفق الحرارة، وكلما قل كان أفضل. تختلف مواد القلب في العزل وسلوك الحريق.',
+      points:[
+       'PU/PIR: لامدا حوالي 0.022–0.026، عزل قوي، فئة حريق عادة B1/B2.',
+       'EPS: لامدا حوالي 0.034–0.038، اقتصادي وقابل للاحتراق؛ فئة الحريق تعتمد على الدرجة.',
+       'الصوف الصخري: لامدا حوالي 0.038–0.040، رد فعل حريق حتى A1، مع أداء صوتي جيد.']},
+     {h:'قراءة قيم R',
+      p:'المقاومة الحرارية R تساوي سماكة اللوح مقسومة على التوصيل: R = d / لامدا. لوح PU 100 مم بلامدا 0.022 يصل إلى حوالي R4.5، بينما السماكة نفسها من الصوف الصخري تعطي R أقل لكن مقاومة حريق أفضل.',
+      points:[
+       'مضاعفة السماكة تضاعف R تقريبًا للقلب نفسه.',
+       'الجسور الحرارية عند الهيكل الفولاذي وتسرب الهواء تؤثر أيضًا على الأداء الحقيقي، لا قيمة R للوح وحدها.']},
+     {h:'التحديد حسب المناخ',
+      points:[
+       'المناطق الباردة: ألواح 75–150 مم، زجاج مزدوج، والاهتمام بعزل الأرضية والسقف.',
+       'المناطق الحارة: تشطيب سقف عاكس، تهوية وتظليل، مع عزل معتدل لخفض اكتساب الحرارة.',
+       'المناطق الاستوائية الرطبة: تشطيبات مقاومة للعفن وتحكم بالبخار؛ المناطق الساحلية: طبقة زنك أعلى وهياكل مقاومة للتآكل.']},
+     {h:'أحمال الرياح والثلوج',
+      points:[
+       'يجب أن يستوفي حمل ثلوج السقف وحمل الرياح معيار الوجهة، مثل EN أو AS/NZS والأكواد المحلية.',
+       'تصميم الوصلات والتثبيت مهم بقدر اختيار اللوح في المناطق عالية الرياح.'],
+      note:'لا توجد مواصفة لوح عالمية واحدة. الخيار الصحيح يوازن الراحة الحرارية وفئة الحريق ومخاطر التآكل والميزانية للوجهة المحددة.'}]
+   },
+   {img:'assets/city-construction.jpg',tag:'السوق',rd:7,
+    h:'البناء الوحدوي: اتجاهات السوق والتوقعات',
+    p:'القوى الدافعة لاعتماد البناء الوحدوي والجاهز، وما تعنيه للمستوردين والمطورين.',
+    lead:'ينتقل البناء الوحدوي من خيار متخصص إلى طريقة تسليم سائدة، مدفوعًا بضغوط العمالة والتكلفة والاستدامة. تفصل هذه النظرة الاتجاهات الدائمة عن الضجيج قصير الأمد.',
+    sections:[
+     {h:'لماذا يتزايد الاعتماد',
+      points:[
+       'ينقل إنتاج المصنع العمل بعيدًا عن عمالة الموقع المقيدة نحو التصنيع المضبوط.',
+       'العمل المتوازي في الموقع والمصنع يقصر البرامج؛ وتشير مصادر الصناعة عادة إلى تخفيضات في الجدول بحدود 30–50% مقارنة بالأبنية التقليدية.',
+       'التصنيع المضبوط يقلل هدر المواد والتعرض لتأخيرات الطقس.']},
+     {h:'أين يتركز الطلب',
+      points:[
+       'إسكان الطلاب والعمال، والفنادق والضيافة، ومرافق الرعاية الصحية والتعليم.',
+       'مخيمات التعدين والطاقة، والإسكان الطارئ وللكوارث، والمباني الملحقة مثل مكاتب المواقع وأكشاك الحراسة.',
+       'برامج الإسكان الحضري والميسور تحت ضغط التكلفة والسرعة.']},
+     {h:'تحولات التكنولوجيا والتسليم',
+      points:[
+       'البناء الحجمي والبناء الحجمي الجاهز المُشطّب مسبقًا (PPVC) لرفع نسبة الإنجاز في المصنع.',
+       'التصميم القائم على BIM وزيادة أتمتة المصنع مما يحسن قابلية التكرار والتفاوتات.',
+       'منصات المنتجات الموحدة التي تخفض التكلفة الهندسية عبر الطلبات المتكررة.']},
+     {h:'الانعكاسات على المشترين',
+      points:[
+       'المنتجات الموحدة المعتمدة تخفض التكلفة الإجمالية ومدة التسليم عبر المشاريع المتكررة.',
+       'تظل الشهادات المحلية والمطابقة حاسمة للوصول إلى الأسواق.',
+       'قدرة المورد وسلسلة التوريد المستقرة تزداد أهمية مع توسع أحجام الطلب.'],
+      note:'تختلف أرقام حجم السوق كثيرًا حسب المصدر والتعريف. تعامل مع التوقعات الدقيقة بحذر وركز على الدوافع الدائمة: العمالة والسرعة والهدر ومراقبة الجودة.'}]
+   }
+  ]
+ },
+ faq:{
+  title:'الأسئلة الشائعة',sub:'إجابات قبل أن تستورد.',
+  items:[
+   {q:'هل أنتم مصنع أم شركة تجارية؟',a:'نحن شركة مصنعة تبيع مباشرة من المصنع في حزام صناعة الإسكان المتكامل في خبي، مع هندسة داخلية ومعدات دقيقة وفريق تصدير متكامل.'},
+   {q:'ما مدة التسليم؟',a:'حوالي 30 يومًا من الإنتاج حسب الطراز والكمية، يتبعها الشحن البحري. وتُركّب معظم الطرازات في الموقع خلال يوم واحد.'},
+   {q:'هل يمكنني تخصيص الحجم والتخطيط؟',a:'نعم. الحجم والتخطيط والعزل والأبواب والنوافذ والمعايير الكهربائية والتشطيبات كلها قابلة للتخصيص وفق سوقك ومناخك.'},
+   {q:'كيف تُشحن المنازل؟',a:'الطرازات القابلة للطي والتوسعة تدخل الحاويات القياسية؛ وتستخدم الكبائن والكبسولات حاويات flat-rack أو open-top. نتولى الجمارك التصديرية ويمكننا ترتيب الشحن الباب إلى الباب.'},
+   {q:'هل يمكنني تركيبها بنفسي؟',a:'صُممت معظم الطرازات لتجميع موقعي بسيط. نوفر فيديوهات تركيب ورسومات وإرشادًا عن بُعد، ويمكن للعمالة المحلية إنجاز العمل.'},
+   {q:'ما الشهادات التي تحملونها؟',a:'نحمل علامة CE وISO 9001 وISO 14001 وISO 45001، مع تحقق SGS وBureau Veritas ومطابقة ASTM وEN 1090 وAS/NZS وUL. وتُوفّر ملفات فنية كاملة.'},
+   {q:'كم تدوم المنازل الجاهزة؟',a:'مع الهيكل الفولاذي المجلفن وألواح الساندويتش، يبلغ عمر الخدمة عادة 20 عامًا أو أكثر حسب الصيانة والتشكيلة.'},
+   {q:'ما الحد الأدنى لكمية الطلب؟',a:'نركز على البيع بالجملة B2B وOEM/ODM. الدفعات المختلطة وكميات المشاريع مرحب بها؛ اتصل بنا لمعرفة الحد الأدنى الدقيق لكل طراز.'}]
+ },
+ contact:{
+  title:'اتصل بنا',sub:'سيرد فريق الهندسة والمبيعات بعرض سعر مصنع مفصل.',
+  company:'Hebei FuchenTech Integrated Housing Co., Ltd.',loc:'Hengshui, Hebei, China',
+  info:{addr:'العنوان',email:'البريد الإلكتروني/WhatsApp/الموقع',note:'سيُوفّر من فريق المبيعات'},
+  form:{name:'اسمك',country:'البلد',contact:'البريد أو WhatsApp',product:'المنتج محل الاهتمام',qty:'الكمية',msg:'الرسالة',submit:'إرسال استفسار',
+   ph:{name:'أدخل اسمك',country:'أدخل بلدك',contact:'البريد أو رقم WhatsApp',qty:'مثلًا: 10 وحدات',msg:'أخبرنا بمتطلباتك'},
+   ok:'شكرًا لك. سُجّل استفسارك؛ وسيتواصل معك فريق المبيعات قريبًا.'}
+ },
+ footer:{
+  about:'شركة مصنعة صينية تبيع مباشرة من المصنع وحاصلة على شهادة CE وISO لمنازل حاوية جاهزة ووحدوية، تخدم مشاريع الإسكان والضيافة والإنشاءات والتعدين والطوارئ حول العالم.',
+  links:'روابط سريعة',prods:'المنتجات',contact:'اتصل بنا',
+  bottom:'© 2026 FuchenTech. جميع الحقوق محفوظة. المواصفات خاضعة لعرض السعر النهائي.'
  }
+}
 };
 
 /* ============================================================
@@ -2080,34 +2425,39 @@ const PLABEL={
  en:{models:'Models',spec:'Detailed Specifications',apps:'Applications'},
  zh:{models:'型号系列',spec:'详细规格',apps:'应用场景'},
  fr:{models:'Modèles',spec:'Spécifications détaillées',apps:'Applications'},
- es:{models:'Modelos',spec:'Especificaciones detalladas',apps:'Aplicaciones'}
+ es:{models:'Modelos',spec:'Especificaciones detalladas',apps:'Aplicaciones'},
+ ar:{models:'الطرازات',spec:'المواصفات التفصيلية',apps:'التطبيقات'}
 };
 
 const TRUST={
  en:['CE & ISO Certified','Factory-Direct Pricing','Worldwide Sea Freight','1-Day Installation'],
  zh:['CE/ISO 认证','工厂直销价','全球海运','1 天安装'],
  fr:['Certifié CE & ISO','Prix direct usine','Fret maritime mondial','Installation en 1 jour'],
- es:['Certificado CE e ISO','Precio directo de fábrica','Flete marítimo mundial','Instalación en 1 día']
+ es:['Certificado CE e ISO','Precio directo de fábrica','Flete marítimo mundial','Instalación en 1 día'],
+ ar:['حاصل على شهادة CE وISO','أسعار مباشرة من المصنع','شحن بحري عالمي','تركيب خلال يوم واحد']
 };
 const TESTIMONIALS=[
- {n:{en:'James W.',zh:'James W.',fr:'James W.',es:'James W.'},
-  r:{en:'Distributor, USA',zh:'经销商 · 美国',fr:'Distributeur, États-Unis',es:'Distribuidor, EE. UU.'},
+ {n:{en:'James W.',zh:'James W.',fr:'James W.',es:'James W.',ar:'James W.'},
+  r:{en:'Distributor, USA',zh:'经销商 · 美国',fr:'Distributeur, États-Unis',es:'Distribuidor, EE. UU.',ar:'موزع، الولايات المتحدة'},
   q:{en:'The units arrived fully fitted and the first batch sold through quickly. The technical files made customs straightforward.',
      zh:'房屋到货即带完整装修，第一批很快售罄，技术文件让清关非常顺利。',
      fr:'Les unités sont arrivées entièrement équipées et le premier lot s’est vendu vite. Les documents techniques ont simplifié la douane.',
-     es:'Las unidades llegaron totalmente equipadas y el primer lote se vendió rápido. Los documentos técnicos facilitaron la aduana.'}},
- {n:{en:'Khalid A.',zh:'Khalid A.',fr:'Khalid A.',es:'Khalid A.'},
-  r:{en:'Camp Contractor, Middle East',zh:'营地承包商 · 中东',fr:'Entrepreneur de camp, Moyen-Orient',es:'Contratista de campamentos, Oriente Medio'},
+     es:'Las unidades llegaron totalmente equipadas y el primer lote se vendió rápido. Los documentos técnicos facilitaron la aduana.',
+     ar:'وصلت الوحدات مجهزة بالكامل وبِيعت الدفعة الأولى بسرعة. جعلت الملفات الفنية إجراءات الجمارك سلسة.'}},
+ {n:{en:'Khalid A.',zh:'Khalid A.',fr:'Khalid A.',es:'Khalid A.',ar:'Khalid A.'},
+  r:{en:'Camp Contractor, Middle East',zh:'营地承包商 · 中东',fr:'Entrepreneur de camp, Moyen-Orient',es:'Contratista de campamentos, Oriente Medio',ar:'مقاول معسكرات، الشرق الأوسط'},
   q:{en:'We needed 200 rooms on a tight schedule. Production stayed on time and the flat-pack units went up fast.',
      zh:'我们在紧张工期内需要 200 间房，生产按时完成，打包箱现场安装很快。',
      fr:'Il nous fallait 200 chambres dans un délai serré. La production a tenu les délais et les unités se sont montées vite.',
-     es:'Necesitábamos 200 habitaciones en un plazo ajustado. La producción se cumplió y los módulos se montaron rápido.'}},
- {n:{en:'Sofie L.',zh:'Sofie L.',fr:'Sofie L.',es:'Sofie L.'},
-  r:{en:'Resort Operator, Europe',zh:'度假村运营商 · 欧洲',fr:'Exploitante de resort, Europe',es:'Operadora de resort, Europa'},
+     es:'Necesitábamos 200 habitaciones en un plazo ajustado. La producción se cumplió y los módulos se montaron rápido.',
+     ar:'احتجنا إلى 200 غرفة ضمن جدول زمني ضيق. التزم الإنتاج بالموعد المحدد ورُكّبت وحدات التعبئة المسطحة بسرعة.'}},
+ {n:{en:'Sofie L.',zh:'Sofie L.',fr:'Sofie L.',es:'Sofie L.',ar:'Sofie L.'},
+  r:{en:'Resort Operator, Europe',zh:'度假村运营商 · 欧洲',fr:'Exploitante de resort, Europe',es:'Operadora de resort, Europa',ar:'مشغّلة منتجع، أوروبا'},
   q:{en:'The capsules became the signature of our glamping site. Build quality and finish are well above expectations.',
      zh:'太空舱成了我们露营地的招牌，做工和饰面远超预期。',
      fr:'Les capsules sont devenues la signature de notre glamping. La qualité et les finitions dépassent les attentes.',
-     es:'Las cápsulas se volvieron el sello de nuestro glamping. La calidad y los acabados superan las expectativas.'}}
+     es:'Las cápsulas se volvieron el sello de nuestro glamping. La calidad y los acabados superan las expectativas.',
+     ar:'أصبحت الكبسولات العلامة المميزة لموقع التخييم الفاخر لدينا. جودة التصنيع والتشطيب تفوق التوقعات بكثير.'}}
 ];
 
 function renderHome(){
@@ -2227,7 +2577,8 @@ const PT_EYEBROW={
  en:'FuchenTech · Integrated Housing',
  zh:'福辰科技 · 集成房屋',
  fr:'FuchenTech · Logement intégré',
- es:'FuchenTech · Vivienda integrada'
+ es:'FuchenTech · Vivienda integrada',
+ ar:'FuchenTech · الإسكان المتكامل'
 };
 function pageTitle(title,sub){
   return `<section class="page-title"><div class="wrap">
@@ -2458,14 +2809,17 @@ const HOME_META={
  fr:{t:'FuchenTech | Fabricant de maisons conteneurs préfabriquées et modulaires en Chine',
   d:'FuchenTech est un fabricant chinois de maisons préfabriquées en direct usine, certifié CE et ISO. Maisons extensibles, pliables, flat-pack et démontables, cabines Apple et capsules, OEM/ODM et livraison mondiale.'},
  es:{t:'FuchenTech | Fabricante de casas contenedor prefabricadas y modulares en China',
-  d:'FuchenTech es un fabricante chino de casas prefabricadas de venta directa, certificado CE e ISO. Casas expandibles, plegables, flat-pack y desmontables, cabañas Apple y cápsulas, OEM/ODM y entrega mundial.'}
+  d:'FuchenTech es un fabricante chino de casas prefabricadas de venta directa, certificado CE e ISO. Casas expandibles, plegables, flat-pack y desmontables, cabañas Apple y cápsulas, OEM/ODM y entrega mundial.'},
+ ar:{t:'FuchenTech | شركة مصنعة لمنازل الحاويات الجاهزة والوحدوية في الصين',
+  d:'FuchenTech شركة مصنعة صينية لمنازل جاهزة بالبيع المباشر من المصنع وحاصلة على شهادة CE وISO. منازل حاوية قابلة للتوسعة والطي ومسطحة التعبئة وقابلة للفك، وكابينات آبل وكبسولات فضائية، مع خدمات OEM/ODM والشحن العالمي.'}
 };
 // 每语言核心关键词：基于真实 Google Suggest 词库，按业务词根白名单过滤后精选，覆盖核心定位/八大产品/应用/商业意图
 const META_KEYWORDS={
  en:"prefab house manufacturer, container house manufacturer, modular house factory, prefabricated house supplier, expandable container house, folding container house, flat pack container house, detachable container house, portable container house, steel structure house, apple cabin, capsule house, prefab home, modular building, portable cabin, site office container, worker accommodation, prefab dormitory, emergency shelter, temporary housing, custom prefab houses, wholesale container houses, OEM prefab housing, integrated housing, container home supplier, prefab house china",
  zh:"预制房屋厂家,集装箱房厂家,集成房屋厂家,模块化房屋,装配式房屋,活动板房,打包箱房,折叠集装箱房,双翼拓展房,快拼箱房,可拆卸集装箱房,住人集装箱,苹果舱,太空舱,移动房屋,临建房,箱式房,钢结构房屋,工地办公室,工人宿舍,营地房,应急安置房,定制集装箱房,批发集装箱房",
  fr:"fabricant maison préfabriquée, usine maison conteneur, fournisseur construction modulaire, maison conteneur, maison modulaire, conteneur pliable, maison pliable, conteneur extensible, maison démontable, bungalow chantier, base vie chantier, bâtiment modulaire, bureau de chantier, logement temporaire, hébergement travailleurs, cabine portable, capsule habitable, atelier préfabriqué, structure acier, vente en gros, maison conteneur sur mesure, logement d'urgence, module habitable, préfabriqué usine",
- es:"fabricante casas prefabricadas, fabricante casas contenedor, fábrica casas modulares, proveedor construcción modular, casa contenedor, casa modular, casa contenedor plegable, contenedor expandible, casa contenedor desmontable, casa prefabricada, edificio modular, oficina contenedor, alojamiento modular, dormitorio modular, vivienda temporal, caseta de obra, cabina portátil, cápsula habitable, estructura de acero, venta al por mayor, casas contenedor a medida, refugio de emergencia, módulo de vivienda, fabricación OEM"
+ es:"fabricante casas prefabricadas, fabricante casas contenedor, fábrica casas modulares, proveedor construcción modular, casa contenedor, casa modular, casa contenedor plegable, contenedor expandible, casa contenedor desmontable, casa prefabricada, edificio modular, oficina contenedor, alojamiento modular, dormitorio modular, vivienda temporal, caseta de obra, cabina portátil, cápsula habitable, estructura de acero, venta al por mayor, casas contenedor a medida, refugio de emergencia, módulo de vivienda, fabricación OEM",
+ ar:"شركة منازل جاهزة, مصنع منازل حاويات, منازل وحدوية, مورد منازل مسبقة الصنع, منزل حاوي قابل للتوسعة, منزل حاوي قابل للطي, منزل حاوي مسطح التعبئة, منزل حاوي قابل للفك, منزل حاوي متنقل, منزل بهيكل فولاذي, كابينة آبل, منزل كبسولة, مبنى وحدوي, كابينة متنقلة, مكتب موقع حاوي, سكن عمال, مهجع جاهز, مأوى طوارئ, إسكان مؤقت, منازل جاهزة مخصصة, بيع منازل حاويات بالجملة, إسكان متكامل, مورد منازل حاويات, منازل جاهزة الصين"
 };
 function setMeta(name,content,isProp){
   let m=document.querySelector(isProp?`meta[property="${name}"]`:`meta[name="${name}"]`);
@@ -2502,6 +2856,7 @@ function injectJsonLd(){
 }
 function updateSEO(){
   document.documentElement.lang = state.lang==='zh'?'zh-CN':state.lang;
+  document.documentElement.dir = state.lang==='ar'?'rtl':'ltr';
   const seo=buildSEO();
   document.title=seo.title;
   setMeta('description',seo.desc,false);
