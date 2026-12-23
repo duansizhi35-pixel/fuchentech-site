@@ -191,7 +191,7 @@ header.site.scrolled{background:rgba(255,255,255,.9);box-shadow:0 6px 24px rgba(
 .pdt-head h3{font-size:22px;margin:0}
 .pdt-head .sub2{color:var(--mut);font-size:13px;font-weight:600;margin:0}
 .pdt-body{padding:32px}
-.pdt-body .heroimg{width:100%;height:348px;object-fit:cover;border-radius:var(--r-sm);margin-bottom:24px;border:1px solid var(--line)}
+.pdt-body .heroimg{width:100%;height:auto;display:block;object-fit:contain;border-radius:var(--r-sm);margin-bottom:24px;border:1px solid var(--line)}
 .pdt-body h4{font-size:16px;margin:28px 0 12px;color:var(--ink);display:flex;align-items:center;gap:9px}
 .pdt-body h4:before{content:"";width:4px;height:17px;border-radius:2px;background:var(--orange)}
 table{width:100%;border-collapse:collapse;font-size:13.8px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
@@ -457,7 +457,6 @@ footer ul li a:hover{color:var(--orange)}
   .lb-prev{inset-inline-start:10px}
   .lb-next{inset-inline-end:10px}
   .hero .badge{display:none}
-  .pdt-body .heroimg{height:230px}
 }
 /* ===== 补充组件：内页横幅 / 面包屑 / why卡片 / 质量步骤 / 测试卡 / 表格滚动 ===== */
 .page-title{position:relative;color:#fff;padding:96px 0 74px;overflow:hidden;
@@ -906,6 +905,7 @@ en:{
   h1:'Engineering-Grade Prefab Houses, Built in Our Factory, Delivered Worldwide',
   p:'FuchenTech designs and manufactures expandable, folding, flat-pack and detachable container homes, apple cabins and smart space capsules — fully customized, third-party certified, and backed by end-to-end export support.',
   cta1:'Get Factory Price',cta2:'Explore Products',
+  heroAlt:'Aerial view of FuchenTech prefab and modular housing factory',
   stats:[{n:'8',l:'Product Lines'},{n:'30',l:'Days Production'},{n:'1',l:'Day On-site Setup'},{n:'10',l:'Certifications & Standards'}],
   introTitle:'A Manufacturer That Thinks Like an Engineering Partner',
   introP:'Headquartered in the Hebei integrated housing industrial belt, FuchenTech is a factory-direct prefab and modular building company with in-house structural engineering, standardized steel and panel production, and a complete export team. We combine the cost efficiency of factory manufacturing with the documentation, certification and project discipline that international buyers require — so your housing projects arrive on spec, on time and ready to install.',
@@ -1210,6 +1210,7 @@ zh:{
   h1:'工程级预制房屋 · 工厂制造 · 全球交付',
   p:'福辰科技专业设计制造双翼拓展房、折叠箱、打包箱、快拼箱、苹果舱与智能太空舱，支持全定制、第三方认证，并提供端到端出口服务。',
   cta1:'获取工厂价',cta2:'浏览产品',
+  heroAlt:'福辰科技预制模块化房屋工厂航拍图',
   stats:[{n:'8',l:'大产品系列'},{n:'30',l:'天生产周期'},{n:'1',l:'天现场安装'},{n:'10',l:'项认证与标准'}],
   introTitle:'像工程伙伴一样思考的制造商',
   introP:'福辰科技位于河北集成房屋产业带，是工厂直销型预制与模块化建筑企业，拥有自主结构工程、标准化钢结构与夹芯板生产及完整出口团队。我们把工厂制造的成本优势，与国际客户所需的技术文件、认证体系和项目管理能力结合，让每一批房屋都符合规格、按期交付、即装即用。',
@@ -1514,6 +1515,7 @@ fr:{
   h1:'Maisons préfabriquées de qualité industrielle, fabriquées en usine, livrées dans le monde entier',
   p:'FuchenTech conçoit et fabrique des maisons extensibles, pliables, flat-pack, démontables, des cabines Apple et des capsules intelligentes, avec personnalisation complète, certifications tierces et service d’exportation de bout en bout.',
   cta1:'Obtenir le prix usine',cta2:'Voir les produits',
+  heroAlt:'Vue aérienne de l’usine de maisons préfabriquées FuchenTech',
   stats:[{n:'8',l:'gammes de produits'},{n:'30',l:'jours de production'},{n:'1',l:'jour d’installation'},{n:'10',l:'certifications et normes'}],
   introTitle:'Un fabricant qui pense comme un partenaire d’ingénierie',
   introP:'FuchenTech, situé dans la zone industrielle du logement intégré du Hebei, est un fabricant direct de bâtiments préfabriqués et modulaires, doté d’une ingénierie structurelle interne, d’une production standardisée de structures en acier et de panneaux sandwich et d’une équipe d’exportation complète. Nous combinons les économies de la fabrication en usine avec la documentation technique, les certifications et la gestion de projet exigées par les clients internationaux, afin que chaque lot soit conforme, livré à temps et prêt à installer.',
@@ -1818,6 +1820,7 @@ es:{
   h1:'Casas prefabricadas de grado ingenieril, fabricadas en nuestra planta, entregadas en todo el mundo',
   p:'FuchenTech diseña y fabrica casas expandibles, plegables, flat-pack, desmontables, cabañas Apple y cápsulas inteligentes, con personalización total, certificaciones de terceros y servicio de exportación integral.',
   cta1:'Obtener precio de fábrica',cta2:'Ver productos',
+  heroAlt:'Vista aérea de la fábrica de casas prefabricadas FuchenTech',
   stats:[{n:'8',l:'líneas de productos'},{n:'30',l:'días de producción'},{n:'1',l:'día de instalación'},{n:'10',l:'certificaciones y normas'}],
   introTitle:'Un fabricante que piensa como un socio de ingeniería',
   introP:'FuchenTech, situado en el cinturón industrial de viviendas integradas de Hebei, es un fabricante de venta directa de edificios prefabricados y modulares, con ingeniería estructural propia, producción estandarizada de estructuras de acero y paneles sándwich y un equipo de exportación completo. Combinamos el ahorro de la fabricación en planta con la documentación técnica, las certificaciones y la gestión de proyectos que exigen los clientes internacionales, para que cada lote sea conforme, se entregue a tiempo y esté listo para instalar.',
@@ -2122,6 +2125,7 @@ ar:{
   h1:'منازل جاهزة بمستوى هندسي، تُصنع في مصنعنا وتُسلّم إلى جميع أنحاء العالم',
   p:'تقوم FuchenTech بتصميم وتصنيع منازل حاوية قابلة للتوسعة والطي ومسطحة التعبئة وقابلة للفك، وكابينات آبل وكبسولات فضائية ذكية، بتخصيص كامل وشهادات من جهات خارجية، مدعومة بخدمات تصدير متكاملة.',
   cta1:'احصل على سعر المصنع',cta2:'استكشف المنتجات',
+  heroAlt:'منظر جوي لمصنع المنازل الجاهزة FuchenTech',
   stats:[{n:'8',l:'خطوط إنتاج'},{n:'30',l:'أيام إنتاج'},{n:'1',l:'يوم تركيب بالموقع'},{n:'10',l:'شهادات ومعايير'}],
   introTitle:'شركة مصنعة تفكر كشريك هندسي',
   introP:'يقع مقر FuchenTech في حزام صناعة الإسكان المتكامل في خبي، وهي شركة مباني جاهزة ووحدوية تبيع مباشرة من المصنع، وتضم هندسة إنشائية داخلية وإنتاجًا موحدًا للفولاذ والألواح وفريق تصدير متكامل. نجمع بين كفاءة تكلفة التصنيع في المصنع والوثائق والشهادات وانضباط المشاريع التي يتطلبها المشترون الدوليون، لتصل مشاريعك السكنية مطابقة للمواصفات وفي الموعد المحدد وجاهزة للتركيب.',
@@ -2490,15 +2494,15 @@ const PLABEL={
 // 产品下级图库：五语言界面文案
 const GALLERY_UI={
  en:{back:'Back to Products',kicker:'Product Gallery',title:'Photo Gallery',
-   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render'},
+   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render',photo:'real photo'},
  zh:{back:'返回产品中心',kicker:'产品图库',title:'图片图库',
-   count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图'},
+   count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图',photo:'实拍'},
  fr:{back:'Retour aux produits',kicker:'Galerie produits',title:'Galerie de photos',
-   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D'},
+   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D',photo:'photo réelle'},
  es:{back:'Volver a productos',kicker:'Galería de productos',title:'Galería de fotos',
-   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D'},
+   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D',photo:'foto real'},
  ar:{back:'العودة إلى المنتجات',kicker:'معرض المنتجات',title:'معرض الصور',
-   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم'}
+   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم',photo:'صورة حقيقية'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
 const GALLERY_MAP={
@@ -2515,6 +2519,13 @@ function galleryPaths(pid){
  if(RENDER_MAP[pid])arr.push(RENDER_MAP[pid]);
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg`);
  return arr;
+}
+// 图库单图 alt：效果图与实拍分别标注，实拍按序号区分，保证同页 alt 唯一且含产品关键词
+function galleryAlt(p, src, i, L){
+ const gu=GALLERY_UI[L];
+ if(RENDER_MAP[p.id]===src)return `${p.name[L]} - ${gu.render}`;
+ const photoNum=RENDER_MAP[p.id]?i:i+1;
+ return `${p.alt[L]} - ${gu.photo} ${photoNum}`;
 }
 
 const TRUST={
@@ -2608,7 +2619,7 @@ function renderHome(){
       </div>
       <div class="hero-visual">
         <span class="hero-dot a"></span><span class="hero-dot b"></span>
-        <img class="hero-img" src="assets/factory-hero.jpg" alt="FuchenTech integrated housing factory aerial view">
+        <img class="hero-img" src="assets/factory-hero.jpg" alt="${x.home.heroAlt}">
         <div class="hero-float">${heroFloat}</div>
       </div>
     </div>
@@ -2714,7 +2725,7 @@ function renderProductGallery(){
   const paths=galleryPaths(p.id);
   const items=paths.map((src,i)=>`
     <figure class="gitem" data-gindex="${i}">
-      <img src="${src}" alt="${p.alt[L]}" loading="lazy">
+      <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy">
       ${RENDER_MAP[p.id]===src?`<span class="gtag">${gu.render}</span>`:''}
       <span class="gzoom"><span>⤢ ${gu.title}</span></span>
     </figure>`).join('');
@@ -3107,6 +3118,8 @@ function setupLightbox(){
   function show(i){
     cur=(i+total)%total;
     img.src=paths[cur];
+    const prod=PRODUCTS.find(z=>z.id===state.productId);
+    if(prod)img.alt=galleryAlt(prod,paths[cur],cur,state.lang);
     cnt.textContent=(cur+1)+' / '+total;
   }
   $$('.gitem').forEach((it,i)=>it.addEventListener('click',()=>{show(i);box.classList.add('open');}));
