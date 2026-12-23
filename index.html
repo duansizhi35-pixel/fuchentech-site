@@ -351,6 +351,10 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
   gap:7px;padding:10px 0;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.5px;
   background:linear-gradient(180deg,transparent,rgba(8,14,24,.72));opacity:0;transition:opacity .3s}
 .gitem:hover .gzoom{opacity:1}
+.gitem .gtag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+  background:rgba(16,24,38,.82);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;
+  padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .gcta{margin-top:44px;background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:var(--r-lg);
   padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .gcta h3{color:#fff;font-size:21px;margin:0 0 6px}
@@ -2485,24 +2489,30 @@ const PLABEL={
 
 // 产品下级图库：五语言界面文案
 const GALLERY_UI={
- en:{back:'Back to Products',kicker:'Real Factory Photos',title:'Photo Gallery',
-   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next'},
- zh:{back:'返回产品中心',kicker:'工厂实拍',title:'实拍图库',
-   count:'张实拍',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张'},
- fr:{back:'Retour aux produits',kicker:'Photos réelles d’usine',title:'Galerie de photos',
-   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant'},
- es:{back:'Volver a productos',kicker:'Fotos reales de fábrica',title:'Galería de fotos',
-   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente'},
- ar:{back:'العودة إلى المنتجات',kicker:'صور حقيقية من المصنع',title:'معرض الصور',
-   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي'}
+ en:{back:'Back to Products',kicker:'Product Gallery',title:'Photo Gallery',
+   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render'},
+ zh:{back:'返回产品中心',kicker:'产品图库',title:'图片图库',
+   count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图'},
+ fr:{back:'Retour aux produits',kicker:'Galerie produits',title:'Galerie de photos',
+   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D'},
+ es:{back:'Volver a productos',kicker:'Galería de productos',title:'Galería de fotos',
+   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D'},
+ ar:{back:'العودة إلى المنتجات',kicker:'معرض المنتجات',title:'معرض الصور',
+   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
 const GALLERY_MAP={
  expandable:10, folding:7, flatpack:7, detachable:7,
  applecabin:7, capsule:7, khouse:5, accessories:2
 };
+// 产品 id -> 效果图（3D 渲染，置于图库首位以区别于工厂实拍）
+const RENDER_MAP={
+ expandable:'assets/gallery/expandable-render.jpg',
+ applecabin:'assets/gallery/applecabin-render.jpg'
+};
 function galleryPaths(pid){
  const n=GALLERY_MAP[pid]||0, arr=[];
+ if(RENDER_MAP[pid])arr.push(RENDER_MAP[pid]);
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg`);
  return arr;
 }
@@ -2705,6 +2715,7 @@ function renderProductGallery(){
   const items=paths.map((src,i)=>`
     <figure class="gitem" data-gindex="${i}">
       <img src="${src}" alt="${p.alt[L]}" loading="lazy">
+      ${RENDER_MAP[p.id]===src?`<span class="gtag">${gu.render}</span>`:''}
       <span class="gzoom"><span>⤢ ${gu.title}</span></span>
     </figure>`).join('');
   return `<section class="sec"><div class="wrap">
