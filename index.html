@@ -351,9 +351,13 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
   gap:7px;padding:10px 0;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.5px;
   background:linear-gradient(180deg,transparent,rgba(8,14,24,.72));opacity:0;transition:opacity .3s}
 .gitem:hover .gzoom{opacity:1}
-.gitem .gtag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+.gitem .gmodel{position:absolute;top:10px;inset-inline-start:10px;z-index:2;
   background:rgba(16,24,38,.82);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;
   padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.gitem .gtag{position:absolute;top:10px;inset-inline-end:10px;z-index:2;
+  background:rgba(232,93,24,.92);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;
+  padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .gcta{margin-top:44px;background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:var(--r-lg);
   padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -378,6 +382,9 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
 .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#dfe6f0;
   font-size:13.5px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.08);
   padding:7px 18px;border-radius:999px;direction:ltr;unicode-bidi:isolate}
+.lb-model{position:absolute;bottom:24px;inset-inline-start:34px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.6px;
+  background:rgba(232,93,24,.9);padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+  direction:ltr;unicode-bidi:isolate}
 /* FAQ */
 .faq{max-width:900px;margin:0 auto}
 .faqitem{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:14px;overflow:hidden}
@@ -456,6 +463,7 @@ footer ul li a:hover{color:var(--orange)}
   .lb-nav{width:44px;height:44px;font-size:20px}
   .lb-prev{inset-inline-start:10px}
   .lb-next{inset-inline-end:10px}
+  .lb-model{top:22px;bottom:auto;inset-inline-start:16px;font-size:12px;padding:6px 13px}
   .hero .badge{display:none}
 }
 /* ===== 补充组件：内页横幅 / 面包屑 / why卡片 / 质量步骤 / 测试卡 / 表格滚动 ===== */
@@ -2514,6 +2522,14 @@ const RENDER_MAP={
  expandable:'assets/gallery/expandable-render.jpg',
  applecabin:'assets/gallery/applecabin-render.jpg'
 };
+// 产品 id -> 型号前缀；每张预览图据此编排独立型号（前缀-三位序号）
+const MODEL_PREFIX={
+ expandable:'FCE', folding:'FCF', flatpack:'FCFP', detachable:'FCD',
+ applecabin:'FCA', capsule:'FCS', khouse:'FCK', accessories:'FCAC'
+};
+function modelCode(pid,i){
+ return `${MODEL_PREFIX[pid]}-${String(i+1).padStart(3,'0')}`;
+}
 function galleryPaths(pid){
  const n=GALLERY_MAP[pid]||0, arr=[];
  if(RENDER_MAP[pid])arr.push(RENDER_MAP[pid]);
@@ -2522,10 +2538,9 @@ function galleryPaths(pid){
 }
 // 图库单图 alt：效果图与实拍分别标注，实拍按序号区分，保证同页 alt 唯一且含产品关键词
 function galleryAlt(p, src, i, L){
- const gu=GALLERY_UI[L];
- if(RENDER_MAP[p.id]===src)return `${p.name[L]} - ${gu.render}`;
- const photoNum=RENDER_MAP[p.id]?i:i+1;
- return `${p.alt[L]} - ${gu.photo} ${photoNum}`;
+ const gu=GALLERY_UI[L], code=modelCode(p.id,i);
+ if(RENDER_MAP[p.id]===src)return `${code} ${p.name[L]} ${gu.render}`;
+ return `${code} ${p.alt[L]} ${gu.photo}`;
 }
 
 const TRUST={
@@ -2726,6 +2741,7 @@ function renderProductGallery(){
   const items=paths.map((src,i)=>`
     <figure class="gitem" data-gindex="${i}">
       <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy">
+      <span class="gmodel">${modelCode(p.id,i)}</span>
       ${RENDER_MAP[p.id]===src?`<span class="gtag">${gu.render}</span>`:''}
       <span class="gzoom"><span>⤢ ${gu.title}</span></span>
     </figure>`).join('');
@@ -2757,6 +2773,7 @@ function renderProductGallery(){
     <img id="lbImg" src="" alt="${p.alt[L]}">
     <button class="lb-nav lb-next" data-lb="next" aria-label="${gu.next}">›</button>
     <div class="lb-count" id="lbCount"></div>
+    <div class="lb-model" id="lbModel"></div>
   </div>`;
 }
 
@@ -3110,7 +3127,7 @@ function bindEvents(){
 function setupLightbox(){
   const box=$('#lightbox');
   if(!box)return;
-  const img=$('#lbImg'), cnt=$('#lbCount');
+  const img=$('#lbImg'), cnt=$('#lbCount'), mdl=$('#lbModel');
   const paths=galleryPaths(state.productId);
   const total=paths.length;
   if(!total)return;
@@ -3120,6 +3137,7 @@ function setupLightbox(){
     img.src=paths[cur];
     const prod=PRODUCTS.find(z=>z.id===state.productId);
     if(prod)img.alt=galleryAlt(prod,paths[cur],cur,state.lang);
+    if(mdl)mdl.textContent=modelCode(state.productId,cur);
     cnt.textContent=(cur+1)+' / '+total;
   }
   $$('.gitem').forEach((it,i)=>it.addEventListener('click',()=>{show(i);box.classList.add('open');}));
