@@ -2673,9 +2673,11 @@ function sceneLabel(pid,i,L){
  const k=gMeta(pid,i).scene;
  return (SCENE_I18N[L]||{})[k]||(SCENE_I18N.en[k]||k);
 }
+// 静态资源版本号：图片内容更新后改此值，避免浏览器沿用旧缓存
+const ASSET_VER='?v=261229a';
 function galleryPaths(pid){
  const n=GALLERY_COUNT[pid]||0, arr=[];
- for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg`);
+ for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg${ASSET_VER}`);
  return arr;
 }
 // 图库单图 alt：型号 + 产品 + 场景 + 类型，同页唯一且含产品关键词
@@ -2778,7 +2780,7 @@ function renderHome(){
   const p0=PRODUCTS[0];
   const fcCard=`
     <div class="pcard fc reveal" data-product="${p0.id}">
-      <div class="ph"><img src="${p0.img}" alt="${p0.alt[L]}" loading="lazy"></div>
+      <div class="ph"><img src="${p0.img}${ASSET_VER}" alt="${p0.alt[L]}" loading="lazy"></div>
       <div class="pb2">
         <div class="ftag">${p0.tags[L].slice(0,3).map(tg=>`<span>${tg}</span>`).join('')}</div>
         <h3>${p0.name[L]}</h3>
@@ -2789,7 +2791,7 @@ function renderHome(){
     </div>`;
   const restCards = PRODUCTS.slice(1).map(p=>`
     <div class="pcard reveal" data-product="${p.id}">
-      <div class="ph"><img src="${p.img}" alt="${p.alt[L]}" loading="lazy"></div>
+      <div class="ph"><img src="${p.img}${ASSET_VER}" alt="${p.alt[L]}" loading="lazy"></div>
       <div class="pb2">
         <h3>${p.name[L]}</h3>
         <div class="en2">${p.name.en}</div>
@@ -2911,7 +2913,7 @@ function renderProducts(){
     return `<article class="pbig reveal" id="prod-${p.id}" data-product="${p.id}" role="link" tabindex="0"
       aria-label="${p.name[L]} — ${gu.view}">
       <div class="pbig-media">
-        <img src="${p.img}" alt="${p.alt[L]}" loading="${idx<2?'eager':'lazy'}" decoding="async">
+        <img src="${p.img}${ASSET_VER}" alt="${p.alt[L]}" loading="${idx<2?'eager':'lazy'}" decoding="async">
         <span class="pbig-no">${String(idx+1).padStart(2,'0')} / ${total}</span>
         <span class="pbig-model">${modelCode(p.id,0)}</span>
         <span class="pbig-count">${paths.length} ${gu.count}</span>
@@ -3095,7 +3097,7 @@ function renderProjects(){
   const x=t();
   const items = x.projects.items.map(p=>`
     <div class="proj reveal">
-      <img src="${p.img}" alt="${p.h}" loading="lazy">
+      <img src="${p.img}${ASSET_VER}" alt="${p.h}" loading="lazy">
       <div class="pb3">
         <span class="region">${p.r}</span>
         <h3>${p.h}</h3>
@@ -3114,7 +3116,7 @@ function renderInsights(){
   if(state.post!==null && ins.posts[state.post])return renderArticle(ins.posts[state.post],state.post,ins);
   const posts = ins.posts.map((p,i)=>`
     <div class="blog reveal" data-post="${i}">
-      <div class="im"><img src="${p.img}" alt="${p.h}" loading="lazy"></div>
+      <div class="im"><img src="${p.img}${ASSET_VER}" alt="${p.h}" loading="lazy"></div>
       <div class="bx">
         <div class="meta">${p.tag}</div>
         <h3>${p.h}</h3>
@@ -3142,7 +3144,7 @@ function renderArticle(p,i,ins){
   const n=ins.posts.length,pi=(i-1+n)%n,ni=(i+1)%n;
   return `<section class="sec artsec"><div class="wrap"><article class="article">
     <button class="art-back" data-nav="insights">← ${ins.back}</button>
-    <div class="art-hero"><img src="${p.img}" alt="${p.h}"></div>
+    <div class="art-hero"><img src="${p.img}${ASSET_VER}" alt="${p.h}"></div>
     <span class="art-tag">${p.tag}</span>
     <h1 class="art-title">${p.h}</h1>
     <div class="art-meta"><span>${ins.by}</span><span class="dot"></span><span>◷ ${p.rd} ${ins.min}</span></div>
