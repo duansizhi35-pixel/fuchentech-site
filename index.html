@@ -428,6 +428,7 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
   background:rgba(16,24,38,.82);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;
   padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.gitem .gtag.scene{background:rgba(255,255,255,.93);color:#14203a;border-color:rgba(20,32,58,.16)}
 .gitem .gtag{position:absolute;top:10px;inset-inline-end:10px;z-index:2;
   background:rgba(232,93,24,.92);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;
   padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
@@ -800,9 +801,12 @@ const PRODUCTS = [
   ar:'مبني على قاعدة حاوية قياسية، تتمدد جناحاه الجانبيان هيدروليكيًا أو يدويًا؛ وعند طيه يطابق أبعاد الشحن البحري القياسية. مجهز بالكامل بمطبخ وحمام وأبواب ونوافذ وأرضية وتمديدات كهربائية، جاهز للربط ويُركّب خلال يوم واحد تقريبًا.'},
  mcols:{en:['Model','Folded L×W×H (mm)','Area','Bedrooms','Weight'],zh:['型号','运输态 长×宽×高 (mm)','展开面积','卧室','自重'],fr:['Modèle','Plié L×l×H (mm)','Surface','Chambres','Poids'],es:['Modelo','Plegado L×A×Al (mm)','Superficie','Habitaciones','Peso'],ar:['الطراز','الطي: الطول×العرض×الارتفاع (مم)','المساحة','غرف النوم','الوزن']},
  mrows:[
-  ['FCE-2037 (20ft)','5850×2438×2896','≈ 37 ㎡','1','≈ 1,650 kg'],
-  ['FCE-3056 (30ft)','9120×2438×2896','≈ 56 ㎡','1–2','≈ 2,150 kg'],
-  ['FCE-4074 (40ft)','12192×2438×2896','≈ 74 ㎡','2–3','≈ 2,750 kg']],
+  ['FCE-1018 (10ft)','2950×2200×2480','≈ 18.5 ㎡','1–2','≈ 1,800 kg'],
+  ['FCE-2037 (20ft)','5900×2200×2480','≈ 37 ㎡','1–4','≈ 3,000 kg'],
+  ['FCE-2028 (20ft · 700)','5900×700×2480','≈ 28 ㎡','1–2','≈ 2,000 kg'],
+  ['FCE-3056 (30ft)','9000×2200×2480','≈ 56 ㎡','1–4','≈ 4,500 kg'],
+  ['FCE-4074 (40ft)','11800×2200×2480','≈ 74 ㎡','1–6','≈ 6,000 kg'],
+  ['FCE-4056 (40ft · 700)','11800×700×2480','≈ 56 ㎡','1–6','≈ 4,000 kg']],
  specs:[
   {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal',ar:'الهيكل الرئيسي'},v:{en:'Galvanized Q235/Q355 steel, 2.0–3.0 mm square tubes, standard corner castings',zh:'Q235/Q355 镀锌钢框架，方管壁厚 2.0–3.0 mm，标准集装箱角件',fr:'Acier galvanisé Q235/Q355, tubes carrés 2.0–3.0 mm, pièces de coin standard',es:'Acero galvanizado Q235/Q355, tubos cuadrados 2.0–3.0 mm, piezas de esquina estándar',ar:'فولاذ Q235/Q355 مجلفن، أنابيب مربعة بسماكة 2.0–3.0 مم، قوالب أركان حاوية قياسية'}},
   {l:{en:'Wall & Roof Panel',zh:'墙板 / 顶板',fr:'Panneau mural & toit',es:'Panel de pared y techo',ar:'لوح الجدار والسقف'},v:{en:'50/75 mm sandwich panel (EPS/rock wool/glass wool/PU), 0.3–0.5 mm steel skin',zh:'50/75 mm 夹芯板（EPS/岩棉/玻璃棉/PU），彩钢 0.3–0.5 mm',fr:'Panneau sandwich 50/75 mm (EPS/laine de roche/laine de verre/PU), tôle 0.3–0.5 mm',es:'Panel sándwich 50/75 mm (EPS/lana de roca/lana de vidrio/PU), chapa 0.3–0.5 mm',ar:'لوح ساندويتش 50/75 مم (إي بي إس/صوف صخري/صوف زجاجي/بولي يوريثان)، غلاف فولاذي 0.3–0.5 مم'}},
@@ -813,7 +817,7 @@ const PRODUCTS = [
   {l:{en:'Wind Load',zh:'抗风等级',fr:'Résistance au vent',es:'Carga de viento',ar:'حمل الرياح'},v:{en:'Standard ≤ 120 km/h, reinforced to 150–200 km/h',zh:'标准 ≤ 120 km/h，可加强至 150–200 km/h',fr:'Standard ≤ 120 km/h, renforcé jusqu’à 150–200 km/h',es:'Estándar ≤ 120 km/h, reforzado a 150–200 km/h',ar:'قياسي ≤ 120 كم/س، معزز حتى 150–200 كم/س'}},
   {l:{en:'Seismic / Fire',zh:'抗震 / 防火',fr:'Parasismique / Feu',es:'Sísmico / Fuego',ar:'الزلازل/الحريق'},v:{en:'Seismic Grade 8; rock-wool core Class A, EPS core Class B1',zh:'抗震 8 度；岩棉芯 A 级，EPS 芯 B1 级',fr:'Parasismique grade 8 ; âme laine de roche classe A, EPS classe B1',es:'Sísmico grado 8; núcleo lana de roca clase A, EPS clase B1',ar:'مقاومة زلزالية درجة 8؛ قلب الصوف الصخري فئة A، قلب إي بي إس فئة B1'}},
   {l:{en:'Load Capacity',zh:'荷载',fr:'Capacité de charge',es:'Capacidad de carga',ar:'سعة الحمل'},v:{en:'Roof live load 0.5 kN/㎡; floor load 2.0 kN/㎡',zh:'屋面活荷载 0.5 kN/㎡；楼面荷载 2.0 kN/㎡',fr:'Charge toiture 0.5 kN/㎡ ; charge plancher 2.0 kN/㎡',es:'Carga viva de techo 0.5 kN/㎡; carga de piso 2.0 kN/㎡',ar:'حمل السقف الحي 0.5 كيلو نيوتن/م²؛ حمل الأرضية 2.0 كيلو نيوتن/م²'}},
-  {l:{en:'Installation & Loading',zh:'安装 / 装箱',fr:'Installation & chargement',es:'Instalación y carga',ar:'التركيب والتحميل'},v:{en:'4–6 workers, about 1 day; 1 folded unit per 40HQ',zh:'4–6 人约 1 天；折叠态 1 套 / 40HQ',fr:'4–6 ouvriers, environ 1 jour ; 1 unité pliée par 40HQ',es:'4–6 trabajadores, ~1 día; 1 unidad plegada por 40HQ',ar:'4–6 عمال، يوم واحد تقريبًا؛ وحدة مطوية واحدة لكل حاوية 40HQ'}}
+  {l:{en:'Installation & Loading',zh:'安装 / 装箱',fr:'Installation & chargement',es:'Instalación y carga',ar:'التركيب والتحميل'},v:{en:'4–6 workers, about 1 day; 10ft: 4 sets, 20ft: 2 sets per 40HQ',zh:'4–6 人约 1 天；10 尺 4 套 / 20 尺 2 套（40HQ）',fr:'4–6 ouvriers, environ 1 jour ; 10ft : 4 unités, 20ft : 2 unités par 40HQ',es:'4–6 trabajadores, ~1 día; 10ft: 4 uds., 20ft: 2 uds. por 40HQ',ar:'4–6 عمال، يوم واحد تقريبًا؛ 10 قدم: 4 وحدات، 20 قدم: وحدتان لكل حاوية 40HQ'}}
  ],
  tags:{en:['Air Conditioner','Water Heater','Furniture','Solar Kit','Smart Home','Awning'],zh:['空调','热水器','家具','光伏','智能家居','外遮阳'],fr:['Climatisation','Chauffe-eau','Mobilier','Kit solaire','Maison connectée','Auvent'],es:['Aire acondicionado','Calentador','Muebles','Kit solar','Domótica','Toldo'],ar:['مكيف هواء','سخان مياه','أثاث','طقم شمسي','منزل ذكي','مظلة']},
  apps:{en:'Affordable housing, backyard granny flat, holiday home, workforce housing, emergency shelter.',zh:'可负担住宅、后院 granny flat、度假屋、劳动力住房、应急住房。',fr:'Logement abordable, granny flat, maison de vacances, logement de travailleurs, abri d’urgence.',es:'Vivienda asequible, granny flat, casa de vacaciones, vivienda para trabajadores, refugio de emergencia.',ar:'الإسكان الميسور، وحدة سكنية في الفناء الخلفي، منزل العطلات، إسكان القوى العاملة، مأوى الطوارئ.'}
@@ -828,10 +832,10 @@ const PRODUCTS = [
   fr:'Le toit et les parois se replient à plat, permettant de charger de nombreuses unités dans un camion. Avec des pièces de coin standard, les unités s’empilent et s’associent en rangées. Coût de transport minimal, déploiement rapide et réutilisable, idéal pour les camps d’urgence et en grande série.',
   es:'El techo y los paneles laterales se pliegan, permitiendo cargar muchas unidades en un camión. Con piezas de esquina estándar, las unidades se apilan y unen en filas. Ofrece el menor costo de envío, despliegue rápido y reutilización, ideal para emergencias y campamentos masivos.',
   ar:'يُطوى السقف والألواح الجانبية بشكل مسطح، مما يسمح بتحميل وحدات كثيرة في شاحنة واحدة. وبفضل قوالب الأركان القياسية، يمكن تكديس الوحدات وربطها في صفوف. يوفر أقل تكلفة شحن ونشرًا سريعًا وإعادة استخدام متكررة، وهو مثالي لمعسكرات الطوارئ والمعسكرات الكبيرة.'},
- mcols:{en:['Model','Folded L×W×H (mm)','Expanded L×W×H (mm)','Weight','Stack'],zh:['型号','折叠态 (mm)','展开态 (mm)','自重','堆叠'],fr:['Modèle','Plié (mm)','Déployé (mm)','Poids','Empilage'],es:['Modelo','Plegado (mm)','Expandido (mm)','Peso','Apilado'],ar:['الطراز','الطي (مم)','التمدد (مم)','الوزن','التكديس']},
+ mcols:{en:['Model','Structure','Folded','Stacking'],zh:['型号','结构','折叠态','堆叠'],fr:['Modèle','Structure','Plié','Empilage'],es:['Modelo','Estructura','Plegado','Apilado'],ar:['الطراز','الهيكل','الطي','التكديس']},
  mrows:[
-  ['FCF-20 (20ft)','5800×2200×350','5800×2400×2800','≈ 950 kg','4'],
-  ['FCF-20H (reinforced)','5800×2200×380','5800×2400×2800','≈ 1,080 kg','4']],
+  ['FCF-X20 (20ft)','X-type hinged side panels','Roof + two side walls fold flat','Multi-unit stacking'],
+  ['FCF-Z20 (20ft)','Z-type linkage panels','Z-fold, no tools required','Multi-unit stacking']],
  specs:[
   {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie',ar:'مساحة الأرضية'},v:{en:'≈ 13.9 ㎡',zh:'≈ 13.9 ㎡',fr:'≈ 13.9 ㎡',es:'≈ 13.9 ㎡',ar:'≈ 13.9 م²'}},
   {l:{en:'Main Structure',zh:'主体结构',fr:'Structure principale',es:'Estructura principal',ar:'الهيكل الرئيسي'},v:{en:'Galvanized steel frame, hinged folding mechanism, standard corner castings',zh:'镀锌钢框架，铰链折叠机构，标准角件',fr:'Cadre en acier galvanisé, mécanisme de pliage à charnières, pièces de coin',es:'Marco de acero galvanizado, mecanismo de plegado con bisagras, piezas de esquina',ar:'هيكل فولاذي مجلفن، آلية طي بمفصلات، قوالب أركان قياسية'}},
@@ -857,10 +861,15 @@ const PRODUCTS = [
   fr:'Le cadre, les parois, le toit et le plancher sont emballés séparément et boulonnés sur site. Grande résistance structurelle et durabilité, les unités s’empilent pour des camps durables à étages, des sièges de projet et des bâtiments publics.',
   es:'El marco, paredes, techo y piso se embalan por separado y se atornillan en obra. Con alta resistencia estructural y durabilidad, las unidades se apilan para campamentos duraderos de varios pisos, sedes de proyecto y edificios públicos.',
   ar:'تُعبّأ الإطارات والجدران والسقف والأرضية بشكل منفصل وتُربط بالبراغي في الموقع. بفضل قوته الهيكلية العالية ومتانته، يمكن تكديس الوحدات لمعسكرات طويلة الأمد متعددة الطوابق ومقار المشاريع والمباني العامة.'},
- mcols:{en:['Model','External L×W×H (mm)','Internal L×W×H (mm)','Weight'],zh:['型号','外尺寸 (mm)','内尺寸 (mm)','自重'],fr:['Modèle','Dimensions ext. (mm)','Dimensions int. (mm)','Poids'],es:['Modelo','Dimensiones ext. (mm)','Dimensiones int. (mm)','Peso'],ar:['الطراز','الأبعاد الخارجية (مم)','الأبعاد الداخلية (مم)','الوزن']},
+ mcols:{en:['Model','Configuration','External L×W×H (mm)','Application'],zh:['型号','配置','外尺寸 长×宽×高 (mm)','适用'],fr:['Modèle','Configuration','Dimensions ext. L×l×H (mm)','Application'],es:['Modelo','Configuración','Dimensiones ext. L×A×Al (mm)','Aplicación'],ar:['الطراز','التكوين','الأبعاد الخارجية الطول×العرض×الارتفاع (مم)','الاستخدام']},
  mrows:[
-  ['FCFP-3060 (standard)','6055×2435×2896','5850×2250×2600','≈ 1,350 kg'],
-  ['FCFP-4080 (extended)','8000×2435×2896','7800×2250×2600','≈ 1,700 kg']],
+  ['FCB-30','Standard single module','6055×2435×2896','Dormitory / office'],
+  ['FCB-STACK','Multi-storey combination','6055×2435×2896','2–3 storey site office'],
+  ['FCB-GLASS','Glass façade module','6055×2435×2896','Lobby / showroom'],
+  ['FCB-DORM','Dormitory fit-out','6055×2435×2896','4–8 persons'],
+  ['FCB-SAN','Sanitary module','6055×2435×2896','Shower / washroom'],
+  ['FCB-KIT','Kitchen module','6055×2435×2896','Canteen / prep'],
+  ['FCB-DECK','WPC decking platform','—','Terrace / walkway']],
  specs:[
   {l:{en:'Floor Area',zh:'展开面积',fr:'Surface au sol',es:'Superficie',ar:'مساحة الأرضية'},v:{en:'Standard ≈ 14.6 ㎡',zh:'标准 ≈ 14.6 ㎡',fr:'Standard ≈ 14.6 ㎡',es:'Estándar ≈ 14.6 ㎡',ar:'قياسي ≈ 14.6 م²'}},
   {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco',ar:'الإطار'},v:{en:'Galvanized top/bottom beams & columns, 2.5–4.0 mm, corner castings',zh:'镀锌钢顶梁、底梁、立柱，壁厚 2.5–4.0 mm，标准角件',fr:'Poutres et poteaux galvanisés, 2.5–4.0 mm, pièces de coin',es:'Vigas y columnas galvanizadas, 2.5–4.0 mm, piezas de esquina',ar:'عوارض وأعمدة علوية/سفلية مجلفنة، 2.5–4.0 مم، قوالب أركان'}},
@@ -886,10 +895,11 @@ const PRODUCTS = [
   fr:'Fournie en pièces détachées pour un montage rapide sur site, et démontable pour réutilisation. Faible coût, montage rapide et grand volume : un choix pratique pour les marchés sensibles aux prix.',
   es:'Suministrada en piezas desmontables para un montaje rápido en obra, y desarmable para reutilización. Bajo costo, montaje rápido y alto volumen la hacen una opción práctica para mercados sensibles al precio.',
   ar:'يُورَّد كقطع مفككة بالكامل للتجميع السريع في الموقع، ويمكن فكّه لإعادة الاستخدام. تكلفة منخفضة وتجميع سريع وكميات كبيرة تجعله خيارًا عمليًا للأسواق الحساسة للسعر.'},
- mcols:{en:['Model','External (mm)','Area','Weight','Loading'],zh:['型号','外尺寸 (mm)','面积','自重','装箱'],fr:['Modèle','Dimensions ext. (mm)','Surface','Poids','Chargement'],es:['Modelo','Dimensiones ext. (mm)','Superficie','Peso','Carga'],ar:['الطراز','الأبعاد الخارجية (مم)','المساحة','الوزن','التحميل']},
+ mcols:{en:['Model','Configuration','External L×W×H (mm)','Loading'],zh:['型号','配置','外尺寸 (mm)','装箱'],fr:['Modèle','Configuration','Dimensions ext. (mm)','Chargement'],es:['Modelo','Configuración','Dimensiones ext. (mm)','Carga'],ar:['الطراز','التكوين','الأبعاد الخارجية (مم)','التحميل']},
  mrows:[
-  ['FCD-20','6055×2435×2896','≈ 14.6 ㎡','≈ 1,100 kg','6–8 /40HQ'],
-  ['FCD-30','9000×2435×2896','≈ 21.8 ㎡','≈ 1,550 kg','4 /40HQ']],
+  ['FCD-30','Knock-down single module','6055×2435×2896','6–8 / 40HQ'],
+  ['FCD-GLASS','Glass façade module','6055×2435×2896','4–6 / 40HQ'],
+  ['FCD-STACK','Two-storey combination','6055×2435×2896','Site office / dorm']],
  specs:[
   {l:{en:'Frame',zh:'框架',fr:'Cadre',es:'Marco',ar:'الإطار'},v:{en:'Galvanized columns & beams, bolted, standard corner castings',zh:'镀锌钢立柱、顶底梁，螺栓连接，标准角件',fr:'Poteaux et poutres galvanisés, boulonnés, pièces de coin',es:'Columnas y vigas galvanizadas, atornilladas, piezas de esquina',ar:'أعمدة وعوارض مجلفنة، موصولة بالبراغي، قوالب أركان قياسية'}},
   {l:{en:'Panels',zh:'墙板 / 顶板',fr:'Panneaux',es:'Paneles',ar:'الألواح'},v:{en:'50/75 mm sandwich panel, EPS/rock wool/glass wool',zh:'50/75 mm 夹芯板，EPS/岩棉/玻璃棉',fr:'Panneau sandwich 50/75 mm, EPS/laine de roche/laine de verre',es:'Panel sándwich 50/75 mm, EPS/lana de roca/lana de vidrio',ar:'لوح ساندويتش 50/75 مم، إي بي إس/صوف صخري/صوف زجاجي'}},
@@ -959,17 +969,18 @@ const PRODUCTS = [
  name:{en:'Prefab K-House',zh:'活动板房 / K式房',fr:'Maison préfabriquée K',es:'Casa prefabricada K',ar:'منزل K الجاهز'},
  alt:{en:'blue and white prefab K house single and double story',zh:'蓝白活动板房单双层',fr:'maison préfabriquée K bleue et blanche à un/deux étages',es:'casa prefabricada K azul y blanca de uno/dos pisos',ar:'منزل K جاهز أزرق وأبيض بطابق واحد وطابقين'},
  desc:{
-  en:'Built on the K modular system in single or double stories, with mature technology and the lowest cost, plus an optional rock-wool fire rating. It suits temporary site buildings, simple offices and storage, and housing in price-sensitive regions.',
-  zh:'按 K 模数定制，单层或双层，技术成熟、成本最低，岩棉防火可选；适用于工地临建、简易办公仓储及价格敏感地区住房。',
-  fr:'Construite sur le système modulaire K en un ou deux étages, technologie mature et coût minimal, avec option feu laine de roche. Elle convient aux bâtiments temporaires de chantier, bureaux et stockage simples, et au logement dans les régions sensibles aux prix.',
-  es:'Construida sobre el sistema modular K en uno o dos pisos, con tecnología madura y el menor costo, además de opción ignífuga de lana de roca. Sirve para edificios temporarios de obra, oficinas y depósitos simples, y vivienda en regiones sensibles al precio.',
-  ar:'مبني على نظام K الوحدوي بطابق واحد أو طابقين، بتقنية ناضجة وأقل تكلفة، مع خيار تصنيف حريق بالصوف الصخري. يناسب مباني المواقع المؤقتة والمكاتب والمستودعات البسيطة والإسكان في المناطق الحساسة للسعر.'},
- mcols:{en:['Item','Specification'],zh:['项目','规格'],fr:['Élément','Spécification'],es:['Elemento','Especificación'],ar:['البند','المواصفة']},
+  en:'Built on the K modular system from one to three storeys, with mature technology and the lowest cost, plus an optional rock-wool fire rating. It suits temporary site buildings, simple offices and storage, and housing in price-sensitive regions.',
+  zh:'按 K 模数定制，单层至三层，技术成熟、成本最低，岩棉防火可选；适用于工地临建、简易办公仓储及价格敏感地区住房。',
+  fr:'Construite sur le système modulaire K d’un à trois étages, technologie mature et coût minimal, avec option feu laine de roche. Elle convient aux bâtiments temporaires de chantier, bureaux et stockage simples, et au logement dans les régions sensibles aux prix.',
+  es:'Construida sobre el sistema modular K de uno a tres pisos, con tecnología madura y el menor costo, además de opción ignífuga de lana de roca. Sirve para edificios temporarios de obra, oficinas y depósitos simples, y vivienda en regiones sensibles al precio.',
+  ar:'مبني على نظام K الوحدوي بطابق واحد إلى ثلاثة طوابق، بتقنية ناضجة وأقل تكلفة، مع خيار تصنيف حريق بالصوف الصخري. يناسب مباني المواقع المؤقتة والمكاتب والمستودعات البسيطة والإسكان في المناطق الحساسة للسعر.'},
+ mcols:{en:['Model','Layout','Levels','Application'],zh:['型号','布局','层数','适用'],fr:['Modèle','Agencement','Niveaux','Application'],es:['Modelo','Distribución','Niveles','Aplicación'],ar:['الطراز','التوزيع','الطوابق','الاستخدام']},
  mrows:[
-  ['Module','1K = 1820 mm, 2K/3K widths, single/double story'],
-  ['Frame','Galvanized light-steel keel, bolted'],
-  ['Panels','50/75 mm sandwich panel, EPS/rock wool/glass wool, 0.3–0.45 mm steel'],
-  ['Openings & Floor','Steel door, aluminum windows; MgO + PVC flooring']],
+  ['FCK-1P','Single-storey row','1','Site office / storage'],
+  ['FCK-2P','Double-storey with stair','2','Dormitory camp'],
+  ['FCK-3P','Three-storey with corridor','3','High-density camp'],
+  ['FCK-W','Large-span workshop','1','Warehouse / workshop'],
+  ['FCK-DORM','Bunk-bed interior','—','Worker dormitory']],
  specs:[
   {l:{en:'Performance',zh:'性能',fr:'Performance',es:'Rendimiento',ar:'الأداء'},v:{en:'Wind ≤ 100 km/h; Grade 7; rock wool Class A fire',zh:'抗风 ≤ 100 km/h；抗震 7 度；岩棉 A 级防火',fr:'Vent ≤ 100 km/h ; grade 7 ; laine de roche classe A',es:'Viento ≤ 100 km/h; grado 7; lana de roca clase A',ar:'رياح ≤ 100 كم/س؛ درجة 7؛ صوف صخري فئة A مقاوم للحريق'}},
   {l:{en:'Loading & Life',zh:'装箱 / 寿命',fr:'Chargement & durée de vie',es:'Carga y vida útil',ar:'التحميل والعمر'},v:{en:'~80–100 ㎡ per 40HQ; 10–15 years',zh:'散件每 40HQ 约 80–100 ㎡；10–15 年',fr:'~80–100 ㎡ par 40HQ ; 10–15 ans',es:'~80–100 ㎡ por 40HQ; 10–15 años',ar:'~80–100 م² لكل حاوية 40HQ؛ 10–15 عامًا'}}
@@ -987,13 +998,10 @@ const PRODUCTS = [
   fr:'Au-delà des maisons, nous fournissons tout le nécessaire pour un camp complet, livrable dans la même commande pour un véritable achat unique.',
   es:'Además de las casas, suministramos todo lo necesario para un campamento completo, entregable en el mismo pedido para una verdadera compra integral.',
   ar:'إلى جانب المنازل، نوفر كل ما يلزم لمعسكر كامل، ويمكن تسليمه في الطلب نفسه لتحقيق شراء شامل من مصدر واحد.'},
- mcols:{en:['Product','Specification'],zh:['产品','规格/配置'],fr:['Produit','Spécification'],es:['Producto','Especificación'],ar:['المنتج','المواصفة']},
+ mcols:{en:['Model','Product','Specification'],zh:['型号','产品','规格'],fr:['Modèle','Produit','Spécification'],es:['Modelo','Producto','Especificación'],ar:['الطراز','المنتج','المواصفة']},
  mrows:[
-  ['Portable Toilet','1100×1100×2300 mm, FRP/steel, toilet, basin, tank, ventilation'],
-  ['Energy Storage Container','20ft unit, batteries, inverter, power distribution, fire & climate control'],
-  ['Oilfield / Wild Camp House','Reinforced insulation/sealing, optional explosion-proof electrics'],
-  ['Guard House / Sentry Box','Custom size, door/window, desk, AC provision'],
-  ['Solar & Smart Home Kit','Panels, mounting, storage, controller, smart modules']],
+  ['FCAC-WC','Steel portable toilet','Single cabin, squat pan, LED, exhaust fan, steel door'],
+  ['FCAC-BED','Folding bunk bed','Steel frame, knock-down, two tiers, flat-packed']],
  specs:[
   {l:{en:'One-stop Procurement',zh:'一站式采购',fr:'Achat unique',es:'Compra integral',ar:'شراء شامل من مصدر واحد'},v:{en:'All supporting items delivered with the houses in one order',zh:'全部配套与房屋同一订单交付',fr:'Tous les accessoires livrés avec les maisons en une commande',es:'Todos los accesorios entregados con las casas en un pedido',ar:'تُسلّم جميع العناصر الداعمة مع المنازل في طلب واحد'}},
   {l:{en:'Customization',zh:'定制',fr:'Personnalisation',es:'Personalización',ar:'التخصيص'},v:{en:'Sizes and configurations tailored to project requirements',zh:'尺寸与配置按项目需求定制',fr:'Dimensions et configurations adaptées au projet',es:'Tamaños y configuraciones adaptados al proyecto',ar:'تُصمَّم الأحجام والتشكيلات وفق متطلبات المشروع'}}
@@ -2606,11 +2614,11 @@ const GALLERY_UI={
  zh:{back:'返回产品中心',kicker:'产品图库',title:'图片图库',
    count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图',photo:'实拍',
    view:'查看详情',detail:'产品详情',specs:'技术规格',models:'型号与尺寸',
-   zoom:'点击查看清晰大图',summary:'关键参数',gallery:'实拍图集',allModels:'完整型号系列',next2:'下一个产品'},
+   zoom:'点击查看清晰大图',summary:'关键参数',gallery:'产品图集',allModels:'完整型号系列',next2:'下一个产品'},
  fr:{back:'Retour aux produits',kicker:'Galerie produits',title:'Galerie de photos',
    count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D',photo:'photo réelle',
    view:'Voir le détail',detail:'Fiche produit',specs:'Spécifications techniques',models:'Modèles et dimensions',
-   zoom:'Cliquer pour agrandir',summary:'Paramètres clés',gallery:'Galerie',allModels:'Gamme complète',next2:'Produit suivant'},
+   zoom:'Cliquer pour agrandir',summary:'Paramètres clés',gallery:'Galerie produit',allModels:'Gamme complète',next2:'Produit suivant'},
  es:{back:'Volver a productos',kicker:'Galería de productos',title:'Galería de fotos',
    count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D',photo:'foto real',
    view:'Ver detalles',detail:'Ficha de producto',specs:'Especificaciones técnicas',models:'Modelos y medidas',
@@ -2621,35 +2629,71 @@ const GALLERY_UI={
    zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',next2:'المنتج التالي'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
-const GALLERY_MAP={
- expandable:19, folding:13, flatpack:15, detachable:8,
- applecabin:20, capsule:9, khouse:7, accessories:2
+const GALLERY_COUNT={expandable:36,folding:13,flatpack:25,detachable:9,applecabin:20,capsule:9,khouse:7,accessories:5};
+// 每张图对应的真实型号与场景：['型号','场景','r'=效果图]；顺序与文件序号一一对应
+const GALLERY_META={
+ expandable:[
+  ['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],
+  ['FCE-3056','ext'],['FCE-3056','interior'],['FCE-3056','interior'],['FCE-3056','ext'],['FCE-2037','ext'],['FCE-2037','ext'],
+  ['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],
+  ['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],
+  ['FCE-2037','ext','r'],['FCE-2037','ext','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],
+  ['FCE-2028','packing'],['FCE-4056','ext'],['FCE-4056','ext'],['FCE-4056','interior'],['FCE-1018','ext'],['FCE-1018','ext','r']],
+ folding:[
+  ['FCF-X20','ext'],['FCF-X20','setup'],['FCF-X20','setup'],['FCF-X20','stacking'],['FCF-X20','stacking'],['FCF-X20','packing'],
+  ['FCF-X20','project'],['FCF-X20','ext'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','stacking'],
+  ['FCF-Z20','packing']],
+ flatpack:[
+  ['FCB-STACK','project'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-STACK','project'],
+  ['FCB-GLASS','project'],['FCB-STACK','project'],['FCB-KIT','interior'],['FCB-30','ext'],['FCB-STACK','project'],['FCB-GLASS','project'],
+  ['FCB-SAN','interior'],['FCB-DORM','project'],['FCB-DORM','interior'],['FCB-DORM','interior'],['FCB-DORM','interior'],['FCB-DECK','detail'],
+  ['FCB-DECK','detail'],['FCB-30','ext','r'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],
+  ['FCB-STACK','project']],
+ detachable:[
+  ['FCD-GLASS','ext'],['FCD-GLASS','ext'],['FCD-30','ext'],['FCD-30','ext'],['FCD-30','frame'],['FCD-30','frame'],
+  ['FCD-STACK','project'],['FCD-STACK','project'],['FCD-30','frame']],
+ applecabin:[
+  ['FCA-800','ext'],['FCA-600','ext'],['FCA-800','ext'],['FCA-600','ext'],['FCA-800','ext'],['FCA-600','ext'],
+  ['FCA-600','bed'],['FCA-800','interior'],['FCA-600','interior'],['FCA-600','bed'],['FCA-800','living','r'],['FCA-600','bath'],
+  ['FCA-800','bath'],['FCA-600','living','r'],['FCA-600','ext'],['FCA-800','ext'],['FCA-800','ext','r'],['FCA-800','living','r'],
+  ['FCA-800','ext','r'],['FCA-800','ext','r']],
+ capsule:[
+  ['FCS','ext','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','terrace','r'],['FCS','terrace','r'],['FCS','ext','r'],
+  ['FCS','ext','r'],['FCS','interior','r'],['FCS','interior','r']],
+ khouse:[
+  ['FCK-2P','project'],['FCK-2P','project'],['FCK-W','interior'],['FCK-1P','plan','r'],['FCK-3P','project'],['FCK-1P','project'],
+  ['FCK-DORM','interior']],
+ accessories:[
+  ['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-BED','interior'],['FCAC-BED','interior']],
 };
-// 产品 id -> 图库中属 3D 效果图的序号（1 起）；其余均为工厂实拍，角标区分，避免把效果图当实拍
-const RENDER_IDX={
- applecabin:[11,12,13,14,15,16,17,18,19,20],
- capsule:[1,2,3,4,5,6,7,8,9]
+// 场景词（外观 / 室内各空间 / 物流状态 / 图纸），用于图库角标与 alt
+const SCENE_I18N={
+ en:{ext:'Exterior',living:'Living room',bed:'Bedroom',kitchen:'Kitchen',bath:'Washroom',terrace:'Terrace',interior:'Interior',detail:'Detail',folded:'Folded',packing:'Packing',stacking:'Stacked',setup:'Setup',project:'Project',plan:'Layout',frame:'Frame'},
+ zh:{ext:'外观',living:'客厅',bed:'卧室',kitchen:'厨房',bath:'卫生间',terrace:'露台',interior:'室内',detail:'细节',folded:'折叠态',packing:'打包发运',stacking:'堆叠存放',setup:'展开安装',project:'项目案例',plan:'布局示意',frame:'框架'},
+ fr:{ext:'Extérieur',living:'Séjour',bed:'Chambre',kitchen:'Cuisine',bath:'Salle d’eau',terrace:'Terrasse',interior:'Intérieur',detail:'Détail',folded:'Plié',packing:'Emballage',stacking:'Empilé',setup:'Montage',project:'Chantier',plan:'Agencement',frame:'Structure'},
+ es:{ext:'Exterior',living:'Sala de estar',bed:'Dormitorio',kitchen:'Cocina',bath:'Baño',terrace:'Terraza',interior:'Interior',detail:'Detalle',folded:'Plegado',packing:'Embalaje',stacking:'Apilado',setup:'Montaje',project:'Proyecto',plan:'Distribución',frame:'Estructura'},
+ ar:{ext:'المظهر الخارجي',living:'غرفة المعيشة',bed:'غرفة النوم',kitchen:'المطبخ',bath:'الحمام',terrace:'الشرفة',interior:'التصميم الداخلي',detail:'التفاصيل',folded:'مطوي',packing:'التغليف',stacking:'مكدس',setup:'التركيب',project:'مشروع منفذ',plan:'مخطط التوزيع',frame:'الهيكل'}
 };
-function isRender(pid,i){ return (RENDER_IDX[pid]||[]).indexOf(i+1)>-1; }
-// 产品 id -> 型号前缀；每张预览图据此编排独立型号（前缀-三位序号）
-const MODEL_PREFIX={
- expandable:'FCE', folding:'FCF', flatpack:'FCFP', detachable:'FCD',
- applecabin:'FCA', capsule:'FCS', khouse:'FCK', accessories:'FCAC'
-};
-function modelCode(pid,i){
- return `${MODEL_PREFIX[pid]}-${String(i+1).padStart(3,'0')}`;
+function gMeta(pid,i){
+ const a=(GALLERY_META[pid]||[])[i]||[];
+ return {model:a[0]||'', scene:a[1]||'', render:a[2]==='r'};
+}
+function modelCode(pid,i){ return gMeta(pid,i).model; }
+function isRender(pid,i){ return gMeta(pid,i).render; }
+function sceneLabel(pid,i,L){
+ const k=gMeta(pid,i).scene;
+ return (SCENE_I18N[L]||{})[k]||(SCENE_I18N.en[k]||k);
 }
 function galleryPaths(pid){
- const n=GALLERY_MAP[pid]||0, arr=[];
+ const n=GALLERY_COUNT[pid]||0, arr=[];
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg`);
  return arr;
 }
-// 图库单图 alt：效果图与实拍分别标注，实拍按序号区分，保证同页 alt 唯一且含产品关键词
+// 图库单图 alt：型号 + 产品 + 场景 + 类型，同页唯一且含产品关键词
 function galleryAlt(p, src, i, L){
- const gu=GALLERY_UI[L], code=modelCode(p.id,i);
- return isRender(p.id,i)
-   ? `${code} ${p.name[L]} ${gu.render} (${i+1})`
-   : `${code} ${p.name[L]} ${gu.photo} (${i+1})`;
+ const gu=GALLERY_UI[L], m=modelCode(p.id,i);
+ const kind=isRender(p.id,i)?gu.render:gu.photo;
+ return `${m} ${p.name[L]} ${sceneLabel(p.id,i,L)} ${kind} (${i+1})`;
 }
 
 const TRUST={
@@ -2858,7 +2902,7 @@ function renderProductGallery(){
   const idx=productList().findIndex(z=>z.id===p.id);
   const nextP=productList()[(idx+1)%productList().length];
   const thumbs=paths.map((src,i)=>`<button class="pd-thumb${i===0?' active':''}" data-thumb="${i}"
-    aria-label="${modelCode(p.id,i)}"><img src="${src}" alt="${modelCode(p.id,i)}" loading="lazy" decoding="async"></button>`).join('');
+    aria-label="${modelCode(p.id,i)} · ${sceneLabel(p.id,i,L)}"><img src="${src}" alt="${modelCode(p.id,i)} ${sceneLabel(p.id,i,L)} (${i+1})" loading="lazy" decoding="async"></button>`).join('');
   const facts=p.mcols[L].slice(1).map((c,i)=>
     `<div><span class="k">${c}</span><span class="v">${p.mrows[0][i+1]||'—'}</span></div>`).join('');
   const head=p.mcols[L].map(c=>`<th><span>${c}</span></th>`).join('');
@@ -2869,7 +2913,7 @@ function renderProductGallery(){
     <figure class="gitem" data-gindex="${i}">
       <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy" decoding="async">
       <span class="gmodel">${modelCode(p.id,i)}</span>
-      ${isRender(p.id,i)?`<span class="gtag">${gu.render}</span>`:''}
+      <span class="gtag${isRender(p.id,i)?'':' scene'}">${isRender(p.id,i)?gu.render:sceneLabel(p.id,i,L)}</span>
       <span class="gzoom"><span>⤢ ${gu.zoom}</span></span>
     </figure>`).join('');
   return `<section class="sec" style="padding-top:30px"><div class="wrap">
@@ -2885,7 +2929,7 @@ function renderProductGallery(){
       <div class="pd-media">
         <div class="pd-main" id="pdMain" role="button" tabindex="0" aria-label="${gu.zoom}">
           <img id="pdMainImg" src="${paths[0]}" alt="${galleryAlt(p,paths[0],0,L)}">
-          <span class="pd-model" id="pdModel">${modelCode(p.id,0)}</span>
+          <span class="pd-model" id="pdModel">${modelCode(p.id,0)} · ${sceneLabel(p.id,0,L)}</span>
           <span class="pd-count" id="pdCount">1 / ${paths.length}</span>
           <span class="pd-hint">⤢ ${gu.zoom}</span>
           <button class="pd-arrow pd-prev" data-pd="prev" aria-label="${gu.prev}">‹</button>
@@ -3297,14 +3341,14 @@ function setupProductViewer(){
   function paintMain(i){
     cur=(i+total)%total;
     if(mainImg){mainImg.src=paths[cur];mainImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
-    if(mdl)mdl.textContent=modelCode(p.id,cur);
+    if(mdl)mdl.textContent=`${modelCode(p.id,cur)} · ${sceneLabel(p.id,cur,state.lang)}`;
     if(cnt)cnt.textContent=(cur+1)+' / '+total;
     thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
   }
   function showLb(i){
     cur=(i+total)%total;
     if(lbImg){lbImg.src=paths[cur];lbImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
-    if(lbModel)lbModel.textContent=modelCode(p.id,cur);
+    if(lbModel)lbModel.textContent=`${modelCode(p.id,cur)} · ${sceneLabel(p.id,cur,state.lang)}`;
     if(lbCnt)lbCnt.textContent=(cur+1)+' / '+total;
     paintMain(cur);
   }
