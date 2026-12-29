@@ -332,8 +332,8 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
 .pbig{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
   box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
 .pbig:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--line2)}
-.pbig-media{position:relative;aspect-ratio:16/7;background:var(--head);overflow:hidden}
-.pbig-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pbig-media{position:relative;background:var(--head);overflow:hidden}
+.pbig-media img{width:100%;height:auto;display:block;object-fit:contain;transition:transform .8s ease}
 .pbig:hover .pbig-media img{transform:scale(1.04)}
 .pbig-no{position:absolute;top:20px;inset-inline-start:22px;z-index:2;font-size:12.5px;font-weight:800;
   letter-spacing:2px;color:#fff;background:rgba(12,20,34,.52);border:1px solid rgba(255,255,255,.22);
@@ -762,7 +762,6 @@ html[dir="rtl"] .hero-copy h1{line-height:1.35}
   .pbig-kf div{text-align:start}
 }
 @media (max-width:860px){
-  .pbig-media{aspect-ratio:16/9}
   .pbig-body{padding:20px 20px 22px}
   .pbig-body h3{font-size:20px}
   .pd-main{aspect-ratio:4/3}
@@ -771,7 +770,6 @@ html[dir="rtl"] .hero-copy h1{line-height:1.35}
 }
 @media (max-width:600px){
   .plist{gap:22px}
-  .pbig-media{aspect-ratio:4/3}
   .pbig-no,.pbig-count,.pbig-model{font-size:11px;padding:5px 10px}
   .pbig-enter{display:none}
   .pbig-kf{gap:18px}
