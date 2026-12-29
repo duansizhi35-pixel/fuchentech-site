@@ -2629,42 +2629,25 @@ const GALLERY_UI={
    zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',next2:'المنتج التالي'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
-const GALLERY_COUNT={expandable:36,folding:13,flatpack:25,detachable:9,applecabin:20,capsule:9,khouse:7,accessories:5};
+const GALLERY_COUNT={expandable:29,applecabin:13,folding:10,flatpack:18,detachable:8,khouse:7,accessories:4,capsule:8};
 // 每张图对应的真实型号与场景：['型号','场景','r'=效果图]；顺序与文件序号一一对应
 const GALLERY_META={
  expandable:[
-  ['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],
-  ['FCE-3056','ext'],['FCE-3056','interior'],['FCE-3056','interior'],['FCE-3056','ext'],['FCE-2037','ext'],['FCE-2037','ext'],
-  ['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],
-  ['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],
-  ['FCE-2037','ext','r'],['FCE-2037','ext','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],
-  ['FCE-2028','packing'],['FCE-4056','ext'],['FCE-4056','ext'],['FCE-4056','interior'],['FCE-1018','ext'],['FCE-1018','ext','r']],
- folding:[
-  ['FCF-X20','ext'],['FCF-X20','setup'],['FCF-X20','setup'],['FCF-X20','stacking'],['FCF-X20','stacking'],['FCF-X20','packing'],
-  ['FCF-X20','project'],['FCF-X20','ext'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','stacking'],
-  ['FCF-Z20','packing']],
- flatpack:[
-  ['FCB-STACK','project'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-STACK','project'],
-  ['FCB-GLASS','project'],['FCB-STACK','project'],['FCB-KIT','interior'],['FCB-30','ext'],['FCB-STACK','project'],['FCB-GLASS','project'],
-  ['FCB-SAN','interior'],['FCB-DORM','project'],['FCB-DORM','interior'],['FCB-DORM','interior'],['FCB-DORM','interior'],['FCB-DECK','detail'],
-  ['FCB-DECK','detail'],['FCB-30','ext','r'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],
-  ['FCB-STACK','project']],
- detachable:[
-  ['FCD-GLASS','ext'],['FCD-GLASS','ext'],['FCD-30','ext'],['FCD-30','ext'],['FCD-30','frame'],['FCD-30','frame'],
-  ['FCD-STACK','project'],['FCD-STACK','project'],['FCD-30','frame']],
+  ['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],['FCE-3056','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2037','ext','r'],['FCE-2037','ext','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],['FCE-2028','packing'],['FCE-4056','ext'],['FCE-4056','ext'],['FCE-1018','ext'],['FCE-1018','ext','r']],
  applecabin:[
-  ['FCA-800','ext'],['FCA-600','ext'],['FCA-800','ext'],['FCA-600','ext'],['FCA-800','ext'],['FCA-600','ext'],
-  ['FCA-600','bed'],['FCA-800','interior'],['FCA-600','interior'],['FCA-600','bed'],['FCA-800','living','r'],['FCA-600','bath'],
-  ['FCA-800','bath'],['FCA-600','living','r'],['FCA-600','ext'],['FCA-800','ext'],['FCA-800','ext','r'],['FCA-800','living','r'],
-  ['FCA-800','ext','r'],['FCA-800','ext','r']],
- capsule:[
-  ['FCS','ext','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','terrace','r'],['FCS','terrace','r'],['FCS','ext','r'],
-  ['FCS','ext','r'],['FCS','interior','r'],['FCS','interior','r']],
+  ['FCA','ext'],['FCA','ext'],['FCA','ext'],['FCA','bed'],['FCA','living'],['FCA','bath'],['FCA','bath'],['FCA','ext','r'],['FCA','living','r'],['FCA','ext','r'],['FCA','living','r'],['FCA','ext','r'],['FCA','ext','r']],
+ folding:[
+  ['FCF-X20','ext'],['FCF-X20','setup'],['FCF-X20','stacking'],['FCF-X20','packing'],['FCF-X20','project'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','stacking'],['FCF-Z20','packing']],
+ flatpack:[
+  ['FCB-STACK','project'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-STACK','project'],['FCB-GLASS','project','r'],['FCB-STACK','project'],['FCB-KIT','interior'],['FCB-30','ext'],['FCB-STACK','project'],['FCB-GLASS','project'],['FCB-DORM','project'],['FCB-DORM','interior'],['FCB-DECK','detail'],['FCB-DECK','detail'],['FCB-30','ext'],['FCB-SAN','interior'],['FCB-STACK','project']],
+ detachable:[
+  ['FCD-GLASS','ext'],['FCD-GLASS','ext'],['FCD-30','ext'],['FCD-30','ext'],['FCD-30','frame'],['FCD-30','frame'],['FCD-STACK','project'],['FCD-STACK','project']],
  khouse:[
-  ['FCK-2P','project'],['FCK-2P','project'],['FCK-W','interior'],['FCK-1P','plan','r'],['FCK-3P','project'],['FCK-1P','project'],
-  ['FCK-DORM','interior']],
+  ['FCK-2P','project'],['FCK-2P','project'],['FCK-3P','project'],['FCK-1P','project'],['FCK-1P','ext','r'],['FCK-W','interior'],['FCK-DORM','interior']],
  accessories:[
-  ['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-BED','interior'],['FCAC-BED','interior']],
+  ['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-BED','interior'],['FCAC-BED','interior']],
+ capsule:[
+  ['FCS','ext','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','terrace','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','interior','r'],['FCS','interior','r']],
 };
 // 场景词（外观 / 室内各空间 / 物流状态 / 图纸），用于图库角标与 alt
 const SCENE_I18N={
