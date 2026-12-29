@@ -327,6 +327,79 @@ td.spec{font-weight:700;color:var(--ink);width:26%}
 .art-pg .pg-l{font-size:11.5px;color:var(--mut2);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
 .art-pg .pg-h{font-size:14px;font-weight:800;color:var(--navy);line-height:1.4}
 .art-pg:hover .pg-h{color:var(--orange)}
+/* ===== Product catalog: big-image list ===== */
+.plist{display:flex;flex-direction:column;gap:32px}
+.pbig{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.pbig:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--line2)}
+.pbig-media{position:relative;aspect-ratio:16/7;background:var(--head);overflow:hidden}
+.pbig-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pbig:hover .pbig-media img{transform:scale(1.04)}
+.pbig-no{position:absolute;top:20px;inset-inline-start:22px;z-index:2;font-size:12.5px;font-weight:800;
+  letter-spacing:2px;color:#fff;background:rgba(12,20,34,.52);border:1px solid rgba(255,255,255,.22);
+  padding:6px 14px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pbig-count{position:absolute;bottom:18px;inset-inline-end:22px;z-index:2;color:#fff;font-size:12.5px;
+  font-weight:800;letter-spacing:.4px;background:rgba(12,20,34,.52);border:1px solid rgba(255,255,255,.22);
+  padding:6px 14px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pbig-enter{position:absolute;bottom:18px;inset-inline-start:22px;z-index:2;color:#fff;font-size:13px;
+  font-weight:800;background:rgba(232,93,24,.94);padding:8px 20px;border-radius:999px;
+  opacity:0;transform:translateY(8px);transition:.35s}
+.pbig:hover .pbig-enter{opacity:1;transform:translateY(0)}
+.pbig-body{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:end;padding:26px 30px 28px}
+.pbig-body h3{font-size:23px;margin:10px 0 2px}
+.pbig-body .en2{color:var(--mut2);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:10px}
+.pbig-tags{margin-bottom:8px}
+.pbig-tags .tag{font-size:11.5px;padding:3px 10px;margin:0 6px 4px 0}
+.pbig-body p{color:var(--mut);font-size:14px;line-height:1.68;margin:0;max-width:640px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pbig-kf{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.pbig-kf div{min-width:86px;text-align:end}
+.pbig-kf b{display:block;font-size:17px;color:var(--navy);font-weight:800;letter-spacing:.2px}
+.pbig-kf span{display:block;font-size:11.5px;color:var(--mut2);font-weight:700;margin-top:3px;
+  text-transform:uppercase;letter-spacing:.6px}
+/* ===== Product detail (catalog style) ===== */
+.pd-top{margin-bottom:14px}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.pd-media{position:sticky;top:86px;min-width:0}
+.pd-side{min-width:0}
+.pd-main{position:relative;aspect-ratio:16/10;background:#0e1622;border-radius:var(--r);overflow:hidden;
+  cursor:zoom-in;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.pd-main img{width:100%;height:100%;object-fit:contain;transition:opacity .22s ease}
+.pd-model{position:absolute;top:14px;inset-inline-start:14px;z-index:2;background:rgba(232,93,24,.94);
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;padding:5px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);direction:ltr;unicode-bidi:isolate}
+.pd-count{position:absolute;bottom:12px;inset-inline-end:14px;z-index:2;color:#e8eef7;font-size:12px;
+  font-weight:800;letter-spacing:.6px;background:rgba(10,16,26,.62);padding:4px 12px;border-radius:999px;
+  direction:ltr;unicode-bidi:isolate}
+.pd-hint{position:absolute;bottom:12px;inset-inline-start:14px;z-index:2;color:#e8eef7;font-size:11.5px;
+  font-weight:700;background:rgba(10,16,26,.55);padding:4px 12px;border-radius:999px;opacity:.9}
+.pd-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;
+  border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.pd-arrow:hover{background:var(--orange);border-color:var(--orange)}
+.pd-prev{inset-inline-start:12px}
+.pd-next{inset-inline-end:12px}
+.pd-thumbs{display:flex;gap:9px;margin-top:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.pd-thumb{flex:0 0 88px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:2px solid transparent;
+  background:#e9edf3;cursor:pointer;padding:0;opacity:.6;transition:.2s}
+.pd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-thumb:hover{opacity:.9}
+.pd-thumb.active{border-color:var(--orange);opacity:1}
+.pd-side h1{font-size:clamp(26px,3.2vw,36px);margin:8px 0 4px}
+.pd-side .pden{color:var(--mut2);font-size:13px;font-weight:700;letter-spacing:.4px;margin-bottom:16px}
+.pd-side .pddesc{color:var(--mut);font-size:14.6px;line-height:1.75;margin:0 0 22px}
+.pd-facts{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;margin-bottom:22px;background:#fafbfd}
+.pd-facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:13.6px;
+  border-bottom:1px solid var(--line)}
+.pd-facts div:last-child{border-bottom:none}
+.pd-facts dt,.pd-facts .k{color:var(--mut);font-weight:600}
+.pd-facts .v{color:var(--navy);font-weight:800;text-align:end}
+.pd-acts{display:flex;gap:12px;flex-wrap:wrap}
+.pd-acts .btn{flex:1;justify-content:center;min-width:150px}
+.pd-sec{margin-top:46px}
+.pd-sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.pd-sec-head h3{font-size:20px;margin:0}
+.pd-sec-head span{color:var(--mut2);font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
 /* ===== Product gallery sub-page ===== */
 .gtop{margin-bottom:26px}
 .gback{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
@@ -671,6 +744,31 @@ html[dir="rtl"] .breadcrumb .home-ic{margin-right:0;margin-left:7px}
 html[dir="rtl"] #totop{right:auto;left:26px}
 html[dir="rtl"] .art-body{font-size:16px;line-height:1.9}
 html[dir="rtl"] .hero-copy h1{line-height:1.35}
+/* ===== Product catalog responsive ===== */
+@media (max-width:1080px){
+  .pd-grid{grid-template-columns:1fr;gap:28px}
+  .pd-media{position:static}
+  .pbig-body{grid-template-columns:1fr;gap:18px}
+  .pbig-kf{justify-content:flex-start}
+  .pbig-kf div{text-align:start}
+}
+@media (max-width:860px){
+  .pbig-media{aspect-ratio:16/9}
+  .pbig-body{padding:20px 20px 22px}
+  .pbig-body h3{font-size:20px}
+  .pd-main{aspect-ratio:4/3}
+  .pd-thumb{flex:0 0 74px}
+  .pd-sec{margin-top:34px}
+}
+@media (max-width:600px){
+  .plist{gap:22px}
+  .pbig-media{aspect-ratio:4/3}
+  .pbig-no,.pbig-count{font-size:11px;padding:5px 10px}
+  .pbig-enter{display:none}
+  .pbig-kf{gap:18px}
+  .pd-hint{display:none}
+  .pd-arrow{width:34px;height:34px;font-size:17px}
+}
 @media (max-width:600px){
   html[dir="rtl"] #totop{right:auto;left:14px}
 }
@@ -2502,26 +2600,37 @@ const PLABEL={
 // 产品下级图库：五语言界面文案
 const GALLERY_UI={
  en:{back:'Back to Products',kicker:'Product Gallery',title:'Photo Gallery',
-   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render',photo:'real photo'},
+   count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render',photo:'real photo',
+   view:'View details',detail:'Product details',specs:'Technical specification',models:'Model & size options',
+   zoom:'Click to enlarge',summary:'Key parameters',gallery:'Gallery',allModels:'Full model range',next2:'Next product'},
  zh:{back:'返回产品中心',kicker:'产品图库',title:'图片图库',
-   count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图',photo:'实拍'},
+   count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图',photo:'实拍',
+   view:'查看详情',detail:'产品详情',specs:'技术规格',models:'型号与尺寸',
+   zoom:'点击查看清晰大图',summary:'关键参数',gallery:'实拍图集',allModels:'完整型号系列',next2:'下一个产品'},
  fr:{back:'Retour aux produits',kicker:'Galerie produits',title:'Galerie de photos',
-   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D',photo:'photo réelle'},
+   count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D',photo:'photo réelle',
+   view:'Voir le détail',detail:'Fiche produit',specs:'Spécifications techniques',models:'Modèles et dimensions',
+   zoom:'Cliquer pour agrandir',summary:'Paramètres clés',gallery:'Galerie',allModels:'Gamme complète',next2:'Produit suivant'},
  es:{back:'Volver a productos',kicker:'Galería de productos',title:'Galería de fotos',
-   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D',photo:'foto real'},
+   count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D',photo:'foto real',
+   view:'Ver detalles',detail:'Ficha de producto',specs:'Especificaciones técnicas',models:'Modelos y medidas',
+   zoom:'Clic para ampliar',summary:'Parámetros clave',gallery:'Galería',allModels:'Gama completa',next2:'Producto siguiente'},
  ar:{back:'العودة إلى المنتجات',kicker:'معرض المنتجات',title:'معرض الصور',
-   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم',photo:'صورة حقيقية'}
+   count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم',photo:'صورة حقيقية',
+   view:'عرض التفاصيل',detail:'تفاصيل المنتج',specs:'المواصفات الفنية',models:'الطرازات والمقاسات',
+   zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',next2:'المنتج التالي'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
 const GALLERY_MAP={
- expandable:20, folding:7, flatpack:7, detachable:7,
- applecabin:17, capsule:7, khouse:5, accessories:2
+ expandable:19, folding:13, flatpack:15, detachable:8,
+ applecabin:20, capsule:9, khouse:7, accessories:2
 };
-// 产品 id -> 效果图（3D 渲染，置于图库首位以区别于工厂实拍）
-const RENDER_MAP={
- expandable:'assets/gallery/expandable-render.jpg',
- applecabin:'assets/gallery/applecabin-render.jpg'
+// 产品 id -> 图库中属 3D 效果图的序号（1 起）；其余均为工厂实拍，角标区分，避免把效果图当实拍
+const RENDER_IDX={
+ applecabin:[11,12,13,14,15,16,17,18,19,20],
+ capsule:[1,2,3,4,5,6,7,8,9]
 };
+function isRender(pid,i){ return (RENDER_IDX[pid]||[]).indexOf(i+1)>-1; }
 // 产品 id -> 型号前缀；每张预览图据此编排独立型号（前缀-三位序号）
 const MODEL_PREFIX={
  expandable:'FCE', folding:'FCF', flatpack:'FCFP', detachable:'FCD',
@@ -2532,15 +2641,15 @@ function modelCode(pid,i){
 }
 function galleryPaths(pid){
  const n=GALLERY_MAP[pid]||0, arr=[];
- if(RENDER_MAP[pid])arr.push(RENDER_MAP[pid]);
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg`);
  return arr;
 }
 // 图库单图 alt：效果图与实拍分别标注，实拍按序号区分，保证同页 alt 唯一且含产品关键词
 function galleryAlt(p, src, i, L){
  const gu=GALLERY_UI[L], code=modelCode(p.id,i);
- if(RENDER_MAP[p.id]===src)return `${code} ${p.name[L]} ${gu.render}`;
- return `${code} ${p.alt[L]} ${gu.photo}`;
+ return isRender(p.id,i)
+   ? `${code} ${p.name[L]} ${gu.render} (${i+1})`
+   : `${code} ${p.name[L]} ${gu.photo} (${i+1})`;
 }
 
 const TRUST={
@@ -2701,51 +2810,63 @@ function pageTitle(title,sub){
 }
 
 function renderProducts(){
-  const x=t(), L=state.lang, pl=PLABEL[L];
-  const blocks = PRODUCTS.map((p,idx)=>{
-    const head = p.mcols[L].map(c=>`<th><span>${c}</span></th>`).join('');
-    const rows = p.mrows.map(r=>'<tr>'+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
-    const specsL = p.specs.map(s=>`<tr><td class="spec"><span>${s.l[L]}</span></td><td><span>${s.v[L]}</span></td></tr>`).join('');
-    const tags = p.tags[L].map(tg=>`<span class="tag">${tg}</span>`).join('');
-    return `<div class="pdetail reveal" id="prod-${p.id}">
-      <div class="pdt-head"><span class="no">${String(idx+1).padStart(2,'0')}</span>
-        <div><h3>${p.name[L]}</h3><p class="sub2">${p.name.en}</p></div>
+  const x=t(), L=state.lang, pl=PLABEL[L], gu=GALLERY_UI[L];
+  const total=String(PRODUCTS.length).padStart(2,'0');
+  const cards = PRODUCTS.map((p,idx)=>{
+    const paths=galleryPaths(p.id);
+    const tags = p.tags[L].slice(0,3).map(tg=>`<span class="tag">${tg}</span>`).join('');
+    return `<article class="pbig reveal" id="prod-${p.id}" data-product="${p.id}" role="link" tabindex="0"
+      aria-label="${p.name[L]} — ${gu.view}">
+      <div class="pbig-media">
+        <img src="${p.img}" alt="${p.alt[L]}" loading="${idx<2?'eager':'lazy'}" decoding="async">
+        <span class="pbig-no">${String(idx+1).padStart(2,'0')} / ${total}</span>
+        <span class="pbig-count">${paths.length} ${gu.count}</span>
+        <span class="pbig-enter">${gu.view} →</span>
       </div>
-      <div class="pdt-body">
-        <img class="heroimg" src="${p.img}" alt="${p.alt[L]}">
-        <p>${p.desc[L]}</p>
-        <h4>${pl.models}</h4>
-        <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-        <h4>${pl.spec}</h4>
-        <div class="tablewrap"><table><tbody>${specsL}</tbody></table></div>
-        <div>${tags}</div>
-        <h4>${pl.apps}</h4>
-        <p>${p.apps[L]}</p>
-        <button class="btn outline sm" data-gallery="${p.id}" style="margin-top:8px">
-          <span>${GALLERY_UI[L].title}</span> →</button>
+      <div class="pbig-body">
+        <div>
+          <div class="pbig-tags">${tags}</div>
+          <h3>${p.name[L]}</h3>
+          <div class="en2">${p.name.en}</div>
+          <p>${p.desc[L]}</p>
+        </div>
+        <div class="pbig-kf">
+          <div><b>${p.mrows.length}</b><span>${pl.models}</span></div>
+          <div><b>${paths.length}</b><span>${gu.count}</span></div>
+        </div>
       </div>
-    </div>`;
+    </article>`;
   }).join('');
   return `${pageTitle(x.products.title,x.products.sub)}
   <section class="sec"><div class="wrap">
     <div class="note-box">${x.products.note}</div>
-    ${blocks}
+    <div class="plist">${cards}</div>
   </div></section>`;
 }
 
 function renderProductGallery(){
-  const L=state.lang, gu=GALLERY_UI[L], x=t();
+  const L=state.lang, gu=GALLERY_UI[L], pl=PLABEL[L], x=t();
   const p=PRODUCTS.find(z=>z.id===state.productId);
   if(!p){ state.view='products'; return renderProducts(); }
   const paths=galleryPaths(p.id);
+  const idx=PRODUCTS.findIndex(z=>z.id===p.id);
+  const nextP=PRODUCTS[(idx+1)%PRODUCTS.length];
+  const thumbs=paths.map((src,i)=>`<button class="pd-thumb${i===0?' active':''}" data-thumb="${i}"
+    aria-label="${modelCode(p.id,i)}"><img src="${src}" alt="${modelCode(p.id,i)}" loading="lazy" decoding="async"></button>`).join('');
+  const facts=p.mcols[L].slice(1).map((c,i)=>
+    `<div><span class="k">${c}</span><span class="v">${p.mrows[0][i+1]||'—'}</span></div>`).join('');
+  const head=p.mcols[L].map(c=>`<th><span>${c}</span></th>`).join('');
+  const rows=p.mrows.map(r=>'<tr>'+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
+  const specsL=p.specs.map(s=>`<tr><td class="spec"><span>${s.l[L]}</span></td><td><span>${s.v[L]}</span></td></tr>`).join('');
+  const tags=p.tags[L].map(tg=>`<span class="tag">${tg}</span>`).join('');
   const items=paths.map((src,i)=>`
     <figure class="gitem" data-gindex="${i}">
-      <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy">
+      <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy" decoding="async">
       <span class="gmodel">${modelCode(p.id,i)}</span>
-      ${RENDER_MAP[p.id]===src?`<span class="gtag">${gu.render}</span>`:''}
-      <span class="gzoom"><span>⤢ ${gu.title}</span></span>
+      ${isRender(p.id,i)?`<span class="gtag">${gu.render}</span>`:''}
+      <span class="gzoom"><span>⤢ ${gu.zoom}</span></span>
     </figure>`).join('');
-  return `<section class="sec"><div class="wrap">
+  return `<section class="sec" style="padding-top:30px"><div class="wrap">
     <div class="gtop">
       <button class="gback" data-nav="products"><span>← ${gu.back}</span></button>
       <div class="gcrumb">
@@ -2754,17 +2875,53 @@ function renderProductGallery(){
         <span>${p.name[L]}</span>
       </div>
     </div>
-    <div class="ghead">
-      <div>
-        <div class="gk">${gu.kicker}</div>
-        <h2>${p.name[L]}</h2>
+    <div class="pd-grid">
+      <div class="pd-media">
+        <div class="pd-main" id="pdMain" role="button" tabindex="0" aria-label="${gu.zoom}">
+          <img id="pdMainImg" src="${paths[0]}" alt="${galleryAlt(p,paths[0],0,L)}">
+          <span class="pd-model" id="pdModel">${modelCode(p.id,0)}</span>
+          <span class="pd-count" id="pdCount">1 / ${paths.length}</span>
+          <span class="pd-hint">⤢ ${gu.zoom}</span>
+          <button class="pd-arrow pd-prev" data-pd="prev" aria-label="${gu.prev}">‹</button>
+          <button class="pd-arrow pd-next" data-pd="next" aria-label="${gu.next}">›</button>
+        </div>
+        <div class="pd-thumbs" id="pdThumbs">${thumbs}</div>
       </div>
-      <div class="gcount"><b>${paths.length}</b> <span>${gu.count}</span></div>
+      <div class="pd-side">
+        <div class="gk">${gu.detail}</div>
+        <h1>${p.name[L]}</h1>
+        <div class="pden">${p.name.en}</div>
+        <p class="pddesc">${p.desc[L]}</p>
+        <div class="pd-facts">${facts}</div>
+        <div class="pd-acts">
+          <button class="btn" data-nav="contact"><span>${gu.inquiry}</span></button>
+          <button class="btn outline" data-nav="products"><span>${gu.back}</span></button>
+        </div>
+      </div>
     </div>
-    <div class="ggrid">${items}</div>
+    <div class="pd-sec">
+      <div class="pd-sec-head"><h3>${pl.models}</h3><span>${gu.allModels}</span></div>
+      <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    </div>
+    <div class="pd-sec">
+      <div class="pd-sec-head"><h3>${pl.spec}</h3><span>${gu.specs}</span></div>
+      <div class="tablewrap"><table><tbody>${specsL}</tbody></table></div>
+    </div>
+    <div class="pd-sec">
+      <div class="pd-sec-head"><h3>${pl.apps}</h3></div>
+      <p style="color:var(--mut);max-width:900px">${p.apps[L]}</p>
+      <div style="margin-top:14px">${tags}</div>
+    </div>
+    <div class="pd-sec">
+      <div class="pd-sec-head"><h3>${gu.gallery}</h3><span>${paths.length} ${gu.count}</span></div>
+      <div class="ggrid">${items}</div>
+    </div>
     <div class="gcta">
       <div><h3>${p.name[L]}</h3><p>${p.apps[L]}</p></div>
-      <button class="btn" data-nav="contact"><span>${gu.inquiry}</span></button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" data-nav="contact"><span>${gu.inquiry}</span></button>
+        <button class="btn outline" data-product="${nextP.id}"><span>${gu.next2}: ${nextP.name[L]}</span></button>
+      </div>
     </div>
   </div></section>
   <div class="lightbox" id="lightbox" role="dialog" aria-label="${gu.title}">
@@ -3091,19 +3248,16 @@ function setupScrollFX(){
 function bindEvents(){
   $$('[data-nav]').forEach(el=>el.addEventListener('click',()=>{state.menuOpen=false;go(el.dataset.nav);}));
   $$('[data-product]').forEach(el=>el.addEventListener('click',()=>{
-    state.view='products';state.scrollTo='prod-'+el.dataset.product;state.menuOpen=false;
-    location.hash='#/products';render(false);
+    const id=el.dataset.product;
+    state.menuOpen=false;
+    if(location.hash==='#/product/'+id){state.view='product';state.productId=id;render();}
+    else location.hash='#/product/'+id;
   }));
   $$('[data-post]').forEach(el=>el.addEventListener('click',()=>{
     state.view='insights';state.post=+el.dataset.post;state.menuOpen=false;
     location.hash='#/insights/'+state.post;render();
   }));
-  $$('[data-gallery]').forEach(el=>el.addEventListener('click',()=>{
-    state.menuOpen=false;
-    state.productId=el.dataset.gallery;
-    location.hash='#/product/'+el.dataset.gallery;render();
-  }));
-  setupLightbox();
+  setupProductViewer();
   const lb=$('#langbtn');
   if(lb)lb.addEventListener('click',(e)=>{e.stopPropagation();$('#langwrap').classList.toggle('open');});
   $$('#langwrap li').forEach(li=>li.addEventListener('click',()=>setLang(li.dataset.lang)));
@@ -3124,34 +3278,52 @@ function bindEvents(){
     alert(t().contact.form.ok);form.reset();
   });
 }
-function setupLightbox(){
+function setupProductViewer(){
   const box=$('#lightbox');
-  if(!box)return;
-  const img=$('#lbImg'), cnt=$('#lbCount'), mdl=$('#lbModel');
-  const paths=galleryPaths(state.productId);
-  const total=paths.length;
+  const p=PRODUCTS.find(z=>z.id===state.productId);
+  if(!p)return;
+  const paths=galleryPaths(p.id), total=paths.length;
   if(!total)return;
   let cur=0;
-  function show(i){
+  const mainImg=$('#pdMainImg'), mdl=$('#pdModel'), cnt=$('#pdCount');
+  const lbImg=$('#lbImg'), lbCnt=$('#lbCount'), lbModel=$('#lbModel');
+  const thumbs=$$('.pd-thumb');
+  function paintMain(i){
     cur=(i+total)%total;
-    img.src=paths[cur];
-    const prod=PRODUCTS.find(z=>z.id===state.productId);
-    if(prod)img.alt=galleryAlt(prod,paths[cur],cur,state.lang);
-    if(mdl)mdl.textContent=modelCode(state.productId,cur);
-    cnt.textContent=(cur+1)+' / '+total;
+    if(mainImg){mainImg.src=paths[cur];mainImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
+    if(mdl)mdl.textContent=modelCode(p.id,cur);
+    if(cnt)cnt.textContent=(cur+1)+' / '+total;
+    thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
   }
-  $$('.gitem').forEach((it,i)=>it.addEventListener('click',()=>{show(i);box.classList.add('open');}));
-  box.querySelector('[data-lb="close"]').addEventListener('click',()=>box.classList.remove('open'));
-  box.querySelector('[data-lb="prev"]').addEventListener('click',(e)=>{e.stopPropagation();show(cur-1);});
-  box.querySelector('[data-lb="next"]').addEventListener('click',(e)=>{e.stopPropagation();show(cur+1);});
-  box.addEventListener('click',(e)=>{if(e.target===box)box.classList.remove('open');});
+  function showLb(i){
+    cur=(i+total)%total;
+    if(lbImg){lbImg.src=paths[cur];lbImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
+    if(lbModel)lbModel.textContent=modelCode(p.id,cur);
+    if(lbCnt)lbCnt.textContent=(cur+1)+' / '+total;
+    paintMain(cur);
+  }
+  function openLb(i){showLb(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function closeLb(){box.classList.remove('open');document.body.style.overflow='';}
+  thumbs.forEach(b=>b.addEventListener('click',()=>paintMain(+b.dataset.thumb)));
+  $$('[data-pd]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();paintMain(cur+(b.dataset.pd==='next'?1:-1));
+  }));
+  const mainBox=$('#pdMain');
+  if(mainBox)mainBox.addEventListener('click',()=>openLb(cur));
+  if(mainBox)mainBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(cur);}});
+  $$('.gitem').forEach((it,i)=>it.addEventListener('click',()=>openLb(i)));
+  box.querySelector('[data-lb="close"]').addEventListener('click',closeLb);
+  box.querySelector('[data-lb="prev"]').addEventListener('click',(e)=>{e.stopPropagation();showLb(cur-1);});
+  box.querySelector('[data-lb="next"]').addEventListener('click',(e)=>{e.stopPropagation();showLb(cur+1);});
+  box.addEventListener('click',(e)=>{if(e.target===box)closeLb();});
   document.addEventListener('keydown',(e)=>{
-    if(!box.classList.contains('open'))return;
     const rtl=document.documentElement.dir==='rtl';
-    if(e.key==='Escape')box.classList.remove('open');
-    else if(e.key==='ArrowLeft')show(cur+(rtl?1:-1));
-    else if(e.key==='ArrowRight')show(cur+(rtl?-1:1));
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowLeft')showLb(cur+(rtl?1:-1));
+    else if(e.key==='ArrowRight')showLb(cur+(rtl?-1:1));
   });
+  paintMain(0);
 }
 function render(scrollTop=true){
   $('#app').innerHTML=renderHeader()+renderMain()+renderFooter();
