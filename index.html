@@ -2809,10 +2809,16 @@ function pageTitle(title,sub){
     <h1>${title}</h1><p>${sub}</p>${crumb(title)}</div></section>`;
 }
 
+// 产品中心展示顺序：双翼与苹果舱为前两项主打
+const CATALOG_ORDER=['expandable','applecabin','folding','flatpack','detachable','capsule','khouse','accessories'];
+function productList(){
+  return CATALOG_ORDER.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+}
 function renderProducts(){
   const x=t(), L=state.lang, pl=PLABEL[L], gu=GALLERY_UI[L];
-  const total=String(PRODUCTS.length).padStart(2,'0');
-  const cards = PRODUCTS.map((p,idx)=>{
+  const list=productList();
+  const total=String(list.length).padStart(2,'0');
+  const cards = list.map((p,idx)=>{
     const paths=galleryPaths(p.id);
     const tags = p.tags[L].slice(0,3).map(tg=>`<span class="tag">${tg}</span>`).join('');
     return `<article class="pbig reveal" id="prod-${p.id}" data-product="${p.id}" role="link" tabindex="0"
@@ -2849,8 +2855,8 @@ function renderProductGallery(){
   const p=PRODUCTS.find(z=>z.id===state.productId);
   if(!p){ state.view='products'; return renderProducts(); }
   const paths=galleryPaths(p.id);
-  const idx=PRODUCTS.findIndex(z=>z.id===p.id);
-  const nextP=PRODUCTS[(idx+1)%PRODUCTS.length];
+  const idx=productList().findIndex(z=>z.id===p.id);
+  const nextP=productList()[(idx+1)%productList().length];
   const thumbs=paths.map((src,i)=>`<button class="pd-thumb${i===0?' active':''}" data-thumb="${i}"
     aria-label="${modelCode(p.id,i)}"><img src="${src}" alt="${modelCode(p.id,i)}" loading="lazy" decoding="async"></button>`).join('');
   const facts=p.mcols[L].slice(1).map((c,i)=>
