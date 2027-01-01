@@ -2770,7 +2770,7 @@ const UX_UI={
   galAll:'All',galExt:'Exterior',galIn:'Interior',galStruct:'Structure',galLogi:'Packing',
   stickyQuote:'Get a Quote',matched:'View matching products',
   useAll:'All applications',useLiving:'Living & Hospitality',useCamp:'Camps & Emergency',useBiz:'Commercial & Public',
-  fProduct:'Product',fQty:'Quantity',fDest:'Destination & contact',fTech:'Technical requirements',
+  fProduct:'Product',fModel:'Model',fQty:'Quantity',fDest:'Destination & contact',fTech:'Technical requirements',
   techHint:'Preferred dimensions, configuration, certification, destination port, timeline or OEM details.',
   formError:'Please complete the required fields (name, contact and destination).'},
  zh:{resources:'关于我们',searchPh:'搜索型号、产品或关键词，如 FCE-3056',
@@ -2778,7 +2778,7 @@ const UX_UI={
   galAll:'全部',galExt:'外观',galIn:'室内',galStruct:'结构',galLogi:'包装发运',
   stickyQuote:'获取报价',matched:'查看匹配产品',
   useAll:'全部用途',useLiving:'住宅与文旅',useCamp:'营地与应急',useBiz:'商业与公共建筑',
-  fProduct:'产品',fQty:'数量',fDest:'目的地与联系方式',fTech:'技术需求',
+  fProduct:'产品',fModel:'型号',fQty:'数量',fDest:'目的地与联系方式',fTech:'技术需求',
   techHint:'可填写期望尺寸、配置、认证、目的港、交期或 OEM 定制要求。',
   formError:'请完整填写必填项（姓名、联系方式和目的地）。'},
  fr:{resources:'Ressources',searchPh:'Rechercher un modèle, un produit ou un mot-clé, ex. FCE-3056',
@@ -2786,7 +2786,7 @@ const UX_UI={
   galAll:'Tout',galExt:'Extérieur',galIn:'Intérieur',galStruct:'Structure',galLogi:'Emballage',
   stickyQuote:'Demander un devis',matched:'Voir les produits correspondants',
   useAll:'Toutes applications',useLiving:'Résidentiel & hôtellerie',useCamp:'Bases-vie & urgence',useBiz:'Commercial & public',
-  fProduct:'Produit',fQty:'Quantité',fDest:'Destination et contact',fTech:'Exigences techniques',
+  fProduct:'Produit',fModel:'Modèle',fQty:'Quantité',fDest:'Destination et contact',fTech:'Exigences techniques',
   techHint:'Dimensions, configuration, certification, port de destination, délai ou détails OEM.',
   formError:'Veuillez remplir les champs obligatoires (nom, contact et destination).'},
  es:{resources:'Recursos',searchPh:'Buscar modelo, producto o palabra clave, p. ej. FCE-3056',
@@ -2794,7 +2794,7 @@ const UX_UI={
   galAll:'Todo',galExt:'Exterior',galIn:'Interior',galStruct:'Estructura',galLogi:'Embalaje',
   stickyQuote:'Solicitar cotización',matched:'Ver productos compatibles',
   useAll:'Todas las aplicaciones',useLiving:'Vivienda y hostelería',useCamp:'Campamentos y emergencia',useBiz:'Comercial y público',
-  fProduct:'Producto',fQty:'Cantidad',fDest:'Destino y contacto',fTech:'Requisitos técnicos',
+  fProduct:'Producto',fModel:'Modelo',fQty:'Cantidad',fDest:'Destino y contacto',fTech:'Requisitos técnicos',
   techHint:'Dimensiones, configuración, certificación, puerto de destino, plazo o detalles OEM.',
   formError:'Complete los campos obligatorios (nombre, contacto y destino).'},
  ar:{resources:'الموارد',searchPh:'ابحث عن طراز أو منتج أو كلمة، مثل FCE-3056',
@@ -2802,7 +2802,7 @@ const UX_UI={
   galAll:'الكل',galExt:'الخارج',galIn:'الداخل',galStruct:'الهيكل',galLogi:'التغليف',
   stickyQuote:'احصل على عرض سعر',matched:'عرض المنتجات المطابقة',
   useAll:'كل الاستخدامات',useLiving:'السكن والضيافة',useCamp:'المخيمات والطوارئ',useBiz:'التجاري والعام',
-  fProduct:'المنتج',fQty:'الكمية',fDest:'الوجهة وبيانات التواصل',fTech:'المتطلبات الفنية',
+  fProduct:'المنتج',fModel:'الطراز',fQty:'الكمية',fDest:'الوجهة وبيانات التواصل',fTech:'المتطلبات الفنية',
   techHint:'المقاسات والإعداد والشهادات وميناء الوصول والمدة الزمنية أو تفاصيل OEM.',
   formError:'يرجى إكمال الحقول المطلوبة (الاسم ووسيلة التواصل والوجهة).'}
 };
@@ -2946,6 +2946,31 @@ function modelTitle(p, code){
  if(hit.length===1) return hit[0][0];
  if(hit.length>1) return `${code} · ${hit.map(rowCode).join(' / ')}`;
  return code||'—';
+}
+function productModelOptions(p){
+ const seen=new Set();
+ return ((p&&p.mrows)||[]).map(r=>({code:rowCode(r),label:String(r[0]||rowCode(r))}))
+  .filter(m=>{
+    if(!m.code||seen.has(m.code))return false;
+    seen.add(m.code);
+    return true;
+  });
+}
+function resolveModelCode(p,code){
+ const opts=productModelOptions(p);
+ const c=String(code||'').trim();
+ if(!opts.length)return c;
+ if(c){
+  const exact=opts.find(o=>o.code===c);
+  if(exact)return exact.code;
+  const prefix=opts.find(o=>o.code.indexOf(c)===0||c.indexOf(o.code)===0);
+  if(prefix)return prefix.code;
+ }
+ return opts[0].code;
+}
+function modelOptionLabel(p,code){
+ const hit=productModelOptions(p).find(o=>o.code===code);
+ return hit?hit.label:(code||'');
 }
 // 多型号（系列）取区间，保证与型号表数值同源、不另造数据
 function rangeVal(vals){
@@ -3527,9 +3552,18 @@ function renderFAQ(){
 
 function renderContact(){
   const x=t(), f=x.contact, fm=f.form, u=ux();
-  const selectedPid=(state.inquiry&&state.inquiry.pid)||'expandable';
-  const ctxCode=(state.inquiry&&state.inquiry.code)||'';
+  const inquiryPid=(state.inquiry&&state.inquiry.pid)||'expandable';
+  const selectedPid=PRODUCTS.some(p=>p.id===inquiryPid)?inquiryPid:'expandable';
+  const selectedProduct=PRODUCTS.find(p=>p.id===selectedPid);
+  const modelOptions=productModelOptions(selectedProduct);
+  const ctxCode=resolveModelCode(selectedProduct,(state.inquiry&&state.inquiry.pid===selectedPid)?state.inquiry.code:'');
+  state.inquiry={pid:selectedPid,code:ctxCode};
+  const ctxLabel=modelOptionLabel(selectedProduct,ctxCode);
   const opts = PRODUCTS.map(p=>`<option value="${p.id}"${p.id===selectedPid?' selected':''}>${p.name[state.lang]}</option>`).join('');
+  const modelOpts=modelOptions.map(o=>`<option value="${o.code}"${o.code===ctxCode?' selected':''}>${o.label}</option>`).join('');
+  const modelControl=modelOptions.length
+    ? `<select id="cf-model" name="model">${modelOpts}</select>`
+    : `<input id="cf-model" name="model" value="${ctxLabel}" readonly>`;
   const req=(label)=>`${label} <span aria-hidden="true" style="color:var(--terra)">*</span>`;
   return `${pageTitle(f.title,f.sub)}
   <section class="sec"><div class="wrap"><div class="contact-grid">
@@ -3540,11 +3574,15 @@ function renderContact(){
       <div class="row"><span class="ic">🏭</span><div><b>FuchenTech</b><span>${x.footer.about}</span></div></div>
     </div>
     <form class="cform" id="cform" novalidate>
-      ${ctxCode?`<div class="inquiry-context">${u.inquiryAbout}: <b>${ctxCode}</b></div>`:''}
+      <div class="inquiry-context" id="cformContext"${ctxCode?'':' hidden'}>${u.inquiryAbout}: <b id="cformContextModel">${ctxLabel}</b></div>
       <div class="fgroup-grid">
         <fieldset class="fgroup">
           <legend>${u.fProduct}</legend>
           <div class="field"><label for="cf-product">${fm.product}</label><select id="cf-product" name="product">${opts}</select></div>
+          <div class="field" id="cf-model-wrap"${ctxCode?'':' hidden'}>
+            <label for="cf-model">${u.fModel}</label>
+            ${modelControl}
+          </div>
         </fieldset>
         <fieldset class="fgroup">
           <legend>${u.fQty}</legend>
@@ -3723,7 +3761,9 @@ function bindEvents(){
   $$('[data-nav]').forEach(el=>el.addEventListener('click',()=>{
   state.menuOpen=false;
   if(el.dataset.nav==='contact'&&state.view==='product'&&state.productId){
-    state.inquiry={pid:state.productId,code:state.inquiryCode||null};
+    const quoteProduct=PRODUCTS.find(z=>z.id===state.productId);
+    const rawCode=state.inquiryCode||(state.inquiry&&state.inquiry.code)||'';
+    state.inquiry={pid:state.productId,code:resolveModelCode(quoteProduct,rawCode)};
   }
   go(el.dataset.nav);
 }));
@@ -3838,18 +3878,65 @@ function bindEvents(){
       if(field&&inp.checkValidity())field.classList.remove('invalid');
       if(formErr&&!form.querySelector('.field.invalid'))formErr.hidden=true;
     }));
+    const productSel=$('#cf-product');
+    const modelSel=$('#cf-model');
+    const modelWrap=$('#cf-model-wrap');
+    const contextBox=$('#cformContext');
+    const contextModel=$('#cformContextModel');
+    function syncInquiryContext(label){
+      if(contextModel)contextModel.textContent=label||'';
+      if(contextBox)contextBox.hidden=!label;
+    }
+    function syncModelOptions(pid,preferredCode){
+      const p=PRODUCTS.find(z=>z.id===pid);
+      const opts=productModelOptions(p);
+      const code=resolveModelCode(p,preferredCode);
+      const label=modelOptionLabel(p,code)||code||'';
+      if(modelWrap)modelWrap.hidden=!label;
+      if(modelSel){
+        if(opts.length){
+          modelSel.innerHTML=opts.map(o=>`<option value="${o.code}"${o.code===code?' selected':''}>${o.label}</option>`).join('');
+        }else{
+          modelSel.innerHTML='';
+          modelSel.value=label;
+        }
+      }
+      state.inquiry={pid,code};
+      syncInquiryContext(label);
+    }
+    if(productSel){
+      productSel.addEventListener('change',()=>syncModelOptions(productSel.value,''));
+    }
+    if(modelSel){
+      modelSel.addEventListener('change',()=>{
+        const pid=productSel?productSel.value:((state.inquiry&&state.inquiry.pid)||'');
+        const label=modelSel.selectedOptions&&modelSel.selectedOptions[0]
+          ?modelSel.selectedOptions[0].textContent.trim()
+          :modelSel.value;
+        state.inquiry={pid,code:modelSel.value};
+        syncInquiryContext(label);
+      });
+    }
     form.addEventListener('submit',(e)=>{
       e.preventDefault();
       const firstBad=validate();
       if(firstBad){firstBad.focus();form.reportValidity();return;}
       const uu=ux(), ff=t().contact.form;
       const val=(id)=>{const el=document.getElementById(id);return el?el.value.trim():'';};
-      const productSel=document.getElementById('cf-product');
-      const productText=productSel&&productSel.selectedIndex>=0?productSel.options[productSel.selectedIndex].text:'';
-      const modelCode=(state.inquiry&&state.inquiry.code)||'';
+      const submitProductSel=document.getElementById('cf-product');
+      const submitModelSel=document.getElementById('cf-model');
+      const productText=submitProductSel&&submitProductSel.selectedIndex>=0?submitProductSel.options[submitProductSel.selectedIndex].text:'';
+      const selectedPid=submitProductSel?submitProductSel.value:((state.inquiry&&state.inquiry.pid)||'');
+      const submitProduct=PRODUCTS.find(p=>p.id===selectedPid);
+      const modelCode=(submitModelSel&&submitModelSel.value.trim())||((state.inquiry&&state.inquiry.code)||'');
+      const modelText=(submitModelSel&&submitModelSel.tagName==='SELECT'&&submitModelSel.selectedIndex>=0)
+        ?submitModelSel.selectedOptions[0].textContent.trim()
+        :(modelOptionLabel(submitProduct,modelCode)||modelCode);
+      if(modelCode)state.inquiry={pid:selectedPid,code:modelCode};
       const lines=[
         uu.waFormTitle,
-        `${ff.product}: ${productText}${modelCode?' ('+modelCode+')':''}`,
+        `${ff.product}: ${productText}`,
+        modelText?`${uu.fModel}: ${modelText}`:'',
         val('cf-qty')?`${ff.qty}: ${val('cf-qty')}`:'',
         `${ff.name}: ${val('cf-name')}`,
         `${ff.contact}: ${val('cf-contact')}`,
