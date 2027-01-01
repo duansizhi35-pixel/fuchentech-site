@@ -884,7 +884,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,select:focus-visib
 const LANGS=['en','zh','fr','es','ar'];
 const LANGNAME={en:'English',zh:'中文',fr:'Français',es:'Español',ar:'العربية'};
 const VIEWS=['home','products','solutions','factory','quality','projects','insights','faq','contact'];
-const state={lang:'en',view:'home',menuOpen:false,scrollTo:null,post:null,productId:null};
+const state={lang:'en',view:'home',menuOpen:false,scrollTo:null,post:null,productId:null,selectedModelCode:null,selectedModelProductId:null};
 const $=(s)=>document.querySelector(s);
 const $$=(s)=>document.querySelectorAll(s);
 const t=()=>I18N[state.lang];
@@ -2749,7 +2749,7 @@ const UX_UI={
   useAll:'All applications',useLiving:'Living & Hospitality',useCamp:'Camps & Emergency',useBiz:'Commercial & Public',
   fProduct:'Product',fQty:'Quantity',fDest:'Destination & contact',fTech:'Technical requirements',
   techHint:'Preferred dimensions, configuration, certification, destination port, timeline or OEM details.',
-  formError:'Please complete the required fields (name, contact and destination).'},
+  formError:'Please select a product to continue.', waNotice:'This opens WhatsApp with the selected product and quantity only. Add your name, contact details and any other personal information directly in WhatsApp after reviewing the message.'},
  zh:{resources:'关于我们',searchPh:'搜索型号、产品或关键词，如 FCE-3056',
   pAll:'全部系统',gExpand:'拓展与折叠',gModular:'模块化箱房',gCabin:'舱体与太空舱',gParts:'配件与选配',
   galAll:'全部',galExt:'外观',galIn:'室内',galStruct:'结构',galLogi:'包装发运',
@@ -2757,7 +2757,7 @@ const UX_UI={
   useAll:'全部用途',useLiving:'住宅与文旅',useCamp:'营地与应急',useBiz:'商业与公共建筑',
   fProduct:'产品',fQty:'数量',fDest:'目的地与联系方式',fTech:'技术需求',
   techHint:'可填写期望尺寸、配置、认证、目的港、交期或 OEM 定制要求。',
-  formError:'请完整填写必填项（姓名、联系方式和目的地）。'},
+  formError:'请选择产品后继续。', waNotice:'将仅把所选产品和数量带入 WhatsApp。请检查消息后，再在 WhatsApp 对话中自行补充姓名、联系方式或其他个人信息。'},
  fr:{resources:'Ressources',searchPh:'Rechercher un modèle, un produit ou un mot-clé, ex. FCE-3056',
   pAll:'Tous les systèmes',gExpand:'Extensible & pliable',gModular:'Conteneur modulaire',gCabin:'Cabine & capsule',gParts:'Pièces & options',
   galAll:'Tout',galExt:'Extérieur',galIn:'Intérieur',galStruct:'Structure',galLogi:'Emballage',
@@ -2765,7 +2765,7 @@ const UX_UI={
   useAll:'Toutes applications',useLiving:'Résidentiel & hôtellerie',useCamp:'Bases-vie & urgence',useBiz:'Commercial & public',
   fProduct:'Produit',fQty:'Quantité',fDest:'Destination et contact',fTech:'Exigences techniques',
   techHint:'Dimensions, configuration, certification, port de destination, délai ou détails OEM.',
-  formError:'Veuillez remplir les champs obligatoires (nom, contact et destination).'},
+  formError:'Veuillez choisir un produit pour continuer.', waNotice:'WhatsApp s’ouvrira avec le produit et la quantité uniquement. Ajoutez vos coordonnées directement dans WhatsApp après avoir vérifié le message.'},
  es:{resources:'Recursos',searchPh:'Buscar modelo, producto o palabra clave, p. ej. FCE-3056',
   pAll:'Todos los sistemas',gExpand:'Extensible y plegable',gModular:'Contenedor modular',gCabin:'Cabaña y cápsula',gParts:'Piezas y opciones',
   galAll:'Todo',galExt:'Exterior',galIn:'Interior',galStruct:'Estructura',galLogi:'Embalaje',
@@ -2773,7 +2773,7 @@ const UX_UI={
   useAll:'Todas las aplicaciones',useLiving:'Vivienda y hostelería',useCamp:'Campamentos y emergencia',useBiz:'Comercial y público',
   fProduct:'Producto',fQty:'Cantidad',fDest:'Destino y contacto',fTech:'Requisitos técnicos',
   techHint:'Dimensiones, configuración, certificación, puerto de destino, plazo o detalles OEM.',
-  formError:'Complete los campos obligatorios (nombre, contacto y destino).'},
+  formError:'Seleccione un producto para continuar.', waNotice:'WhatsApp se abrirá únicamente con el producto y la cantidad. Añada sus datos personales o de contacto directamente en WhatsApp después de revisar el mensaje.'},
  ar:{resources:'الموارد',searchPh:'ابحث عن طراز أو منتج أو كلمة، مثل FCE-3056',
   pAll:'كل الأنظمة',gExpand:'قابلة للتمدد والطي',gModular:'حاويات معيارية',gCabin:'أكشاك وكبسولات',gParts:'ملحقات وخيارات',
   galAll:'الكل',galExt:'الخارج',galIn:'الداخل',galStruct:'الهيكل',galLogi:'التغليف',
@@ -2781,7 +2781,7 @@ const UX_UI={
   useAll:'كل الاستخدامات',useLiving:'السكن والضيافة',useCamp:'المخيمات والطوارئ',useBiz:'التجاري والعام',
   fProduct:'المنتج',fQty:'الكمية',fDest:'الوجهة وبيانات التواصل',fTech:'المتطلبات الفنية',
   techHint:'المقاسات والإعداد والشهادات وميناء الوصول والمدة الزمنية أو تفاصيل OEM.',
-  formError:'يرجى إكمال الحقول المطلوبة (الاسم ووسيلة التواصل والوجهة).'}
+  formError:'يرجى اختيار منتج للمتابعة.', waNotice:'سيُفتح واتساب مع المنتج والكمية فقط. أضف بياناتك الشخصية ووسائل الاتصال مباشرة في واتساب بعد مراجعة الرسالة.'}
 };
 function ux(){return UX_UI[state.lang]||UX_UI.en;}
 const UX_NORESULT={
@@ -3472,34 +3472,19 @@ function renderContact(){
       <div class="fgroup-grid">
         <fieldset class="fgroup">
           <legend>${u.fProduct}</legend>
-          <div class="field"><label for="cf-product">${fm.product}</label><select id="cf-product" name="product">${opts}</select></div>
+          <div class="field"><label for="cf-product">${fm.product}</label><select id="cf-product" name="product" required aria-required="true">${opts}</select></div>
         </fieldset>
         <fieldset class="fgroup">
           <legend>${u.fQty}</legend>
           <div class="field"><label for="cf-qty">${fm.qty}</label><input id="cf-qty" name="qty" inputmode="numeric" placeholder="${fm.ph.qty}"></div>
         </fieldset>
       </div>
-      <fieldset class="fgroup">
-        <legend>${u.fDest}</legend>
-        <div class="formrow">
-          <div class="field"><label for="cf-name">${req(fm.name)}</label><input id="cf-name" name="name" autocomplete="name" placeholder="${fm.ph.name}" required aria-required="true"></div>
-          <div class="field"><label for="cf-contact">${req(fm.contact)}</label><input id="cf-contact" name="contact" autocomplete="email tel" placeholder="${fm.ph.contact}" required aria-required="true"></div>
-        </div>
-        <div class="field"><label for="cf-country">${req(fm.country)}</label><input id="cf-country" name="country" autocomplete="country-name" placeholder="${fm.ph.country}" required aria-required="true"></div>
-      </fieldset>
-      <fieldset class="fgroup">
-        <legend>${u.fTech}</legend>
-        <div class="field"><label for="cf-msg">${fm.msg}</label>
-          <textarea id="cf-msg" name="msg" rows="5" placeholder="${fm.ph.msg}"></textarea>
-          <div class="form-hint">${u.techHint}</div>
-        </div>
-      </fieldset>
       <div class="form-error" id="cformError" role="alert" hidden>${u.formError}</div>
       <button type="submit" class="btn" style="width:100%;justify-content:center;min-height:48px">${fm.submit}</button>
-      <p class="form-hint" style="margin-top:13px">Continuing opens WhatsApp with the details you entered. Review the message and tap Send to complete your inquiry. <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy / 隐私政策</a>.</p>
+      <p class="form-hint" style="margin-top:13px">${u.waNotice} <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy / 隐私政策</a>.</p>
       <p class="form-hint" id="waHandoffStatus" role="status" aria-live="polite" hidden></p>
       <a id="waHandoffFallback" href="https://wa.me/8618203289278" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
-    </form>
+    </form>orm>
   </div></div></section>`;
 }
 
@@ -3765,18 +3750,17 @@ function bindEvents(){
       e.preventDefault();
       const firstBad=validate();
       if(firstBad){firstBad.focus();form.reportValidity();return;}
-      const fieldValue = (selector) => (form.querySelector(selector)?.value || '').trim() || '—';
+      const qty = (form.querySelector('#cf-qty')?.value || '').trim();
       const productSelect = form.querySelector('#cf-product');
-      const productLabel = productSelect?.selectedOptions?.[0]?.textContent?.trim() || fieldValue('#cf-product');
+      const productId = productSelect?.value || '';
+      const productLabel = productSelect?.selectedOptions?.[0]?.textContent?.trim() || productId;
+      const modelCode = state.selectedModelProductId===productId ? (state.selectedModelCode || '') : '';
       const message = [
         'Hello FuchenTech, I would like information and a quotation.',
         'Product: ' + productLabel,
-        'Quantity: ' + fieldValue('#cf-qty'),
-        'Name: ' + fieldValue('#cf-name'),
-        'Country / Region: ' + fieldValue('#cf-country'),
-        'Contact provided: ' + fieldValue('#cf-contact'),
-        'Requirements: ' + fieldValue('#cf-msg')
-      ].join('\n');
+        ...(modelCode ? ['Model: ' + modelCode] : []),
+        ...(qty ? ['Quantity: ' + qty] : [])
+      ].join('\\n');
       const waUrl = 'https://wa.me/8618203289278?text=' + encodeURIComponent(message);
       const status = $('#waHandoffStatus');
       const fallback = $('#waHandoffFallback');
@@ -3809,6 +3793,8 @@ function setupProductViewer(){
   const thumbs=$$('.pd-thumb');
   // 参数卡与型号表随当前图片型号同步，保证图片、角标、参数、表格四者一致
   function paintCode(code){
+    state.selectedModelCode=code;
+    state.selectedModelProductId=p.id;
     const hit=modelRows(p, code).map(rowCode);
     if(fModel)fModel.textContent=modelTitle(p, code);
     if(fBox)fBox.innerHTML=factsHTML(p, code, state.lang);
