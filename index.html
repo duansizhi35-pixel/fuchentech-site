@@ -2901,9 +2901,28 @@ const SCENE_I18N={
  es:{ext:'Exterior',living:'Sala de estar',bed:'Dormitorio',kitchen:'Cocina',bath:'Baño',terrace:'Terraza',interior:'Interior',detail:'Detalle',folded:'Plegado',packing:'Embalaje',stacking:'Apilado',setup:'Montaje',project:'Proyecto',plan:'Distribución',frame:'Estructura'},
  ar:{ext:'المظهر الخارجي',living:'غرفة المعيشة',bed:'غرفة النوم',kitchen:'المطبخ',bath:'الحمام',terrace:'الشرفة',interior:'التصميم الداخلي',detail:'التفاصيل',folded:'مطوي',packing:'التغليف',stacking:'مكدس',setup:'التركيب',project:'مشروع منفذ',plan:'مخطط التوزيع',frame:'الهيكل'}
 };
-function gMeta(pid,i){
- const a=(GALLERY_META[pid]||[])[i]||[];
- return {model:a[0]||'', scene:a[1]||'', render:a[2]==='r'};
+const GALLERY_ORDER_CACHE={};
+// 图库展示顺序：按型号自然升序分组，同型号内保持素材原始序号；物理文件名不重命名
+function galleryOrder(pid){
+ if(GALLERY_ORDER_CACHE[pid])return GALLERY_ORDER_CACHE[pid];
+ const meta=GALLERY_META[pid]||[];
+ GALLERY_ORDER_CACHE[pid]=meta.map((_,i)=>i).sort((i,j)=>{
+  const byModel=modelCodeCompare(meta[i][0],meta[j][0]);
+  return byModel||i-j;
+ });
+ return GALLERY_ORDER_CACHE[pid];
+}
+function gMeta(pid,i,opts){
+ let physical=i;
+ if(!opts||!opts.physical){
+  const order=galleryOrder(pid);
+  if(order.length){
+   const wrapped=((i%order.length)+order.length)%order.length;
+   physical=order[wrapped];
+  }
+ }
+ const a=(GALLERY_META[pid]||[])[physical]||[];
+ return {model:a[0]||'', scene:a[1]||'', render:a[2]==='r', physicalIndex:physical};
 }
 function modelCode(pid,i){ return gMeta(pid,i).model; }
 function isRender(pid,i){ return gMeta(pid,i).render; }
@@ -2918,10 +2937,10 @@ const WHATSAPP_DISPLAY='+86 182 0328 9278';
 function waLink(message){
   return 'https://wa.me/'+WHATSAPP_NUMBER+(message?('?text='+encodeURIComponent(message)):'');
 }
-function galleryPaths(pid){
- const n=GALLERY_COUNT[pid]||0, arr=[];
- for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg${ASSET_VER}`);
- return arr;
+function galleryPaths(pid,ordered=false){
+ const n=GALLERY_COUNT[pid]||0;
+ const seq=ordered?galleryOrder(pid):Array.from({length:n},(_,i)=>i);
+ return seq.map(physical=>`assets/gallery/${pid}-${physical+1}.jpg${ASSET_VER}`);
 }
 // 图库单图 alt：型号 + 产品 + 场景 + 类型，同页唯一且含产品关键词
 function galleryAlt(p, src, i, L){
@@ -2932,9 +2951,31 @@ function galleryAlt(p, src, i, L){
 // ==== 图片型号 ↔ 详情参数 精准对应 ====
 // 从型号表首列取出型号代码（如 'FCE-4074 (40ft)' -> 'FCE-4074'）
 function rowCode(r){ return String(r[0]||'').split(' ')[0]; }
+// 型号编码自然升序：数字按数值比较，字母按字母序比较（如 2028 排在 2037 前）
+function modelCodeCompare(a,b){
+ const ca=String(a||''), cb=String(b||'');
+ const ta=ca.match(/\d+|\D+/g)||[], tb=cb.match(/\d+|\D+/g)||[];
+ for(let i=0;i<Math.min(ta.length,tb.length);i++){
+  const x=ta[i], y=tb[i], xn=/^\d+$/.test(x), yn=/^\d+$/.test(y);
+  if(xn&&yn){
+   const nx=Number(x), ny=Number(y);
+   if(nx!==ny)return nx<ny?-1:1;
+   if(x!==y)return x.length<y.length?-1:(x.length>y.length?1:x.localeCompare(y));
+  }else if(xn!==yn){
+   return xn?-1:1;
+  }else{
+   const cmp=x.localeCompare(y,'en',{sensitivity:'base'});
+   if(cmp)return cmp;
+  }
+ }
+ return ta.length-tb.length||ca.localeCompare(cb);
+}
+function sortedModelRows(p){
+ return ((p&&p.mrows)||[]).slice().sort((r1,r2)=>modelCodeCompare(rowCode(r1),rowCode(r2)));
+}
 // 当前图型号在型号表中对应的行：先精确匹配，再按前缀（系列号如 FCA / FCS）
 function modelRows(p, code){
- const rows=p.mrows||[], c=String(code||'');
+ const rows=sortedModelRows(p), c=String(code||'');
  const hit=rows.filter(r=>rowCode(r)===c);
  if(hit.length) return hit;
  if(!c) return [];
@@ -2949,7 +2990,7 @@ function modelTitle(p, code){
 }
 function productModelOptions(p){
  const seen=new Set();
- return ((p&&p.mrows)||[]).map(r=>({code:rowCode(r),label:String(r[0]||rowCode(r))}))
+ return sortedModelRows(p).map(r=>({code:rowCode(r),label:String(r[0]||rowCode(r))}))
   .filter(m=>{
     if(!m.code||seen.has(m.code))return false;
     seen.add(m.code);
@@ -3265,7 +3306,7 @@ function renderProducts(){
       <div class="pbig-media">
         <img src="${p.img}${ASSET_VER}" alt="${p.alt[L]}" loading="${idx<2?'eager':'lazy'}" decoding="async">
         <span class="pbig-no">${String(idx+1).padStart(2,'0')} / ${total}</span>
-        <span class="pbig-model">${modelCode(p.id,0)}</span>
+        <span class="pbig-model">${gMeta(p.id,0,{physical:true}).model}</span>
         <span class="pbig-count">${paths.length} ${gu.count}</span>
         <span class="pbig-enter">${gu.view} →</span>
       </div>
@@ -3298,7 +3339,7 @@ function renderProductGallery(){
   const L=state.lang, gu=GALLERY_UI[L], pl=PLABEL[L], x=t(), u=ux();
   const p=PRODUCTS.find(z=>z.id===state.productId);
   if(!p){ state.view='products'; return renderProducts(); }
-  const paths=galleryPaths(p.id);
+  const paths=galleryPaths(p.id,true);
   const idx=productList().findIndex(z=>z.id===p.id);
   const nextP=productList()[(idx+1)%productList().length];
   const thumbs=paths.map((src,i)=>`<button class="pd-thumb${i===0?' active':''}" data-thumb="${i}"
@@ -3311,7 +3352,7 @@ function renderProductGallery(){
     `</div>`;
   const facts=factsHTML(p, modelCode(p.id,0), L);
   const head=p.mcols[L].map(c=>`<th><span>${c}</span></th>`).join('');
-  const rows=p.mrows.map(r=>`<tr data-code="${rowCode(r)}">`+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
+  const rows=sortedModelRows(p).map(r=>`<tr data-code="${rowCode(r)}">`+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
   const specCode0=modelCode(p.id,0);
   state.inquiry={pid:p.id,code:(state.inquiry&&state.inquiry.pid===p.id&&state.inquiry.code)?state.inquiry.code:specCode0};
   const specsL=detailSpecsHTML(p,state.inquiry.code,L);
@@ -3953,7 +3994,7 @@ function setupProductViewer(){
   const box=$('#lightbox');
   const p=PRODUCTS.find(z=>z.id===state.productId);
   if(!p)return;
-  const paths=galleryPaths(p.id), total=paths.length;
+  const paths=galleryPaths(p.id,true), total=paths.length;
   if(!total)return;
   let cur=0;
   const mainImg=$('#pdMainImg'), mdl=$('#pdModel'), cnt=$('#pdCount');
