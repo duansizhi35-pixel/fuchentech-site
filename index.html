@@ -595,6 +595,9 @@ footer ul li a:hover{color:var(--orange)}
 .tablewrap{overflow-x:auto;border-radius:var(--r-sm);margin:14px 0 22px}
 .tablewrap tbody tr.hl{background:#fff5ee;box-shadow:inset 3px 0 0 var(--orange)}
 .tablewrap tbody tr.hl td{color:var(--navy);font-weight:800}
+.tablewrap tbody tr[data-code]{cursor:pointer;transition:background .15s ease}
+.tablewrap tbody tr[data-code]:not(.hl):hover{background:#f4f7ff;box-shadow:inset 3px 0 0 #b9c8f2}
+.pd-pick-hint{color:var(--orange);font-weight:700}
 .tablewrap table{min-width:520px;margin:0}
 @media (max-width:1080px){.qgrid{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.testgrid{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}}
@@ -2616,30 +2619,30 @@ const GALLERY_UI={
  en:{back:'Back to Products',kicker:'Product Gallery',title:'Photo Gallery',
    count:'photos',inquiry:'Get a Quote',close:'Close',prev:'Previous',next:'Next',render:'3D Render',photo:'real photo',
    view:'View details',detail:'Product details',specs:'Technical specification',models:'Model & size options',
-   zoom:'Click to enlarge',summary:'Key parameters',gallery:'Gallery',allModels:'Full model range',next2:'Next product'},
+   zoom:'Click to enlarge',summary:'Key parameters',gallery:'Gallery',allModels:'Full model range',pick:'Click a model row to switch photos & specs',next2:'Next product'},
  zh:{back:'返回产品中心',kicker:'产品图库',title:'图片图库',
    count:'张图片',inquiry:'获取报价',close:'关闭',prev:'上一张',next:'下一张',render:'效果图',photo:'实拍',
    view:'查看详情',detail:'产品详情',specs:'技术规格',models:'型号与尺寸',
-   zoom:'点击查看清晰大图',summary:'关键参数',gallery:'产品图集',allModels:'完整型号系列',next2:'下一个产品'},
+   zoom:'点击查看清晰大图',summary:'关键参数',gallery:'产品图集',allModels:'完整型号系列',pick:'点击型号行，大图与参数同步切换',next2:'下一个产品'},
  fr:{back:'Retour aux produits',kicker:'Galerie produits',title:'Galerie de photos',
    count:'photos',inquiry:'Demander un devis',close:'Fermer',prev:'Précédent',next:'Suivant',render:'Rendu 3D',photo:'photo réelle',
    view:'Voir le détail',detail:'Fiche produit',specs:'Spécifications techniques',models:'Modèles et dimensions',
-   zoom:'Cliquer pour agrandir',summary:'Paramètres clés',gallery:'Galerie produit',allModels:'Gamme complète',next2:'Produit suivant'},
+   zoom:'Cliquer pour agrandir',summary:'Paramètres clés',gallery:'Galerie produit',allModels:'Gamme complète',pick:'Cliquez sur un modèle pour changer de photo et de specs',next2:'Produit suivant'},
  es:{back:'Volver a productos',kicker:'Galería de productos',title:'Galería de fotos',
    count:'fotos',inquiry:'Solicitar cotización',close:'Cerrar',prev:'Anterior',next:'Siguiente',render:'Render 3D',photo:'foto real',
    view:'Ver detalles',detail:'Ficha de producto',specs:'Especificaciones técnicas',models:'Modelos y medidas',
-   zoom:'Clic para ampliar',summary:'Parámetros clave',gallery:'Galería',allModels:'Gama completa',next2:'Producto siguiente'},
+   zoom:'Clic para ampliar',summary:'Parámetros clave',gallery:'Galería',allModels:'Gama completa',pick:'Haz clic en un modelo para cambiar foto y especificaciones',next2:'Producto siguiente'},
  ar:{back:'العودة إلى المنتجات',kicker:'معرض المنتجات',title:'معرض الصور',
    count:'صور',inquiry:'احصل على عرض سعر',close:'إغلاق',prev:'السابق',next:'التالي',render:'تصميم',photo:'صورة حقيقية',
    view:'عرض التفاصيل',detail:'تفاصيل المنتج',specs:'المواصفات الفنية',models:'الطرازات والمقاسات',
-   zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',next2:'المنتج التالي'}
+   zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',pick:'انقر على صف الطراز لتبديل الصورة والمواصفات',next2:'المنتج التالي'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
-const GALLERY_COUNT={expandable:30,applecabin:13,folding:10,flatpack:18,detachable:8,khouse:7,accessories:4,capsule:8};
+const GALLERY_COUNT={expandable:33,applecabin:13,folding:10,flatpack:18,detachable:8,khouse:7,accessories:4,capsule:8};
 // 每张图对应的真实型号与场景：['型号','场景','r'=效果图]；顺序与文件序号一一对应
 const GALLERY_META={
  expandable:[
-  ['FCE-2037','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],['FCE-1018','ext'],['FCE-1018','ext','r'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],['FCE-2028','packing'],['FCE-3056','ext'],['FCE-4056','ext'],['FCE-4056','ext']],
+  ['FCE-2037','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],['FCE-1018','ext'],['FCE-1018','ext','r'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],['FCE-2028','packing'],['FCE-3056','ext'],['FCE-3056','ext'],['FCE-3056','kitchen'],['FCE-3056','interior'],['FCE-4056','ext'],['FCE-4056','ext']],
  applecabin:[
   ['FCA','ext','r'],['FCA','ext'],['FCA','ext'],['FCA','ext'],['FCA','bed'],['FCA','living'],['FCA','bath'],['FCA','bath'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','living','r']],
  folding:[
@@ -2674,7 +2677,7 @@ function sceneLabel(pid,i,L){
  return (SCENE_I18N[L]||{})[k]||(SCENE_I18N.en[k]||k);
 }
 // 静态资源版本号：图片内容更新后改此值，避免浏览器沿用旧缓存
-const ASSET_VER='?v=261229a';
+const ASSET_VER='?v=270101a';
 function galleryPaths(pid){
  const n=GALLERY_COUNT[pid]||0, arr=[];
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg${ASSET_VER}`);
@@ -2954,13 +2957,6 @@ function renderProductGallery(){
   const rows=p.mrows.map(r=>`<tr data-code="${rowCode(r)}">`+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
   const specsL=p.specs.map(s=>`<tr><td class="spec"><span>${s.l[L]}</span></td><td><span>${s.v[L]}</span></td></tr>`).join('');
   const tags=p.tags[L].map(tg=>`<span class="tag">${tg}</span>`).join('');
-  const items=paths.map((src,i)=>`
-    <figure class="gitem" data-gindex="${i}">
-      <img src="${src}" alt="${galleryAlt(p,src,i,L)}" loading="lazy" decoding="async">
-      <span class="gmodel">${modelCode(p.id,i)}</span>
-      <span class="gtag${isRender(p.id,i)?'':' scene'}">${isRender(p.id,i)?gu.render:sceneLabel(p.id,i,L)}</span>
-      <span class="gzoom"><span>⤢ ${gu.zoom}</span></span>
-    </figure>`).join('');
   return `<section class="sec" style="padding-top:30px"><div class="wrap">
     <div class="gtop">
       <button class="gback" data-nav="products"><span>← ${gu.back}</span></button>
@@ -2974,7 +2970,7 @@ function renderProductGallery(){
       <div class="pd-media">
         <div class="pd-main" id="pdMain" role="button" tabindex="0" aria-label="${gu.zoom}">
           <img id="pdMainImg" src="${paths[0]}" alt="${galleryAlt(p,paths[0],0,L)}">
-          <span class="pd-model" id="pdModel">${modelCode(p.id,0)} · ${sceneLabel(p.id,0,L)}</span>
+          <span class="pd-model" id="pdModel">${sceneLabel(p.id,0,L)}</span>
           <span class="pd-count" id="pdCount">1 / ${paths.length}</span>
           <span class="pd-hint">⤢ ${gu.zoom}</span>
           <button class="pd-arrow pd-prev" data-pd="prev" aria-label="${gu.prev}">‹</button>
@@ -2996,7 +2992,7 @@ function renderProductGallery(){
       </div>
     </div>
     <div class="pd-sec">
-      <div class="pd-sec-head"><h3>${pl.models}</h3><span>${gu.allModels}</span></div>
+      <div class="pd-sec-head"><h3>${pl.models}</h3><span class="pd-pick-hint">${gu.pick}</span></div>
       <div class="tablewrap"><table id="pdTable"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     </div>
     <div class="pd-sec">
@@ -3007,10 +3003,6 @@ function renderProductGallery(){
       <div class="pd-sec-head"><h3>${pl.apps}</h3></div>
       <p style="color:var(--mut);max-width:900px">${p.apps[L]}</p>
       <div style="margin-top:14px">${tags}</div>
-    </div>
-    <div class="pd-sec">
-      <div class="pd-sec-head"><h3>${gu.gallery}</h3><span>${paths.length} ${gu.count}</span></div>
-      <div class="ggrid">${items}</div>
     </div>
     <div class="gcta">
       <div><h3>${p.name[L]}</h3><p>${p.apps[L]}</p></div>
@@ -3395,7 +3387,7 @@ function setupProductViewer(){
   function paintMain(i){
     cur=(i+total)%total;
     if(mainImg){mainImg.src=paths[cur];mainImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
-    if(mdl)mdl.textContent=`${modelCode(p.id,cur)} · ${sceneLabel(p.id,cur,state.lang)}`;
+    if(mdl)mdl.textContent=sceneLabel(p.id,cur,state.lang);
     if(cnt)cnt.textContent=(cur+1)+' / '+total;
     thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
     paintFacts(cur);
@@ -3403,20 +3395,47 @@ function setupProductViewer(){
   function showLb(i){
     cur=(i+total)%total;
     if(lbImg){lbImg.src=paths[cur];lbImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
-    if(lbModel)lbModel.textContent=`${modelCode(p.id,cur)} · ${sceneLabel(p.id,cur,state.lang)}`;
+    if(lbModel)lbModel.textContent=sceneLabel(p.id,cur,state.lang);
     if(lbCnt)lbCnt.textContent=(cur+1)+' / '+total;
     paintMain(cur);
   }
   function openLb(i){showLb(i);box.classList.add('open');document.body.style.overflow='hidden';}
   function closeLb(){box.classList.remove('open');document.body.style.overflow='';}
   thumbs.forEach(b=>b.addEventListener('click',()=>paintMain(+b.dataset.thumb)));
+  // 点击型号表行：主图跳到该型号第一张图，参数卡与高亮由 paintMain→paintFacts 同步
+  if(pTable){
+    function firstIndexForCode(code){
+      for(let i=0;i<total;i++){
+        const mc=modelCode(p.id,i);
+        if(mc===code)return i;
+        if(modelRows(p,mc).map(rowCode).indexOf(code)>-1)return i;
+      }
+      return -1;
+    }
+    pTable.querySelectorAll('tbody tr[data-code]').forEach(tr=>{
+      tr.setAttribute('tabindex','0');
+      function jump(){
+        const i=firstIndexForCode(tr.dataset.code);
+        if(i>-1){
+          paintMain(i);
+          const media=$('.pd-media');
+          if(media)media.scrollIntoView({behavior:'smooth',block:'center'});
+        }else if(fModel&&fBox){
+          fModel.textContent=modelTitle(p,tr.dataset.code);
+          fBox.innerHTML=factsHTML(p,tr.dataset.code,state.lang);
+          $$('#pdTable tbody tr').forEach(r=>r.classList.toggle('hl',r===tr));
+        }
+      }
+      tr.addEventListener('click',jump);
+      tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump();}});
+    });
+  }
   $$('[data-pd]').forEach(b=>b.addEventListener('click',e=>{
     e.stopPropagation();paintMain(cur+(b.dataset.pd==='next'?1:-1));
   }));
   const mainBox=$('#pdMain');
   if(mainBox)mainBox.addEventListener('click',()=>openLb(cur));
   if(mainBox)mainBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(cur);}});
-  $$('.gitem').forEach((it,i)=>it.addEventListener('click',()=>openLb(i)));
   box.querySelector('[data-lb="close"]').addEventListener('click',closeLb);
   box.querySelector('[data-lb="prev"]').addEventListener('click',(e)=>{e.stopPropagation();showLb(cur-1);});
   box.querySelector('[data-lb="next"]').addEventListener('click',(e)=>{e.stopPropagation();showLb(cur+1);});
