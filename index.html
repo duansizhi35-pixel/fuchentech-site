@@ -2638,25 +2638,25 @@ const GALLERY_UI={
    zoom:'انقر للتكبير',summary:'المعايير الأساسية',gallery:'معرض الصور',allModels:'كامل مجموعة الطرازات',pick:'انقر على صف الطراز لتبديل الصورة والمواصفات',next2:'المنتج التالي'}
 };
 // 产品 id -> 图库图片数量（文件位于 assets/gallery/{id}-{n}.jpg）
-const GALLERY_COUNT={expandable:33,applecabin:13,folding:10,flatpack:18,detachable:8,khouse:7,accessories:4,capsule:8};
+const GALLERY_COUNT={expandable:32,applecabin:12,folding:9,flatpack:17,detachable:7,khouse:6,accessories:3,capsule:7};
 // 每张图对应的真实型号与场景：['型号','场景','r'=效果图]；顺序与文件序号一一对应
 const GALLERY_META={
  expandable:[
-  ['FCE-2037','ext'],['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],['FCE-1018','ext'],['FCE-1018','ext','r'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],['FCE-2028','packing'],['FCE-3056','ext'],['FCE-3056','ext'],['FCE-3056','kitchen'],['FCE-3056','interior'],['FCE-4056','ext'],['FCE-4056','ext']],
+  ['FCE-4074','ext'],['FCE-4074','ext'],['FCE-4074','detail'],['FCE-4074','plan','r'],['FCE-1018','ext'],['FCE-1018','ext','r'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','ext'],['FCE-2037','living'],['FCE-2037','living'],['FCE-2037','kitchen'],['FCE-2037','bed'],['FCE-2037','bed'],['FCE-2037','bath'],['FCE-2037','terrace'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','interior','r'],['FCE-2037','plan','r'],['FCE-2037','plan','r'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','ext'],['FCE-2028','folded'],['FCE-2028','packing'],['FCE-3056','ext'],['FCE-3056','ext'],['FCE-3056','kitchen'],['FCE-3056','interior'],['FCE-4056','ext'],['FCE-4056','ext']],
  applecabin:[
-  ['FCA','ext','r'],['FCA','ext'],['FCA','ext'],['FCA','ext'],['FCA','bed'],['FCA','living'],['FCA','bath'],['FCA','bath'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','living','r']],
+  ['FCA','ext'],['FCA','ext'],['FCA','ext'],['FCA','bed'],['FCA','living'],['FCA','bath'],['FCA','bath'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','ext','r'],['FCA','living','r']],
  folding:[
-  ['FCF-X20','ext'],['FCF-X20','setup'],['FCF-X20','stacking'],['FCF-X20','packing'],['FCF-X20','project'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','stacking'],['FCF-Z20','packing']],
+  ['FCF-X20','setup'],['FCF-X20','stacking'],['FCF-X20','packing'],['FCF-X20','project'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','setup'],['FCF-Z20','stacking'],['FCF-Z20','packing']],
  flatpack:[
-  ['FCB-STACK','project'],['FCB-STACK','project'],['FCB-STACK','project'],['FCB-STACK','project'],['FCB-STACK','project'],['FCB-30','ext'],['FCB-30','ext'],['FCB-30','ext'],['FCB-GLASS','project'],['FCB-GLASS','project','r'],['FCB-DORM','project'],['FCB-DORM','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-KIT','interior'],['FCB-DECK','detail'],['FCB-DECK','detail']],
+  ['FCB-STACK','project'],['FCB-STACK','project'],['FCB-STACK','project'],['FCB-STACK','project'],['FCB-30','ext'],['FCB-30','ext'],['FCB-30','ext'],['FCB-GLASS','project'],['FCB-GLASS','project','r'],['FCB-DORM','project'],['FCB-DORM','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-SAN','interior'],['FCB-KIT','interior'],['FCB-DECK','detail'],['FCB-DECK','detail']],
  detachable:[
-  ['FCD-30','ext'],['FCD-30','ext'],['FCD-30','frame'],['FCD-30','frame'],['FCD-GLASS','ext'],['FCD-GLASS','ext'],['FCD-STACK','project'],['FCD-STACK','project']],
+  ['FCD-30','ext'],['FCD-30','frame'],['FCD-30','frame'],['FCD-GLASS','ext'],['FCD-GLASS','ext'],['FCD-STACK','project'],['FCD-STACK','project']],
  khouse:[
-  ['FCK-2P','project'],['FCK-2P','project'],['FCK-1P','project'],['FCK-1P','ext','r'],['FCK-3P','project'],['FCK-W','interior'],['FCK-DORM','interior']],
+  ['FCK-2P','project'],['FCK-1P','project'],['FCK-1P','ext','r'],['FCK-3P','project'],['FCK-W','interior'],['FCK-DORM','interior']],
  accessories:[
-  ['FCAC-WC','ext'],['FCAC-WC','ext'],['FCAC-BED','interior'],['FCAC-BED','interior']],
+  ['FCAC-WC','ext'],['FCAC-BED','interior'],['FCAC-BED','interior']],
  capsule:[
-  ['FCS','ext','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','terrace','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','interior','r'],['FCS','interior','r']],
+  ['FCS','ext','r'],['FCS','ext','r'],['FCS','terrace','r'],['FCS','ext','r'],['FCS','ext','r'],['FCS','interior','r'],['FCS','interior','r']],
 };
 // 场景词（外观 / 室内各空间 / 物流状态 / 图纸），用于图库角标与 alt
 const SCENE_I18N={
@@ -2677,7 +2677,7 @@ function sceneLabel(pid,i,L){
  return (SCENE_I18N[L]||{})[k]||(SCENE_I18N.en[k]||k);
 }
 // 静态资源版本号：图片内容更新后改此值，避免浏览器沿用旧缓存
-const ASSET_VER='?v=270101a';
+const ASSET_VER='?v=270101b';
 function galleryPaths(pid){
  const n=GALLERY_COUNT[pid]||0, arr=[];
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg${ASSET_VER}`);
@@ -2742,6 +2742,83 @@ function factsHTML(p, code, L){
   else if(hit.length>1) v=rangeVal(hit.map(r=>r[i+1]||'—'));
   return `<div><span class="k">${c}</span><span class="v">${v}</span></div>`;
  }).join('');
+}
+
+// ==== 详细规格按型号严格对应 ====
+// 双翼数据来源：各尺目录《*双翼技术参数.xlsx》与《双翼拓展箱型号系列.xlsx》
+const EXP_DETAIL={
+ 'FCE-1018':{ext:'2950×6300×2480',inn:'2690×6140×2240',fold:'2950×2200×2480',area:'≈18.5 ㎡',bed:'1–2',bath:'1',wt:'≈1,800 kg',win:4,led:4,s5:6,sw:4,ac:1,rcd:1,beam:'std',hq40:'4'},
+ 'FCE-2037':{ext:'5900×6300×2480',inn:'5640×6060×2240',fold:'5900×2200×2480',area:'≈37 ㎡',bed:'1–4',bath:'1',wt:'≈3,000 kg',win:6,led:6,s5:6,sw:4,ac:1,rcd:1,beam:'std',hq40:'2'},
+ 'FCE-2028':{ext:'5900×4800×2480',inn:'5640×4640×2240',fold:'5900×700×2480',area:'≈28 ㎡',bed:'1–2',bath:'0',wt:'≈2,000 kg',win:4,led:2,combo:3,sw:1,ac:1,rcd:1,beam:'std'},
+ 'FCE-3056':{ext:'9000×6300×2480',inn:'8700×6060×2200',fold:'9000×2200×2480',area:'≈56 ㎡',bed:'1–4',bath:'1',wt:'≈4,500 kg',win:6,led:6,ceil:2,s5:6,sw:4,ac:1,rcd:1,beam:'heavy'},
+ 'FCE-4074':{ext:'11800×6300×2480',inn:'11540×6060×2200',fold:'11800×2200×2480',area:'≈74 ㎡',bed:'1–6',bath:'1–2',wt:'≈6,000 kg',win:8,led:9,s5:8,sw:5,ac:1,rcd:1,beam:'heavy'},
+ 'FCE-4056':{ext:'11800×4700×2480',inn:'11540×4640×2250',fold:'11800×700×2480',area:'≈56 ㎡',bed:'1–6',bath:'0',wt:'≈4,000 kg',win:8,led:6,s5:6,sw:4,ac:1,rcd:1,beam:'std'}
+};
+const EXP_SPEC_UI={
+ zh:{ext:'展开外尺寸 长×宽×高 (mm)',inn:'展开内尺寸 长×宽×高 (mm)',fold:'运输折叠尺寸 长×宽×高 (mm)',area:'展开占地面积',bed:'卧室',bath:'卫生间',wt:'总质量',win:'窗户（塑钢推拉）',door:'入户防盗门',elec:'电气配置',beam:'主框架型材（Q235B）',load:'40HQ 装箱量',none:'无',
+  f_led:'LED灯 {n} 个',f_ceil:'吸顶灯 {n} 个',f_s5:'五孔插座 {n} 个',f_combo:'五孔带开关插座 {n} 个',f_sw:'单开开关 {n} 个',f_ac:'空调插座 {n} 个',f_rcd:'20A 漏电保护器 {n} 个',
+  beamStd:'镀锌钢框架；中顶底大梁 80×100×2.5 mm（局部 80×140×3.0 mm），中立柱 150×210×2.0 mm',
+  beamHeavy:'镀锌钢框架；中顶底大梁 80×140×3.0 mm，中立柱 150×210×3.0 mm',loadUnit:'{n} 套 / 40HQ'},
+ en:{ext:'Expanded external L×W×H (mm)',inn:'Expanded internal L×W×H (mm)',fold:'Folded shipping L×W×H (mm)',area:'Expanded floor area',bed:'Bedrooms',bath:'Bathrooms',wt:'Total weight',win:'Windows (UPVC sliding)',door:'Entry security door',elec:'Electrical fit-out',beam:'Main frame sections (Q235B)',load:'Loading per 40HQ',none:'None',
+  f_led:'{n} LED lights',f_ceil:'{n} ceiling lights',f_s5:'{n} 5-hole sockets',f_combo:'{n} socket-switch combos',f_sw:'{n} wall switches',f_ac:'{n} AC socket',f_rcd:'{n} 20A RCD',
+  beamStd:'Galvanized steel frame; main floor/roof beams 80×100×2.5 mm (partly 80×140×3.0 mm), corner columns 150×210×2.0 mm',
+  beamHeavy:'Galvanized steel frame; main floor/roof beams 80×140×3.0 mm, corner columns 150×210×3.0 mm',loadUnit:'{n} units / 40HQ'},
+ fr:{ext:'Dimensions extérieures déployées L×l×H (mm)',inn:'Dimensions intérieures L×l×H (mm)',fold:'Dimensions pliées de transport L×l×H (mm)',area:'Surface déployée',bed:'Chambres',bath:'Salles de bain',wt:'Poids total',win:'Fenêtres (coulissantes PVC)',door:"Porte d'entrée de sécurité",elec:'Équipement électrique',beam:'Sections de l’ossature (Q235B)',load:'Chargement par 40HQ',none:'Aucune',
+  f_led:'{n} spots LED',f_ceil:'{n} plafonniers',f_s5:'{n} prises 5 trous',f_combo:'{n} combinés prise-interrupteur',f_sw:'{n} interrupteurs',f_ac:'{n} prise climatisation',f_rcd:'{n} disjoncteurs diff. 20 A',
+  beamStd:'Ossature acier galvanisé ; poutres 80×100×2,5 mm (partiellement 80×140×3,0 mm), poteaux 150×210×2,0 mm',
+  beamHeavy:'Ossature acier galvanisé ; poutres 80×140×3,0 mm, poteaux 150×210×3,0 mm',loadUnit:'{n} unités / 40HQ'},
+ es:{ext:'Dimensiones exteriores desplegadas L×A×Al (mm)',inn:'Dimensiones interiores L×A×Al (mm)',fold:'Dimensiones plegadas de transporte L×A×Al (mm)',area:'Superficie desplegada',bed:'Dormitorios',bath:'Baños',wt:'Peso total',win:'Ventanas (correderas UPVC)',door:'Puerta de seguridad de acceso',elec:'Equipamiento eléctrico',beam:'Secciones de la estructura (Q235B)',load:'Carga por 40HQ',none:'Ninguno',
+  f_led:'{n} luces LED',f_ceil:'{n} luces de techo',f_s5:'{n} tomas de 5 orificios',f_combo:'{n} combinaciones toma-interruptor',f_sw:'{n} interruptores',f_ac:'{n} toma de aire acondicionado',f_rcd:'{n} disyuntores diferenciales 20 A',
+  beamStd:'Estructura de acero galvanizado; vigas 80×100×2,5 mm (parcialmente 80×140×3,0 mm), columnas 150×210×2,0 mm',
+  beamHeavy:'Estructura de acero galvanizado; vigas 80×140×3,0 mm, columnas 150×210×3,0 mm',loadUnit:'{n} unidades / 40HQ'},
+ ar:{ext:'الأبعاد الخارجية بعد الفرد ط×ع×ار (مم)',inn:'الأبعاد الداخلية ط×ع×ار (مم)',fold:'أبعاد النقل بعد الطي ط×ع×ار (مم)',area:'المساحة بعد الفرد',bed:'غرف النوم',bath:'دورات المياه',wt:'الوزن الإجمالي',win:'النوافذ (منزلقة UPVC)',door:'باب الدخول الأمني',elec:'التجهيزات الكهربائية',beam:'مقاطع الهيكل الرئيسي (Q235B)',load:'التحميل لكل 40HQ',none:'لا يوجد',
+  f_led:'{n} مصابيح LED',f_ceil:'{n} مصابيح سقفية',f_s5:'{n} مقابس خماسية',f_combo:'{n} وحدات مقبس-مفتاح',f_sw:'{n} مفاتيح أحادية',f_ac:'{n} مقبس مكيف',f_rcd:'{n} قاطع تسرب 20A',
+  beamStd:'هيكل فولاذ مجلفن؛ عوارض 80×100×2.5 مم (وجزئياً 80×140×3.0 مم)، أعمدة 150×210×2.0 مم',
+  beamHeavy:'هيكل فولاذ مجلفن؛ عوارض 80×140×3.0 مم، أعمدة 150×210×3.0 مم',loadUnit:'{n} وحدات / 40HQ'}
+};
+function expFmt(tpl,n){return String(tpl).replace('{n}',n);}
+function expDetailRows(d,L){
+ const U=EXP_SPEC_UI[L]||EXP_SPEC_UI.en;
+ const sep={zh:'；',en:'; ',fr:' ; ',es:'; ',ar:'، '}[L]||'; ';
+ const elec=['220V/50Hz',expFmt(U.f_led,d.led)];
+ if(d.ceil)elec.push(expFmt(U.f_ceil,d.ceil));
+ if(d.s5)elec.push(expFmt(U.f_s5,d.s5));
+ if(d.combo)elec.push(expFmt(U.f_combo,d.combo));
+ elec.push(expFmt(U.f_sw,d.sw),expFmt(U.f_ac,d.ac),expFmt(U.f_rcd,d.rcd));
+ const rows=[
+  [U.ext,d.ext],[U.inn,d.inn],[U.fold,d.fold],[U.area,d.area],
+  [U.bed,d.bed],[U.bath,d.bath==='0'?U.none:d.bath],[U.wt,d.wt],
+  [U.win,`${d.win} × 920×920 mm`],[U.door,'1 × 970×1970 mm'],
+  [U.elec,elec.join(sep)],[U.beam,d.beam==='heavy'?U.beamHeavy:U.beamStd]
+ ];
+ if(d.hq40)rows.push([U.load,expFmt(U.loadUnit,d.hq40)]);
+ return rows;
+}
+// 非双翼品类：把当前选中型号行的各列作为型号参数；系列图（如 FCA/FCS）按区间聚合
+function mrowSpecRows(p,hit,L){
+ const cols=p.mcols[L]||[];
+ if(!hit.length)return [];
+ return cols.slice(1).map((c,i)=>{
+  const v=hit.length===1?(hit[0][i+1]||'—'):rangeVal(hit.map(r=>r[i+1]||'—'));
+  return [c,v];
+ });
+}
+// 详细规格 = 型号专属行 + 通用配置行；双翼的装箱/安装混合行按型号数据替代，避免 10/20 尺数据错配到 30/40 尺
+function detailSpecsHTML(p,code,L){
+ const hit=modelRows(p,code);
+ let rows=[];
+ if(p.id==='expandable'){
+  const exact=EXP_DETAIL[code]||(hit.length===1?EXP_DETAIL[rowCode(hit[0])]:null);
+  if(exact)rows=expDetailRows(exact,L);
+  else rows=mrowSpecRows(p,hit,L);
+ }else{
+  rows=mrowSpecRows(p,hit,L);
+ }
+ (p.specs||[]).forEach(s=>{
+  if(p.id==='expandable'&&s.l&&s.l.zh==='安装 / 装箱')return;
+  rows.push([s.l[L]||s.l.en, s.v[L]||s.v.en]);
+ });
+ return rows.map(([k,v])=>`<tr><td class="spec"><span>${k}</span></td><td><span>${v}</span></td></tr>`).join('');
 }
 
 const TRUST={
@@ -2955,7 +3032,8 @@ function renderProductGallery(){
   const facts=factsHTML(p, modelCode(p.id,0), L);
   const head=p.mcols[L].map(c=>`<th><span>${c}</span></th>`).join('');
   const rows=p.mrows.map(r=>`<tr data-code="${rowCode(r)}">`+r.map(c=>`<td><span>${c}</span></td>`).join('')+'</tr>').join('');
-  const specsL=p.specs.map(s=>`<tr><td class="spec"><span>${s.l[L]}</span></td><td><span>${s.v[L]}</span></td></tr>`).join('');
+  const specCode0=modelCode(p.id,0);
+  const specsL=detailSpecsHTML(p,specCode0,L);
   const tags=p.tags[L].map(tg=>`<span class="tag">${tg}</span>`).join('');
   return `<section class="sec" style="padding-top:30px"><div class="wrap">
     <div class="gtop">
@@ -2996,8 +3074,8 @@ function renderProductGallery(){
       <div class="tablewrap"><table id="pdTable"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     </div>
     <div class="pd-sec">
-      <div class="pd-sec-head"><h3>${pl.spec}</h3><span>${gu.specs}</span></div>
-      <div class="tablewrap"><table><tbody>${specsL}</tbody></table></div>
+      <div class="pd-sec-head"><h3>${pl.spec}</h3><span class="pd-pick-hint" id="pdSpecModel">${modelTitle(p,specCode0)}</span></div>
+      <div class="tablewrap"><table><tbody id="pdSpecBody">${specsL}</tbody></table></div>
     </div>
     <div class="pd-sec">
       <div class="pd-sec-head"><h3>${pl.apps}</h3></div>
@@ -3375,22 +3453,26 @@ function setupProductViewer(){
   let cur=0;
   const mainImg=$('#pdMainImg'), mdl=$('#pdModel'), cnt=$('#pdCount');
   const fModel=$('#pdFModel'), fBox=$('#pdFacts'), pTable=$('#pdTable');
+  const specBody=$('#pdSpecBody'), specModel=$('#pdSpecModel');
   const lbImg=$('#lbImg'), lbCnt=$('#lbCount'), lbModel=$('#lbModel');
   const thumbs=$$('.pd-thumb');
   // 参数卡与型号表随当前图片型号同步，保证图片、角标、参数、表格四者一致
-  function paintFacts(i){
-    const code=modelCode(p.id,i), hit=modelRows(p, code).map(rowCode);
+  function paintCode(code){
+    const hit=modelRows(p, code).map(rowCode);
     if(fModel)fModel.textContent=modelTitle(p, code);
     if(fBox)fBox.innerHTML=factsHTML(p, code, state.lang);
+    if(specBody)specBody.innerHTML=detailSpecsHTML(p, code, state.lang);
+    if(specModel)specModel.textContent=modelTitle(p, code);
     if(pTable)$$('#pdTable tbody tr').forEach(tr=>tr.classList.toggle('hl', hit.indexOf(tr.dataset.code)>-1));
   }
-  function paintMain(i){
+  function paintFacts(i,forceCode){ paintCode(forceCode||modelCode(p.id,i)); }
+  function paintMain(i,forceCode){
     cur=(i+total)%total;
     if(mainImg){mainImg.src=paths[cur];mainImg.alt=galleryAlt(p,paths[cur],cur,state.lang);}
     if(mdl)mdl.textContent=sceneLabel(p.id,cur,state.lang);
     if(cnt)cnt.textContent=(cur+1)+' / '+total;
     thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
-    paintFacts(cur);
+    paintFacts(cur,forceCode);
   }
   function showLb(i){
     cur=(i+total)%total;
@@ -3417,13 +3499,11 @@ function setupProductViewer(){
       function jump(){
         const i=firstIndexForCode(tr.dataset.code);
         if(i>-1){
-          paintMain(i);
+          paintMain(i,tr.dataset.code);
           const media=$('.pd-media');
           if(media)media.scrollIntoView({behavior:'smooth',block:'center'});
-        }else if(fModel&&fBox){
-          fModel.textContent=modelTitle(p,tr.dataset.code);
-          fBox.innerHTML=factsHTML(p,tr.dataset.code,state.lang);
-          $$('#pdTable tbody tr').forEach(r=>r.classList.toggle('hl',r===tr));
+        }else{
+          paintCode(tr.dataset.code);
         }
       }
       tr.addEventListener('click',jump);
