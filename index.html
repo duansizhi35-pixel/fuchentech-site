@@ -2677,7 +2677,7 @@ function sceneLabel(pid,i,L){
  return (SCENE_I18N[L]||{})[k]||(SCENE_I18N.en[k]||k);
 }
 // 静态资源版本号：图片内容更新后改此值，避免浏览器沿用旧缓存
-const ASSET_VER='?v=270101b';
+const ASSET_VER='?v=270101c';
 function galleryPaths(pid){
  const n=GALLERY_COUNT[pid]||0, arr=[];
  for(let i=1;i<=n;i++)arr.push(`assets/gallery/${pid}-${i}.jpg${ASSET_VER}`);
@@ -2755,23 +2755,23 @@ const EXP_DETAIL={
  'FCE-4056':{ext:'11800×4700×2480',inn:'11540×4640×2250',fold:'11800×700×2480',area:'≈56 ㎡',bed:'1–6',bath:'0',wt:'≈4,000 kg',win:8,led:6,s5:6,sw:4,ac:1,rcd:1,beam:'std'}
 };
 const EXP_SPEC_UI={
- zh:{ext:'展开外尺寸 长×宽×高 (mm)',inn:'展开内尺寸 长×宽×高 (mm)',fold:'运输折叠尺寸 长×宽×高 (mm)',area:'展开占地面积',bed:'卧室',bath:'卫生间',wt:'总质量',win:'窗户（塑钢推拉）',door:'入户防盗门',elec:'电气配置',beam:'主框架型材（Q235B）',load:'40HQ 装箱量',none:'无',
+ zh:{ext:'展开外尺寸 长×宽×高 (mm)',inn:'展开内尺寸 长×宽×高 (mm)',fold:'运输折叠尺寸 长×宽×高 (mm)',area:'展开占地面积',bed:'卧室',bath:'卫生间',wt:'总质量',win:'窗户（塑钢推拉）',door:'入户防盗门',elec:'电气配置',beam:'主框架型材（Q235B）',load:'40HQ 装箱量',none:'无',volt:'标准 220V/50Hz；110V 出口电压可选',wiring:'含配电箱与厂内预布线',installLabel:'现场安装',installVal:'4–6 名工人，约 1 天完成',
   f_led:'LED灯 {n} 个',f_ceil:'吸顶灯 {n} 个',f_s5:'五孔插座 {n} 个',f_combo:'五孔带开关插座 {n} 个',f_sw:'单开开关 {n} 个',f_ac:'空调插座 {n} 个',f_rcd:'20A 漏电保护器 {n} 个',
   beamStd:'镀锌钢框架；中顶底大梁 80×100×2.5 mm（局部 80×140×3.0 mm），中立柱 150×210×2.0 mm',
   beamHeavy:'镀锌钢框架；中顶底大梁 80×140×3.0 mm，中立柱 150×210×3.0 mm',loadUnit:'{n} 套 / 40HQ'},
- en:{ext:'Expanded external L×W×H (mm)',inn:'Expanded internal L×W×H (mm)',fold:'Folded shipping L×W×H (mm)',area:'Expanded floor area',bed:'Bedrooms',bath:'Bathrooms',wt:'Total weight',win:'Windows (UPVC sliding)',door:'Entry security door',elec:'Electrical fit-out',beam:'Main frame sections (Q235B)',load:'Loading per 40HQ',none:'None',
+ en:{ext:'Expanded external L×W×H (mm)',inn:'Expanded internal L×W×H (mm)',fold:'Folded shipping L×W×H (mm)',area:'Expanded floor area',bed:'Bedrooms',bath:'Bathrooms',wt:'Total weight',win:'Windows (UPVC sliding)',door:'Entry security door',elec:'Electrical fit-out',beam:'Main frame sections (Q235B)',load:'Loading per 40HQ',none:'None',volt:'Standard 220V/50Hz; 110V export voltage optional',wiring:'Distribution box and factory pre-wiring included',installLabel:'On-site installation',installVal:'4–6 workers, about 1 day',
   f_led:'{n} LED lights',f_ceil:'{n} ceiling lights',f_s5:'{n} 5-hole sockets',f_combo:'{n} socket-switch combos',f_sw:'{n} wall switches',f_ac:'{n} AC socket',f_rcd:'{n} 20A RCD',
   beamStd:'Galvanized steel frame; main floor/roof beams 80×100×2.5 mm (partly 80×140×3.0 mm), corner columns 150×210×2.0 mm',
   beamHeavy:'Galvanized steel frame; main floor/roof beams 80×140×3.0 mm, corner columns 150×210×3.0 mm',loadUnit:'{n} units / 40HQ'},
- fr:{ext:'Dimensions extérieures déployées L×l×H (mm)',inn:'Dimensions intérieures L×l×H (mm)',fold:'Dimensions pliées de transport L×l×H (mm)',area:'Surface déployée',bed:'Chambres',bath:'Salles de bain',wt:'Poids total',win:'Fenêtres (coulissantes PVC)',door:"Porte d'entrée de sécurité",elec:'Équipement électrique',beam:'Sections de l’ossature (Q235B)',load:'Chargement par 40HQ',none:'Aucune',
+ fr:{ext:'Dimensions extérieures déployées L×l×H (mm)',inn:'Dimensions intérieures L×l×H (mm)',fold:'Dimensions pliées de transport L×l×H (mm)',area:'Surface déployée',bed:'Chambres',bath:'Salles de bain',wt:'Poids total',win:'Fenêtres (coulissantes PVC)',door:"Porte d'entrée de sécurité",elec:'Équipement électrique',beam:'Sections de l’ossature (Q235B)',load:'Chargement par 40HQ',none:'Aucune',volt:'220V/50Hz standard ; tension d’exportation 110V en option',wiring:'Tableau électrique et pré-câblage en usine inclus',installLabel:'Installation sur site',installVal:'4–6 ouvriers, environ 1 jour',
   f_led:'{n} spots LED',f_ceil:'{n} plafonniers',f_s5:'{n} prises 5 trous',f_combo:'{n} combinés prise-interrupteur',f_sw:'{n} interrupteurs',f_ac:'{n} prise climatisation',f_rcd:'{n} disjoncteurs diff. 20 A',
   beamStd:'Ossature acier galvanisé ; poutres 80×100×2,5 mm (partiellement 80×140×3,0 mm), poteaux 150×210×2,0 mm',
   beamHeavy:'Ossature acier galvanisé ; poutres 80×140×3,0 mm, poteaux 150×210×3,0 mm',loadUnit:'{n} unités / 40HQ'},
- es:{ext:'Dimensiones exteriores desplegadas L×A×Al (mm)',inn:'Dimensiones interiores L×A×Al (mm)',fold:'Dimensiones plegadas de transporte L×A×Al (mm)',area:'Superficie desplegada',bed:'Dormitorios',bath:'Baños',wt:'Peso total',win:'Ventanas (correderas UPVC)',door:'Puerta de seguridad de acceso',elec:'Equipamiento eléctrico',beam:'Secciones de la estructura (Q235B)',load:'Carga por 40HQ',none:'Ninguno',
+ es:{ext:'Dimensiones exteriores desplegadas L×A×Al (mm)',inn:'Dimensiones interiores L×A×Al (mm)',fold:'Dimensiones plegadas de transporte L×A×Al (mm)',area:'Superficie desplegada',bed:'Dormitorios',bath:'Baños',wt:'Peso total',win:'Ventanas (correderas UPVC)',door:'Puerta de seguridad de acceso',elec:'Equipamiento eléctrico',beam:'Secciones de la estructura (Q235B)',load:'Carga por 40HQ',none:'Ninguno',volt:'Estándar 220V/50Hz; voltaje de exportación 110V opcional',wiring:'Incluye cuadro de distribución y precableado de fábrica',installLabel:'Instalación en obra',installVal:'4–6 trabajadores, aproximadamente 1 día',
   f_led:'{n} luces LED',f_ceil:'{n} luces de techo',f_s5:'{n} tomas de 5 orificios',f_combo:'{n} combinaciones toma-interruptor',f_sw:'{n} interruptores',f_ac:'{n} toma de aire acondicionado',f_rcd:'{n} disyuntores diferenciales 20 A',
   beamStd:'Estructura de acero galvanizado; vigas 80×100×2,5 mm (parcialmente 80×140×3,0 mm), columnas 150×210×2,0 mm',
   beamHeavy:'Estructura de acero galvanizado; vigas 80×140×3,0 mm, columnas 150×210×3,0 mm',loadUnit:'{n} unidades / 40HQ'},
- ar:{ext:'الأبعاد الخارجية بعد الفرد ط×ع×ار (مم)',inn:'الأبعاد الداخلية ط×ع×ار (مم)',fold:'أبعاد النقل بعد الطي ط×ع×ار (مم)',area:'المساحة بعد الفرد',bed:'غرف النوم',bath:'دورات المياه',wt:'الوزن الإجمالي',win:'النوافذ (منزلقة UPVC)',door:'باب الدخول الأمني',elec:'التجهيزات الكهربائية',beam:'مقاطع الهيكل الرئيسي (Q235B)',load:'التحميل لكل 40HQ',none:'لا يوجد',
+ ar:{ext:'الأبعاد الخارجية بعد الفرد ط×ع×ار (مم)',inn:'الأبعاد الداخلية ط×ع×ار (مم)',fold:'أبعاد النقل بعد الطي ط×ع×ار (مم)',area:'المساحة بعد الفرد',bed:'غرف النوم',bath:'دورات المياه',wt:'الوزن الإجمالي',win:'النوافذ (منزلقة UPVC)',door:'باب الدخول الأمني',elec:'التجهيزات الكهربائية',beam:'مقاطع الهيكل الرئيسي (Q235B)',load:'التحميل لكل 40HQ',none:'لا يوجد',volt:'220V/50Hz قياسي؛ جهد تصدير 110V اختياري',wiring:'يشمل صندوق التوزيع والتمديد المسبق في المصنع',installLabel:'التركيب في الموقع',installVal:'4–6 عمال، حوالي يوم واحد',
   f_led:'{n} مصابيح LED',f_ceil:'{n} مصابيح سقفية',f_s5:'{n} مقابس خماسية',f_combo:'{n} وحدات مقبس-مفتاح',f_sw:'{n} مفاتيح أحادية',f_ac:'{n} مقبس مكيف',f_rcd:'{n} قاطع تسرب 20A',
   beamStd:'هيكل فولاذ مجلفن؛ عوارض 80×100×2.5 مم (وجزئياً 80×140×3.0 مم)، أعمدة 150×210×2.0 مم',
   beamHeavy:'هيكل فولاذ مجلفن؛ عوارض 80×140×3.0 مم، أعمدة 150×210×3.0 مم',loadUnit:'{n} وحدات / 40HQ'}
@@ -2780,16 +2780,17 @@ function expFmt(tpl,n){return String(tpl).replace('{n}',n);}
 function expDetailRows(d,L){
  const U=EXP_SPEC_UI[L]||EXP_SPEC_UI.en;
  const sep={zh:'；',en:'; ',fr:' ; ',es:'; ',ar:'، '}[L]||'; ';
- const elec=['220V/50Hz',expFmt(U.f_led,d.led)];
+ const elec=[U.volt,expFmt(U.f_led,d.led)];
  if(d.ceil)elec.push(expFmt(U.f_ceil,d.ceil));
  if(d.s5)elec.push(expFmt(U.f_s5,d.s5));
  if(d.combo)elec.push(expFmt(U.f_combo,d.combo));
- elec.push(expFmt(U.f_sw,d.sw),expFmt(U.f_ac,d.ac),expFmt(U.f_rcd,d.rcd));
+ elec.push(expFmt(U.f_sw,d.sw),expFmt(U.f_ac,d.ac),expFmt(U.f_rcd,d.rcd),U.wiring);
  const rows=[
   [U.ext,d.ext],[U.inn,d.inn],[U.fold,d.fold],[U.area,d.area],
   [U.bed,d.bed],[U.bath,d.bath==='0'?U.none:d.bath],[U.wt,d.wt],
   [U.win,`${d.win} × 920×920 mm`],[U.door,'1 × 970×1970 mm'],
-  [U.elec,elec.join(sep)],[U.beam,d.beam==='heavy'?U.beamHeavy:U.beamStd]
+  [U.elec,elec.join(sep)],[U.beam,d.beam==='heavy'?U.beamHeavy:U.beamStd],
+  [U.installLabel,U.installVal]
  ];
  if(d.hq40)rows.push([U.load,expFmt(U.loadUnit,d.hq40)]);
  return rows;
@@ -2815,7 +2816,9 @@ function detailSpecsHTML(p,code,L){
   rows=mrowSpecRows(p,hit,L);
  }
  (p.specs||[]).forEach(s=>{
-  if(p.id==='expandable'&&s.l&&s.l.zh==='安装 / 装箱')return;
+  const zh=s.l&&s.l.zh;
+  // 双翼：电气以型号精确行（EXP_DETAIL）为准；安装/装箱混合行拆分处理——安装时效已进 EXP 行，装箱量仅 1018/2037 有核实数据
+  if(p.id==='expandable'&&(zh==='安装 / 装箱'||zh==='电气系统'))return;
   rows.push([s.l[L]||s.l.en, s.v[L]||s.v.en]);
  });
  return rows.map(([k,v])=>`<tr><td class="spec"><span>${k}</span></td><td><span>${v}</span></td></tr>`).join('');
