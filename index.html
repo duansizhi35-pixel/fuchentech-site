@@ -2925,7 +2925,7 @@ function gMeta(pid,i,opts){
   }
  }
  const a=(GALLERY_META[pid]||[])[physical]||[];
- return {model:a[0]||'', scene:a[1]||'', render:a[2]==='r', physicalIndex:physical};
+ return {model:a[0]||'', scene:a[1]||'', render:a[2]==='r', src:a[3]||'', physicalIndex:physical};
 }
 function modelCode(pid,i){ return gMeta(pid,i).model; }
 function isRender(pid,i){ return gMeta(pid,i).render; }
@@ -2943,7 +2943,11 @@ function waLink(message){
 function galleryPaths(pid,ordered=false){
  const n=GALLERY_COUNT[pid]||0;
  const seq=ordered?galleryOrder(pid):Array.from({length:n},(_,i)=>i);
- return seq.map(physical=>`assets/gallery/${pid}-${physical+1}.jpg${ASSET_VER}`);
+ return seq.map(physical=>{
+  const meta=gMeta(pid,physical,{physical:true});
+  const base=meta.src || `assets/gallery/${pid}-${physical+1}.jpg`;
+  return `${base}${ASSET_VER}`;
+ });
 }
 // 图库单图 alt：型号 + 产品 + 场景 + 类型，同页唯一且含产品关键词
 function galleryAlt(p, src, i, L){
@@ -3105,19 +3109,33 @@ function expFmt(tpl,n){return String(tpl).replace('{n}',n);}
 function expDetailRows(d,L){
  const U=EXP_SPEC_UI[L]||EXP_SPEC_UI.en;
  const sep={zh:'；',en:'; ',fr:' ; ',es:'; ',ar:'، '}[L]||'; ';
- const elec=[U.volt,expFmt(U.f_led,d.led)];
+ const rows=[];
+ const add=(label,val)=>{
+  if(val!==undefined&&val!==null&&String(val).trim()!=='')rows.push([label,val]);
+ };
+ add(U.ext,d.ext);
+ add(U.inn,d.inn);
+ add(U.fold,d.fold);
+ add(U.area,d.area);
+ add(U.bed,d.bed);
+ if(d.bath!==undefined&&d.bath!==null&&String(d.bath).trim()!=='')add(U.bath,String(d.bath)==='0'?U.none:d.bath);
+ add(U.wt,d.wt);
+ if(d.win!==undefined&&d.win!==null&&String(d.win).trim()!=='')add(U.win,`${d.win} × 920×920 mm`);
+ add(U.door,d.door||'1 × 970×1970 mm');
+ const elec=[U.volt];
+ if(d.led)elec.push(expFmt(U.f_led,d.led));
  if(d.ceil)elec.push(expFmt(U.f_ceil,d.ceil));
  if(d.s5)elec.push(expFmt(U.f_s5,d.s5));
  if(d.combo)elec.push(expFmt(U.f_combo,d.combo));
- elec.push(expFmt(U.f_sw,d.sw),expFmt(U.f_ac,d.ac),expFmt(U.f_rcd,d.rcd),U.wiring);
- const rows=[
-  [U.ext,d.ext],[U.inn,d.inn],[U.fold,d.fold],[U.area,d.area],
-  [U.bed,d.bed],[U.bath,d.bath==='0'?U.none:d.bath],[U.wt,d.wt],
-  [U.win,`${d.win} × 920×920 mm`],[U.door,'1 × 970×1970 mm'],
-  [U.elec,elec.join(sep)],[U.beam,d.beam==='heavy'?U.beamHeavy:U.beamStd],
-  [U.installLabel,U.installVal]
- ];
- if(d.hq40)rows.push([U.load,expFmt(U.loadUnit,d.hq40)]);
+ if(d.sw)elec.push(expFmt(U.f_sw,d.sw));
+ if(d.ac)elec.push(expFmt(U.f_ac,d.ac));
+ if(d.rcd)elec.push(expFmt(U.f_rcd,d.rcd));
+ elec.push(U.wiring);
+ add(U.elec,elec.join(sep));
+ if(d.beam==='heavy')add(U.beam,U.beamHeavy);
+ else if(d.beam==='std')add(U.beam,U.beamStd);
+ add(U.installLabel,U.installVal);
+ if(d.hq40)add(U.load,expFmt(U.loadUnit,d.hq40));
  return rows;
 }
 // 非双翼品类：把当前选中型号行的各列作为型号参数；系列图（如 FCA/FCS）按区间聚合
